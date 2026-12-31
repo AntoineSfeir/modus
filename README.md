@@ -17,10 +17,10 @@ modus answers multi-hop questions over your documents and proves every step. It 
 
 ```
 $ npx tsx src/cli.ts evolve     # fresh graph, zero rules, 2/8 eval questions provable
-gen 1: scored 313 candidates · accepted signed_to<-signed_to~acquired → 4/8 correct
-gen 2: scored 312 candidates · accepted based_in<-signed_to+based_in → 6/8 correct
-gen 3: scored 311 candidates · accepted performed_in<-performs_at+located_in → 7/8 correct
-gen 4: scored 402 candidates · accepted performed_in<-member_of+performed_in → 8/8 correct
+gen 1: scored 115 candidates · accepted signed_to<-signed_to~acquired → 4/8 correct
+gen 2: scored 120 candidates · accepted based_in<-signed_to+based_in → 6/8 correct
+gen 3: scored 125 candidates · accepted performed_in<-performs_at+located_in → 7/8 correct
+gen 4: scored 138 candidates · accepted performed_in<-member_of+performed_in → 8/8 correct
 evolution: 2/8 → 8/8 correct, 0 spurious
 ```
 
@@ -96,7 +96,7 @@ Every line is a claim, every leaf is a quote you can check.
 | `check` | Contradiction sweep: derive everything, flag functional-constraint violations with both proofs |
 | `load-constraints <constraints.json>` | Declare functional relations ("one object per subject at a time") |
 | `facts` | List stored facts with source spans |
-| `alias <name> <canonical>` | Merge two names for the same entity |
+| `alias <name> <canonical>` | Merge two names for the same entity, including in facts already stored |
 | `load-evals <evals.json>` | Load the held-out eval questions (the evolution fitness function) |
 | `eval` | Score the active rules against the eval set |
 | `evolve [--llm]` | Propose candidate rules, keep only what provably helps, record lineage |
@@ -111,7 +111,8 @@ Database path defaults to `./modus.db` (override with `MODUS_DB`). Extraction mo
 - **The kernel is boring on purpose.** The chainer has no heuristics and no network access. Given the same facts and rules it always produces the same proofs.
 - **The LLM proposes; the graph disposes.** Language models fill in schema-constrained tuples and (later) suggest rules. They never assert truth directly.
 - **"I don't know" is a feature.** No proof means no answer — not a confident guess.
-- **Confidence is honest.** Extraction confidence and rule confidence multiply along proof paths, so a shaky 3-hop answer *says* it's shaky. Independent proofs of the same answer combine by noisy-OR (`1 − ∏(1 − cᵢ)`): corroboration raises confidence, but never to certainty.
+- **Confidence is honest.** Extraction confidence and rule confidence multiply along proof paths, so a shaky 3-hop answer *says* it's shaky. Several proofs of the same answer combine into the probability that at least one holds, counting any fact or rule application they share only once. Separate evidence raises confidence; the same evidence reached by two routes doesn't.
+- **"Didn't find" is not "doesn't exist".** Search is bounded (8 rule steps deep, with a work budget per query). When a query or the contradiction sweep hits its budget, it says the result is incomplete rather than reporting a clean bill of health.
 - **Facts live in time.** Every fact can carry a validity interval; a proof is only valid where its premises' intervals overlap, and `--at` asks what was provable on a given date.
 - **Events are entities.** An n-ary happening (who played, where, when) becomes an event node with binary role edges (`headlined`, `held_at`, `held_on`) — the kernel stays binary, the structure stays queryable.
 - **Failure is informative.** When no proof exists, abduction reports the smallest set of missing premises that would complete one — "I don't know, but here is exactly what would change that."
@@ -121,7 +122,7 @@ Database path defaults to `./modus.db` (override with `MODUS_DB`). Extraction mo
 - [x] P0/P1 — extraction with span verification, provenance store, backward chainer with proof trees
 - [x] P2 — React UI: graph explorer, proof-tree inspector with source highlighting
 - [x] P3 — evolution loop: mined + LLM-proposed rules scored against held-out evals, lineage, generational bootstrapping
-- [x] P3.6 — reasoning upgrades: temporal validity intervals + as-of queries, event reification, functional constraints + contradiction sweep, noisy-OR corroboration, closure-based candidate pruning, abduction
+- [x] P3.6 — reasoning upgrades: temporal validity intervals + as-of queries, event reification, functional constraints + contradiction sweep, corroboration, closure-based candidate pruning, abduction
 - [ ] P3.5 — rule genealogy view in the UI; eval-question auto-generation from fresh documents
 - [ ] P4 — local extraction lane (GLiNER)
 

@@ -236,7 +236,7 @@ const chainer = new Chainer(store);
 {
   const { sweep } = await import("./reason/consistency.js");
   store.addConstraint("located_in");
-  assert.equal(sweep(store).length, 0, "consistent graph has no contradictions");
+  assert.equal(sweep(store).contradictions.length, 0, "consistent graph has no contradictions");
 
   // Inject a conflicting extraction: the venue in a second city, same time.
   store.insertFact({
@@ -252,7 +252,7 @@ const chainer = new Chainer(store);
     validFrom: null,
     validTo: null,
   });
-  const found = sweep(store);
+  const found = sweep(store).contradictions;
   assert.equal(found.length, 1, "conflicting functional relation detected");
   assert.equal(found[0]!.subject, "saturn lounge");
   assert.ok(found[0]!.objects.includes("lafayette") && found[0]!.objects.includes("baton rouge"));
@@ -262,13 +262,13 @@ const chainer = new Chainer(store);
   store.db
     .prepare("UPDATE facts SET valid_to = '2020-12-31' WHERE object = 'baton rouge'")
     .run();
-  assert.equal(sweep(store).length, 1, "unbounded fact still overlaps the scoped one");
+  assert.equal(sweep(store).contradictions.length, 1, "unbounded fact still overlaps the scoped one");
   store.db
     .prepare(
       "UPDATE facts SET valid_from = '2021-01-01' WHERE object = 'lafayette' AND relation = 'located_in'",
     )
     .run();
-  assert.equal(sweep(store).length, 0, "disjoint eras are not a contradiction");
+  assert.equal(sweep(store).contradictions.length, 0, "disjoint eras are not a contradiction");
 }
 
 store.close();

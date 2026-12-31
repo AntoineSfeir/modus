@@ -47,7 +47,7 @@ export interface Rule {
   body: Atom[];
   /** Rule confidence in [0, 1]; multiplied into proofs that use it. */
   confidence: number;
-  /** Where this rule came from: "hand" now; "mined", "llm" once the evolution loop lands. */
+  /** Where this rule came from: "hand", "mined", or "llm". */
   origin: string;
   /** Archive status: "active" rules are used by the chainer; others are kept for lineage. */
   status: "active" | "archived" | "rejected";
@@ -80,10 +80,11 @@ export interface Answer {
   /** The best single proof found (highest confidence). */
   proof: ProofNode;
   /**
-   * Noisy-OR combination over distinct proofs: independent corroboration
-   * raises confidence above any single chain's.
+   * Probability that at least one proof holds. Evidence shared between proofs
+   * is counted once, so only genuinely separate evidence raises confidence.
    */
   confidence: number;
+  /** Distinct proofs, ignoring any that merely add premises to another. */
   proofCount: number;
   /** When the answer holds: the intersection of its proof's fact intervals. */
   interval: Interval;
@@ -101,6 +102,13 @@ export interface Constraint {
   type: "functional";
   relation: string;
   createdAt: string;
+}
+
+/** The result of a contradiction sweep. */
+export interface SweepResult {
+  contradictions: Contradiction[];
+  /** Subjects whose search hit a resource limit: conflicts there may be missed. */
+  incomplete: { relation: string; subject: string }[];
 }
 
 /** One detected inconsistency: two proofs of incompatible facts. */

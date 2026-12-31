@@ -1,6 +1,6 @@
 /**
  * The frozen reasoning kernel: a depth-limited backward chainer with proof
- * trees, temporal validity, noisy-OR corroboration, and abduction.
+ * trees, temporal validity, corroboration, and abduction.
  *
  * This file is the trust anchor of the system. It is deliberately boring:
  * no LLM calls, no heuristics, no mutation. Given the same facts and rules,
@@ -23,14 +23,21 @@ import type {
   Rule,
 } from "../types.js";
 import type { Store } from "../db.js";
+import { combineProofs } from "./confidence.js";
 
 const MAX_DEPTH = 8;
-const MAX_ANSWERS = 50;
+/**
+ * Ceiling on proof states held per goal. Hitting it (or MAX_EXPANSIONS) sets
+ * `truncated`, so callers can tell "none exist" from "stopped looking".
+ */
+const MAX_STATES = 2_000;
+/** Abduction only needs a handful of small hypotheses, so it searches less. */
+const MAX_ABDUCTION_STATES = 50;
 /**
  * Hard ceiling on proof-search node expansions per query. Recursive rules
  * (which the evolution loop freely proposes) can otherwise blow up the search
- * exponentially; exhausting the budget simply means "no proof found within
- * bounds", which keeps the kernel deterministic and always-terminating.
+ * exponentially; the budget keeps the kernel deterministic and
+ * always-terminating.
  */
 const MAX_EXPANSIONS = 20_000;
 const MAX_ASSUMPTIONS = 2;
@@ -132,6 +139,17 @@ function countVars(atom: Atom): number {
   return [atom.subject, atom.relation, atom.object].filter(isVar).length;
 }
 
+/** Does this ground atom already appear somewhere in these subtrees? */
+function provesItself(goal: Atom, children: ProofNode[]): boolean {
+  return children.some(
+    (c) =>
+      (c.goal.subject === goal.subject &&
+        c.goal.relation === goal.relation &&
+        c.goal.object === goal.object) ||
+      provesItself(goal, c.children ?? []),
+  );
+}
+
 /** Rename leftover internal variables (?y__r3_17) to presentable ones (?something). */
 function friendlyVars(atom: Atom): Atom {
   const pretty = (t: string) => (isVar(t) ? "?something" : t);
@@ -144,6 +162,20 @@ export class Chainer {
   private expansions = 0;
   private at: string | null = null;
   private assumptionBudget = 0;
+  private maxStates = MAX_STATES;
+  private hitLimit = false;
+  /** Store lookups repeated within one query; cleared when the next begins. */
+  private factCache = new Map<string, Fact[]>();
+  private entityCache = new Map<string, string>();
+
+  /**
+   * True if the last query or abduction stopped at a resource limit, so its
+   * results may be incomplete. Proofs deeper than MAX_DEPTH are out of scope
+   * by definition and do not set this.
+   */
+  get truncated(): boolean {
+    return this.hitLimit;
+  }
 
   /** Rules default to the store's active set; pass a set explicitly to score candidates. */
   constructor(
@@ -155,15 +187,37 @@ export class Chainer {
 
   /**
    * Prove a goal. Returns every distinct answer found within bounds, with
-   * noisy-OR confidence over its distinct proofs, best proof first.
+   * confidence combined over its proofs, most confident answer first.
    */
   query(goal: Atom, opts: QueryOptions = {}): Answer[] {
-    this.expansions = 0;
+    const answers: Answer[] = [];
+    for (const { bindings, proofs } of this.queryProofs(goal, opts)) {
+      const { confidence, minimal } = combineProofs(proofs);
+      const best = minimal[0];
+      if (!best) continue;
+      answers.push({
+        bindings,
+        proof: best,
+        confidence,
+        proofCount: minimal.length,
+        interval: best.interval,
+      });
+    }
+    answers.sort((a, b) => b.confidence - a.confidence);
+    return answers;
+  }
+
+  /** Every distinct proof of every answer, most confident proof first. */
+  queryProofs(
+    goal: Atom,
+    opts: QueryOptions = {},
+  ): { bindings: Bindings; proofs: ProofNode[] }[] {
+    this.resetSearch(MAX_STATES);
     this.at = opts.at ?? null;
     this.assumptionBudget = 0;
     const states = this.prove(goal, {}, 0, new Set());
 
-    // Group states by resolved answer; combine confidences over distinct proofs.
+    // Group states by resolved answer.
     const groups = new Map<string, { bindings: Bindings; proofs: ProofNode[] }>();
     for (const s of states) {
       const resolved = substAtom(goal, s.bindings);
@@ -180,8 +234,7 @@ export class Chainer {
       g.proofs.push(s.proof);
     }
 
-    const answers: Answer[] = [];
-    for (const g of groups.values()) {
+    return [...groups.values()].map((g) => {
       const seen = new Set<string>();
       const distinct: ProofNode[] = [];
       for (const p of g.proofs) {
@@ -191,19 +244,8 @@ export class Chainer {
         distinct.push(p);
       }
       distinct.sort((a, b) => b.confidence - a.confidence);
-      const best = distinct[0];
-      if (!best) continue;
-      const combined = 1 - distinct.reduce((acc, p) => acc * (1 - p.confidence), 1);
-      answers.push({
-        bindings: g.bindings,
-        proof: best,
-        confidence: combined,
-        proofCount: distinct.length,
-        interval: best.interval,
-      });
-    }
-    answers.sort((a, b) => b.confidence - a.confidence);
-    return answers;
+      return { bindings: g.bindings, proofs: distinct };
+    });
   }
 
   /**
@@ -212,7 +254,7 @@ export class Chainer {
    * smallest first. The premises are resolved as far as bindings allow.
    */
   abduce(goal: Atom, opts: QueryOptions = {}): MissingPremises[] {
-    this.expansions = 0;
+    this.resetSearch(MAX_ABDUCTION_STATES);
     this.at = opts.at ?? null;
     this.assumptionBudget = MAX_ASSUMPTIONS;
     const states = this.prove(goal, {}, 0, new Set());
@@ -239,13 +281,44 @@ export class Chainer {
     return out.filter((m) => m.assume.length === minSize).slice(0, 5);
   }
 
+  private resolveTerm(term: string): string {
+    if (isVar(term)) return term;
+    let name = this.entityCache.get(term);
+    if (name === undefined) {
+      name = this.store.resolveEntity(term);
+      this.entityCache.set(term, name);
+    }
+    return name;
+  }
+
   /** Resolve constant entity terms through the alias table. */
   private canonicalize(atom: Atom): Atom {
     return {
-      subject: isVar(atom.subject) ? atom.subject : this.store.resolveEntity(atom.subject),
+      subject: this.resolveTerm(atom.subject),
       relation: atom.relation,
-      object: isVar(atom.object) ? atom.object : this.store.resolveEntity(atom.object),
+      object: this.resolveTerm(atom.object),
     };
+  }
+
+  private matchFacts(goal: Atom): Fact[] {
+    // Variable names don't affect which facts match.
+    const key = [goal.subject, goal.relation, goal.object]
+      .map((t) => (isVar(t) ? "?" : t))
+      .join("|");
+    let facts = this.factCache.get(key);
+    if (!facts) {
+      facts = this.store.matchFacts(goal);
+      this.factCache.set(key, facts);
+    }
+    return facts;
+  }
+
+  private resetSearch(maxStates: number): void {
+    this.expansions = 0;
+    this.hitLimit = false;
+    this.maxStates = maxStates;
+    this.factCache.clear();
+    this.entityCache.clear();
   }
 
   private prove(
@@ -255,7 +328,10 @@ export class Chainer {
     visited: Set<string>,
   ): ProofState[] {
     if (depth > MAX_DEPTH) return [];
-    if (++this.expansions > MAX_EXPANSIONS) return [];
+    if (++this.expansions > MAX_EXPANSIONS) {
+      this.hitLimit = true;
+      return [];
+    }
     const current = this.canonicalize(substAtom(goal, bindings));
     const goalKey = `${current.subject}|${current.relation}|${current.object}`;
     if (visited.has(goalKey)) return []; // cycle guard
@@ -265,7 +341,7 @@ export class Chainer {
     const results: ProofState[] = [];
 
     // 1. Ground facts.
-    for (const fact of this.store.matchFacts(current)) {
+    for (const fact of this.matchFacts(current)) {
       const interval: Interval = { from: fact.validFrom, to: fact.validTo };
       if (this.at !== null && !contains(interval, this.at)) continue;
       const factAtom: Atom = {
@@ -275,18 +351,28 @@ export class Chainer {
       };
       const b = unifyAtom(current, factAtom, bindings);
       if (b === null) continue;
+      if (results.length >= this.maxStates) {
+        this.hitLimit = true;
+        return results;
+      }
       results.push({
         bindings: b,
         proof: { goal: factAtom, confidence: fact.confidence, interval, fact },
         assumptions: [],
       });
-      if (results.length >= MAX_ANSWERS) return results;
     }
 
     // 2. Rules whose head unifies with the goal.
     for (const rule of this.rules) {
+      if (
+        rule.head.relation !== current.relation &&
+        !isVar(rule.head.relation) &&
+        !isVar(current.relation)
+      ) {
+        continue;
+      }
       const { head, body } = freshen(rule, this.counter++);
-      const b0 = unifyAtom(current, head, bindings);
+      const b0 = unifyAtom(current, this.canonicalize(head), bindings);
       if (b0 === null) continue;
 
       let partials: {
@@ -328,13 +414,16 @@ export class Chainer {
             const merged = intersect(p.interval, s.proof.interval);
             if (merged === null) continue; // premises never hold at the same time
             if (p.assumptions.length + s.assumptions.length > MAX_ASSUMPTIONS) continue;
+            if (next.length >= this.maxStates) {
+              this.hitLimit = true;
+              break;
+            }
             next.push({
               bindings: s.bindings,
               children: [...p.children, s.proof],
               assumptions: [...p.assumptions, ...s.assumptions],
               interval: merged,
             });
-            if (next.length >= MAX_ANSWERS) break;
           }
         }
         // Fewer assumptions first, so minimal hypotheses survive truncation.
@@ -346,12 +435,19 @@ export class Chainer {
       }
 
       for (const p of partials) {
+        const proven = substAtom(current, p.bindings);
+        // A proof that passes through its own conclusion adds nothing.
+        if (provesItself(proven, p.children)) continue;
+        if (results.length >= this.maxStates) {
+          this.hitLimit = true;
+          return results;
+        }
         const confidence =
           rule.confidence * p.children.reduce((acc, c) => acc * c.confidence, 1);
         results.push({
           bindings: p.bindings,
           proof: {
-            goal: substAtom(current, p.bindings),
+            goal: proven,
             confidence,
             interval: p.interval,
             rule,
@@ -359,7 +455,6 @@ export class Chainer {
           },
           assumptions: p.assumptions,
         });
-        if (results.length >= MAX_ANSWERS) return results;
       }
     }
 

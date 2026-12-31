@@ -69,8 +69,17 @@ CREATE TABLE IF NOT EXISTS constraints (
 );
 `;
 
+/** Facts with both ends resolved through the alias table. */
+const SELECT_FACTS = `
+SELECT f.*, s.canonical AS canonical_subject, o.canonical AS canonical_object
+FROM facts f
+LEFT JOIN entities s ON s.name = f.subject
+LEFT JOIN entities o ON o.name = f.object`;
+
 export class Store {
   readonly db: Database.Database;
+  /** Compiled statements for the lookups the chainer repeats constantly. */
+  private statements = new Map<string, Database.Statement>();
 
   constructor(path: string) {
     this.db = new Database(path);
@@ -90,13 +99,30 @@ export class Store {
     if (!cols.includes("valid_to")) {
       this.db.exec("ALTER TABLE facts ADD COLUMN valid_to TEXT");
     }
+    this.db.exec("CREATE INDEX IF NOT EXISTS idx_entities_canonical ON entities(canonical)");
+    // Older versions could leave alias chains (a → b → c) and unregistered
+    // canonical names; lookups assume neither exists.
+    this.db.exec("INSERT OR IGNORE INTO entities (name, canonical) SELECT canonical, canonical FROM entities");
+    const flatten = this.db.prepare(
+      `UPDATE entities SET canonical = (SELECT c.canonical FROM entities c WHERE c.name = entities.canonical)
+       WHERE canonical <> (SELECT c.canonical FROM entities c WHERE c.name = entities.canonical)`,
+    );
+    for (let i = 0; i < 10 && flatten.run().changes > 0; i++);
+  }
+
+  private statement(sql: string): Database.Statement {
+    let stmt = this.statements.get(sql);
+    if (!stmt) {
+      stmt = this.db.prepare(sql);
+      this.statements.set(sql, stmt);
+    }
+    return stmt;
   }
 
   /** Normalize an entity name and resolve through the alias table. */
   resolveEntity(raw: string): string {
     const name = raw.trim().toLowerCase();
-    const row = this.db
-      .prepare("SELECT canonical FROM entities WHERE name = ?")
+    const row = this.statement("SELECT canonical FROM entities WHERE name = ?")
       .get(name) as { canonical: string } | undefined;
     return row?.canonical ?? name;
   }
@@ -112,10 +138,17 @@ export class Store {
     return name;
   }
 
-  /** Record that `alias` refers to the same entity as `canonical`. */
+  /**
+   * Record that `alias` refers to the same entity as `canonical`. Facts keep
+   * the name they were extracted with; aliases are applied on read, so this
+   * covers facts stored before and after the alias alike.
+   */
   addAlias(alias: string, canonical: string): void {
     const a = alias.trim().toLowerCase();
     const c = this.resolveEntity(canonical);
+    this.touchEntity(c);
+    // Names already merged into `alias` move with it.
+    this.db.prepare("UPDATE entities SET canonical = ? WHERE canonical = ?").run(c, a);
     this.db
       .prepare(
         "INSERT INTO entities (name, canonical) VALUES (?, ?) " +
@@ -127,16 +160,17 @@ export class Store {
   insertFact(f: Omit<Fact, "id" | "createdAt">): number {
     const subject = this.touchEntity(f.subject);
     const object = this.touchEntity(f.object);
-    const res = this.db
+    const row = this.db
       .prepare(
         `INSERT INTO facts (subject, relation, object, source_doc, evidence_quote, span_start, span_end, confidence, extractor, valid_from, valid_to)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
          ON CONFLICT(subject, relation, object, source_doc) DO UPDATE SET
            confidence = MAX(confidence, excluded.confidence),
            valid_from = excluded.valid_from,
-           valid_to = excluded.valid_to`,
+           valid_to = excluded.valid_to
+         RETURNING id`,
       )
-      .run(
+      .get(
         subject,
         f.relation,
         object,
@@ -148,8 +182,8 @@ export class Store {
         f.extractor,
         f.validFrom,
         f.validTo,
-      );
-    return Number(res.lastInsertRowid);
+      ) as { id: number };
+    return row.id;
   }
 
   addConstraint(relation: string, type: Constraint["type"] = "functional"): void {
@@ -169,41 +203,42 @@ export class Store {
     const where: string[] = [];
     const params: string[] = [];
     if (!goal.subject.startsWith("?")) {
-      where.push("subject = ?");
+      where.push("f.subject IN (SELECT name FROM entities WHERE canonical = ?)");
       params.push(this.resolveEntity(goal.subject));
     }
     if (!goal.relation.startsWith("?")) {
-      where.push("relation = ?");
+      where.push("f.relation = ?");
       params.push(goal.relation);
     }
     if (!goal.object.startsWith("?")) {
-      where.push("object = ?");
+      where.push("f.object IN (SELECT name FROM entities WHERE canonical = ?)");
       params.push(this.resolveEntity(goal.object));
     }
     const sql =
-      "SELECT * FROM facts" + (where.length ? ` WHERE ${where.join(" AND ")}` : "");
-    return (this.db.prepare(sql).all(...params) as FactRow[]).map(rowToFact);
+      SELECT_FACTS + (where.length ? ` WHERE ${where.join(" AND ")}` : "") + " ORDER BY f.id";
+    return (this.statement(sql).all(...params) as FactRow[]).map(rowToFact);
   }
 
   insertRule(r: Omit<Rule, "id" | "createdAt">): number {
-    const res = this.db
+    const row = this.db
       .prepare(
         `INSERT INTO rules (name, head, body, confidence, origin, status)
          VALUES (?, ?, ?, ?, ?, ?)
          ON CONFLICT(name) DO UPDATE SET
            head = excluded.head, body = excluded.body,
            confidence = excluded.confidence, origin = excluded.origin,
-           status = excluded.status`,
+           status = excluded.status
+         RETURNING id`,
       )
-      .run(
+      .get(
         r.name,
         JSON.stringify(r.head),
         JSON.stringify(r.body),
         r.confidence,
         r.origin,
         r.status,
-      );
-    return Number(res.lastInsertRowid);
+      ) as { id: number };
+    return row.id;
   }
 
   activeRules(): Rule[] {
@@ -298,7 +333,7 @@ export class Store {
 
   allFacts(): Fact[] {
     return (
-      this.db.prepare("SELECT * FROM facts ORDER BY id").all() as FactRow[]
+      this.db.prepare(`${SELECT_FACTS} ORDER BY f.id`).all() as FactRow[]
     ).map(rowToFact);
   }
 
@@ -309,6 +344,8 @@ export class Store {
 
 interface FactRow {
   id: number;
+  canonical_subject: string | null;
+  canonical_object: string | null;
   subject: string;
   relation: string;
   object: string;
@@ -337,9 +374,9 @@ interface RuleRow {
 function rowToFact(r: FactRow): Fact {
   return {
     id: r.id,
-    subject: r.subject,
+    subject: r.canonical_subject ?? r.subject,
     relation: r.relation,
-    object: r.object,
+    object: r.canonical_object ?? r.object,
     sourceDoc: r.source_doc,
     evidenceQuote: r.evidence_quote,
     spanStart: r.span_start,

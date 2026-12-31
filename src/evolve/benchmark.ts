@@ -24,6 +24,8 @@ export interface BenchmarkResult {
   correct: number;
   expectedTotal: number;
   spurious: number;
+  /** Some question's search hit a limit, so spurious answers may be uncounted. */
+  truncated: boolean;
   perQuestion: QuestionScore[];
 }
 
@@ -43,17 +45,23 @@ export function benchmark(
     correct: 0,
     expectedTotal: 0,
     spurious: 0,
+    truncated: false,
     perQuestion: [],
   };
 
   for (const q of questions) {
     const chainer = new Chainer(store, rules);
     const answers = chainer.query(q.goal);
+    if (chainer.truncated) result.truncated = true;
+    // Answers use canonical names, so expected bindings must too.
+    const expected = q.expected.map((exp) =>
+      Object.fromEntries(Object.entries(exp).map(([k, v]) => [k, store.resolveEntity(v)])),
+    );
     let found = 0;
     let spurious = 0;
     const matched = new Set<number>();
     for (const answer of answers) {
-      const idx = q.expected.findIndex(
+      const idx = expected.findIndex(
         (exp, i) => !matched.has(i) && sameBindings(answer.bindings, exp),
       );
       if (idx >= 0) {
@@ -77,7 +85,11 @@ export function benchmark(
   return result;
 }
 
-/** Strictly better: more correct answers, no new spurious ones. */
+/**
+ * Strictly better: more correct answers, no new spurious ones. A candidate
+ * that newly overruns the search limits can't show the latter, so it fails.
+ */
 export function improves(candidate: BenchmarkResult, base: BenchmarkResult): boolean {
+  if (candidate.truncated && !base.truncated) return false;
   return candidate.correct > base.correct && candidate.spurious <= base.spurious;
 }

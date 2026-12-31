@@ -12,7 +12,9 @@
 import type { Atom, Rule } from "../types.js";
 
 export type CandidateRule = Pick<Rule, "name" | "head" | "body" | "confidence"> & {
-  shape: "chain" | "shared-object" | "implication";
+  /** "custom" for LLM rules, which keep whatever structure they were given. */
+  shape: "chain" | "shared-object" | "implication" | "custom";
+  origin: "mined" | "llm";
 };
 
 const MINED_CONFIDENCE = 0.8;
@@ -73,11 +75,11 @@ export function mineCandidates(
   const heads = [...new Set(targets)].sort();
   const out: CandidateRule[] = [];
 
-  const push = (c: CandidateRule) => {
+  const push = (c: Omit<CandidateRule, "origin">) => {
     const sig = signature(c.head, c.body);
     if (known.has(sig)) return;
     known.add(sig);
-    out.push(c);
+    out.push({ ...c, origin: "mined" });
   };
 
   for (const rH of heads) {

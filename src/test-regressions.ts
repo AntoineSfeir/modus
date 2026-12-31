@@ -1,0 +1,229 @@
+/**
+ * Regression tests: each block pins a bug that once made modus lose facts,
+ * overstate its confidence, or misreport its own history. Offline, in-memory.
+ */
+
+import assert from "node:assert/strict";
+import { Store } from "./db.js";
+import { evolve } from "./evolve/evolve.js";
+import type { CandidateRule } from "./evolve/mine.js";
+import { Chainer } from "./reason/chainer.js";
+import { sweep } from "./reason/consistency.js";
+import type { Atom } from "./types.js";
+
+const atom = (s: string): Atom => {
+  const [subject, relation, object] = s.split(" ") as [string, string, string];
+  return { subject, relation, object };
+};
+
+function addFact(
+  store: Store,
+  triple: string,
+  opts: { doc?: string; confidence?: number; from?: string; to?: string } = {},
+): number {
+  return store.insertFact({
+    ...atom(triple),
+    sourceDoc: opts.doc ?? "doc",
+    evidenceQuote: null,
+    spanStart: null,
+    spanEnd: null,
+    confidence: opts.confidence ?? 1,
+    extractor: "seed",
+    validFrom: opts.from ?? null,
+    validTo: opts.to ?? null,
+  });
+}
+
+function addRule(store: Store, name: string, head: string, body: string[], confidence = 1): number {
+  return store.insertRule({
+    name,
+    head: atom(head),
+    body: body.map(atom),
+    confidence,
+    origin: "hand",
+    status: "active",
+  });
+}
+
+const near = (actual: number, expected: number, msg: string) =>
+  assert.ok(Math.abs(actual - expected) < 1e-9, `${msg}: expected ${expected}, got ${actual}`);
+
+function withStore(fn: (store: Store) => void): void {
+  const store = new Store(":memory:");
+  try {
+    fn(store);
+  } finally {
+    store.close();
+  }
+}
+
+// ── Aliases ──────────────────────────────────────────────────────────────────
+
+// Facts stored before and after the alias are both found, under either name.
+withStore((s) => {
+  addFact(s, "va signed_to copper");
+  s.addAlias("va", "velvet");
+  addFact(s, "va performs_at saturn");
+  for (const name of ["va", "velvet"]) {
+    for (const [rel, obj] of [["signed_to", "copper"], ["performs_at", "saturn"]] as const) {
+      const [answer] = new Chainer(s).query(atom(`${name} ${rel} ?o`));
+      assert.equal(answer?.bindings["?o"], obj, `${name} ${rel} survives aliasing`);
+    }
+  }
+  assert.ok(s.allFacts().every((f) => f.subject === "velvet"), "listings use the canonical name");
+});
+
+// Facts under different names join, in object position and in rule constants.
+withStore((s) => {
+  addFact(s, "band signed_to cw");
+  addFact(s, "meridian acquired copper");
+  addRule(s, "roster", "?a signed_to ?b", ["?a signed_to ?l", "?b acquired ?l"]);
+  addRule(s, "special", "cw is_label yes", ["?b acquired cw"]);
+  s.addAlias("cw", "copper");
+  assert.equal(new Chainer(s).query(atom("band signed_to meridian")).length, 1, "join across alias");
+  assert.equal(new Chainer(s).query(atom("copper is_label yes")).length, 1, "alias in a rule");
+});
+
+// Re-pointing a canonical name carries its existing aliases along.
+withStore((s) => {
+  addFact(s, "a likes x");
+  s.addAlias("a", "b");
+  s.addAlias("b", "c");
+  for (const name of ["a", "b", "c"]) {
+    assert.equal(new Chainer(s).query(atom(`${name} likes ?o`)).length, 1, `chained alias ${name}`);
+  }
+});
+
+// One document stating a claim under two names is one piece of evidence.
+withStore((s) => {
+  addFact(s, "a likes x", { confidence: 0.5 });
+  addFact(s, "b likes x", { confidence: 0.5 });
+  s.addAlias("a", "b");
+  near(new Chainer(s).query(atom("b likes x"))[0]!.confidence, 0.5, "same claim, same document");
+});
+
+// ── Search limits ────────────────────────────────────────────────────────────
+
+// A contradiction past the 50th fact is still found, and all answers returned.
+withStore((s) => {
+  s.addConstraint("located_in");
+  for (let i = 0; i < 300; i++) addFact(s, `venue${i} located_in city`);
+  addFact(s, "zz located_in a");
+  addFact(s, "zz located_in b");
+  const { contradictions, incomplete } = sweep(s);
+  assert.deepEqual(contradictions.map((c) => c.subject), ["zz"], "late contradiction found");
+  assert.equal(incomplete.length, 0, "sweep was complete");
+  const chainer = new Chainer(s);
+  assert.equal(chainer.query(atom("?s located_in ?o")).length, 302, "no silent answer cap");
+  assert.equal(chainer.truncated, false);
+});
+
+// Hitting a limit is reported, not passed off as a full result.
+withStore((s) => {
+  s.addConstraint("likes");
+  for (let i = 0; i < 2100; i++) addFact(s, `hub likes x${i}`);
+  const chainer = new Chainer(s);
+  chainer.query(atom("hub likes ?o"));
+  assert.equal(chainer.truncated, true, "truncation is visible");
+  chainer.query(atom("hub likes x1"));
+  assert.equal(chainer.truncated, false, "and resets between queries");
+});
+withStore((s) => {
+  s.addConstraint("likes");
+  // 50 × 50 routes to a single conclusion: over the limit, nothing contradictory.
+  for (let i = 0; i < 50; i++) {
+    addFact(s, `hub a m${i}`);
+    addFact(s, `hub b n${i}`);
+  }
+  addRule(s, "wide", "?x likes thing", ["?x a ?y", "?x b ?z"]);
+  const { contradictions, incomplete } = sweep(s);
+  assert.equal(contradictions.length, 0);
+  assert.deepEqual(incomplete, [{ relation: "likes", subject: "hub" }], "incomplete sweep says so");
+});
+
+// A conflict that only a weaker proof overlaps with is still a conflict.
+withStore((s) => {
+  s.addConstraint("in");
+  addFact(s, "v in a", { doc: "d1", confidence: 0.9, to: "2020-01-01" });
+  addFact(s, "v in a", { doc: "d2", confidence: 0.5, from: "2024-01-01" });
+  addFact(s, "v in b", { from: "2023-01-01" });
+  assert.equal(sweep(s).contradictions.length, 1, "every proof's interval is considered");
+});
+
+// ── Confidence ───────────────────────────────────────────────────────────────
+
+// One fact reached through two rules is still one fact.
+withStore((s) => {
+  addFact(s, "a p b", { confidence: 0.5 });
+  addRule(s, "r1", "?x q ?y", ["?x p ?y"]);
+  addRule(s, "r2", "?x q ?y", ["?x p ?y"]);
+  const [answer] = new Chainer(s).query(atom("a q ?y"));
+  near(answer!.confidence, 0.5, "shared evidence counted once");
+  assert.equal(answer!.proofCount, 2);
+});
+
+// Partly shared evidence: 0.5 × (1 − (1 − 0.8)(1 − 0.6)) = 0.46.
+withStore((s) => {
+  addFact(s, "x shared y", { confidence: 0.5 });
+  addFact(s, "x left y", { confidence: 0.8 });
+  addFact(s, "x right y", { confidence: 0.6 });
+  addRule(s, "l", "?x q ?y", ["?x left ?y", "?x shared ?y"]);
+  addRule(s, "r", "?x q ?y", ["?x right ?y", "?x shared ?y"]);
+  near(new Chainer(s).query(atom("x q y"))[0]!.confidence, 0.46, "partial overlap");
+});
+
+// Separate documents still corroborate: 1 − (1 − 0.8)² = 0.96.
+withStore((s) => {
+  addFact(s, "x q y", { doc: "d1", confidence: 0.8 });
+  addFact(s, "x q y", { doc: "d2", confidence: 0.8 });
+  near(new Chainer(s).query(atom("x q y"))[0]!.confidence, 0.96, "independent sources");
+});
+
+// Going round in circles is not corroboration.
+withStore((s) => {
+  addFact(s, "a knows b", { confidence: 0.5 });
+  addRule(s, "sym", "?x knows ?y", ["?y knows ?x"]);
+  const [answer] = new Chainer(s).query(atom("a knows ?y"));
+  near(answer!.confidence, 0.5, "circular proof");
+  assert.equal(answer!.proofCount, 1);
+});
+
+// ── Rule identity and lineage ────────────────────────────────────────────────
+
+// Upserts return the row they touched, not the last row inserted.
+withStore((s) => {
+  const one = addRule(s, "one", "?x q ?y", ["?x p ?y"]);
+  addRule(s, "two", "?x r ?y", ["?x p ?y"]);
+  assert.equal(addRule(s, "one", "?x q ?y", ["?x p ?y"]), one, "rule id is stable");
+  const first = addFact(s, "a p b");
+  addFact(s, "c p d");
+  assert.equal(addFact(s, "a p b"), first, "fact id is stable");
+});
+
+// An LLM proposal is recorded as such, and can't overwrite a rule by name.
+withStore((s) => {
+  addFact(s, "a p b");
+  const hand = addRule(s, "infer", "?x unrelated ?y", ["?x p ?y"]);
+  s.insertEvalQuestion(atom("a q ?y"), [{ "?y": "b" }]);
+  const proposal: CandidateRule = {
+    name: "infer",
+    head: atom("?x q ?y"),
+    body: [atom("?x p ?y")],
+    confidence: 0.8,
+    shape: "custom",
+    origin: "llm",
+  };
+  const report = evolve(s, { proposer: () => [proposal] });
+  assert.equal(report.after.correct, 1);
+  const rules = s.allRules();
+  assert.equal(rules.find((r) => r.id === hand)?.head.relation, "unrelated", "hand rule untouched");
+  const added = rules.find((r) => r.id !== hand);
+  assert.equal(added?.origin, "llm", "origin recorded");
+  assert.deepEqual(
+    s.lineage().map((e) => [e.ruleId, e.event]),
+    ["proposed", "validated", "activated"].map((e) => [added?.id, e]),
+    "lineage belongs to the new rule",
+  );
+});
+
+console.log("All regression tests passed.");

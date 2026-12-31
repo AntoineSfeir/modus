@@ -83,7 +83,8 @@ export async function proposeWithLLM(store: Store, known: Set<string>): Promise<
       head: r.head,
       body: r.body,
       confidence: r.confidence,
-      shape: "chain", // shape tag is informational; LLM rules keep their own structure
+      shape: "custom",
+      origin: "llm",
     });
   }
   return out;

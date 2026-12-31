@@ -1,10 +1,10 @@
 import type {
   Answer,
-  Contradiction,
   GraphPayload,
   LineageEvent,
   MissingPremises,
   Rule,
+  SweepReport,
 } from "./types";
 
 async function get<T>(url: string): Promise<T> {
@@ -41,17 +41,14 @@ export function fetchDoc(path: string): Promise<{ path: string; text: string }> 
   );
 }
 
-export function fetchCheck(): Promise<{
-  constraints: number;
-  contradictions: Contradiction[];
-}> {
-  return get<{ constraints: number; contradictions: Contradiction[] }>("/api/check");
+export function fetchCheck(): Promise<SweepReport> {
+  return get<SweepReport>("/api/check");
 }
 
 export async function ask(
   goal: string,
   at?: string | null,
-): Promise<{ answers: Answer[]; missing: MissingPremises[] }> {
+): Promise<{ answers: Answer[]; missing: MissingPremises[]; truncated: boolean }> {
   const res = await fetch("/api/ask", {
     method: "POST",
     headers: { "content-type": "application/json" },
@@ -60,8 +57,13 @@ export async function ask(
   const body = (await res.json()) as {
     answers?: Answer[];
     missing?: MissingPremises[];
+    truncated?: boolean;
     error?: string;
   };
   if (!res.ok || body.error) throw new Error(body.error ?? `ask failed: ${res.status}`);
-  return { answers: body.answers ?? [], missing: body.missing ?? [] };
+  return {
+    answers: body.answers ?? [],
+    missing: body.missing ?? [],
+    truncated: body.truncated ?? false,
+  };
 }

@@ -76,6 +76,9 @@ async function main(): Promise<void> {
         const goal = parseGoal(rest.join(" "));
         const chainer = new Chainer(store);
         const answers = chainer.query(goal, { at });
+        if (chainer.truncated) {
+          console.log("Warning: the search hit its limit, so answers may be missing.");
+        }
         if (answers.length === 0) {
           console.log(`No proof found${at ? ` as of ${at}` : ""}. (modus doesn't guess.)`);
           const missing = chainer.abduce(goal, { at });
@@ -93,7 +96,7 @@ async function main(): Promise<void> {
             .map(([v, val]) => `${v} = ${val}`)
             .join(", ");
           const corroborated =
-            answer.proofCount > 1 ? `, ${answer.proofCount} independent proofs` : "";
+            answer.proofCount > 1 ? `, ${answer.proofCount} proofs` : "";
           console.log(
             `\nAnswer${bound ? `: ${bound}` : ""}  (confidence ${answer.confidence.toFixed(2)}${corroborated})`,
           );
@@ -104,8 +107,17 @@ async function main(): Promise<void> {
 
       case "check": {
         const { sweep } = await import("./reason/consistency.js");
-        const contradictions = sweep(store);
+        const { contradictions, incomplete } = sweep(store);
+        if (incomplete.length > 0) {
+          console.log(
+            `INCOMPLETE: the search hit its limit in ${incomplete.length} place(s), so contradictions may be missing:`,
+          );
+          for (const i of incomplete.slice(0, 10)) console.log(`  ${i.subject} ${i.relation} ?`);
+          if (incomplete.length > 10) console.log(`  …and ${incomplete.length - 10} more`);
+          process.exitCode = 1;
+        }
         if (contradictions.length === 0) {
+          if (incomplete.length > 0) break;
           console.log(
             `No contradictions across ${store.constraints().length} constraints. The graph is consistent with itself.`,
           );

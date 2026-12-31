@@ -64,6 +64,18 @@ function deductiveClosure(store: Store, active: Rule[], relations: string[]): Gr
   return { byRelation };
 }
 
+/**
+ * Rules are stored by name, and a proposer may reuse the name of a different
+ * rule. Suffix it rather than overwrite that rule and inherit its lineage.
+ */
+function unusedName(store: Store, name: string): string {
+  const taken = new Set(store.allRules().map((r) => r.name));
+  if (!taken.has(name)) return name;
+  let n = 2;
+  while (taken.has(`${name}#${n}`)) n++;
+  return `${name}#${n}`;
+}
+
 export function evolve(
   store: Store,
   opts: { maxGenerations?: number; proposer?: (known: Set<string>) => CandidateRule[] } = {},
@@ -88,7 +100,7 @@ export function evolve(
     const targets = [...new Set(questions.map((q) => q.goal.relation))];
     const vocab = relationVocabulary(store, active);
     const candidates = opts.proposer
-      ? opts.proposer(known)
+      ? opts.proposer(known).filter((c) => !known.has(signature(c.head, c.body)))
       : mineCandidates(vocab, targets, known, deductiveClosure(store, active, vocab));
 
     let best: { candidate: CandidateRule; result: BenchmarkResult } | null = null;
@@ -101,7 +113,7 @@ export function evolve(
         head: candidate.head,
         body: candidate.body,
         confidence: candidate.confidence,
-        origin: "mined",
+        origin: candidate.origin,
         status: "active",
         createdAt: "",
       };
@@ -122,11 +134,11 @@ export function evolve(
     // Archive interesting failures (gained coverage but paid in wrong answers).
     for (const miss of nearMisses.slice(0, 5)) {
       const id = store.insertRule({
-        name: miss.candidate.name,
+        name: unusedName(store, miss.candidate.name),
         head: miss.candidate.head,
         body: miss.candidate.body,
         confidence: miss.candidate.confidence,
-        origin: "mined",
+        origin: miss.candidate.origin,
         status: "rejected",
       });
       store.recordLineage(id, "proposed", { generation: gen, shape: miss.candidate.shape });
@@ -143,11 +155,11 @@ export function evolve(
     let afterAccept: BenchmarkResult | null = null;
     if (best) {
       const id = store.insertRule({
-        name: best.candidate.name,
+        name: unusedName(store, best.candidate.name),
         head: best.candidate.head,
         body: best.candidate.body,
         confidence: best.candidate.confidence,
-        origin: "mined",
+        origin: best.candidate.origin,
         status: "active",
       });
       store.recordLineage(id, "proposed", { generation: gen, shape: best.candidate.shape });

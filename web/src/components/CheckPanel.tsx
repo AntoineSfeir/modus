@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { fetchCheck } from "../api";
-import type { Contradiction, DocFocus } from "../types";
+import type { Contradiction, DocFocus, SweepReport } from "../types";
 import ProofTree from "./ProofTree";
 
 interface Props {
@@ -16,6 +16,7 @@ interface Props {
 export default function CheckPanel({ onOpenSource, onClose }: Props) {
   const [constraints, setConstraints] = useState<number | null>(null);
   const [contradictions, setContradictions] = useState<Contradiction[]>([]);
+  const [incomplete, setIncomplete] = useState<SweepReport["incomplete"]>([]);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -23,6 +24,7 @@ export default function CheckPanel({ onOpenSource, onClose }: Props) {
       .then((d) => {
         setConstraints(d.constraints);
         setContradictions(d.contradictions);
+        setIncomplete(d.incomplete);
       })
       .catch((e: unknown) => setError(e instanceof Error ? e.message : String(e)));
   }, []);
@@ -55,7 +57,18 @@ export default function CheckPanel({ onOpenSource, onClose }: Props) {
             {error}
           </div>
         )}
-        {constraints !== null && contradictions.length === 0 && !error && (
+        {incomplete.length > 0 && (
+          <div className="mb-3 rounded-lg border border-focus/40 bg-focus/10 px-3 py-2 font-sans text-xs leading-relaxed text-muted">
+            the search hit its limit in {incomplete.length} place
+            {incomplete.length === 1 ? "" : "s"}, so contradictions may be missing:{" "}
+            {incomplete
+              .slice(0, 5)
+              .map((i) => `${i.subject} ${i.relation.replaceAll("_", " ")}`)
+              .join(", ")}
+            {incomplete.length > 5 && ", …"}
+          </div>
+        )}
+        {constraints !== null && contradictions.length === 0 && incomplete.length === 0 && !error && (
           <div className="mt-6 text-center font-sans text-[12.5px] leading-relaxed text-muted">
             <div className="mb-1 text-[20px] text-proof">✓</div>
             no contradictions

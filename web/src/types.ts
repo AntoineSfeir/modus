@@ -86,6 +86,13 @@ export interface Contradiction {
   proofs: ProofNode[];
 }
 
+export interface SweepReport {
+  constraints: number;
+  contradictions: Contradiction[];
+  /** Subjects whose search hit a limit: conflicts there may be missed. */
+  incomplete: { relation: string; subject: string }[];
+}
+
 export interface GraphPayload {
   nodes: GraphNode[];
   links: GraphLink[];
