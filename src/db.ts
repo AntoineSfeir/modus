@@ -6,7 +6,9 @@ import type {
   EvalQuestion,
   Fact,
   LineageEvent,
+  RelationSignature,
   Rule,
+  Split,
 } from "./types.js";
 
 const SCHEMA = `
@@ -61,6 +63,12 @@ CREATE TABLE IF NOT EXISTS eval_questions (
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
+CREATE TABLE IF NOT EXISTS relation_types (
+  relation TEXT PRIMARY KEY,
+  subject  TEXT NOT NULL,             -- JSON string[]; empty = any type
+  object   TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS constraints (
   id         INTEGER PRIMARY KEY AUTOINCREMENT,
   type       TEXT NOT NULL,           -- functional
@@ -98,6 +106,13 @@ export class Store {
     }
     if (!cols.includes("valid_to")) {
       this.db.exec("ALTER TABLE facts ADD COLUMN valid_to TEXT");
+    }
+    const evalCols = (
+      this.db.prepare("PRAGMA table_info(eval_questions)").all() as { name: string }[]
+    ).map((c) => c.name);
+    if (!evalCols.includes("split")) {
+      this.db.exec("ALTER TABLE eval_questions ADD COLUMN split TEXT NOT NULL DEFAULT 'train'");
+      this.db.exec("ALTER TABLE eval_questions ADD COLUMN grading TEXT NOT NULL DEFAULT '{}'");
     }
     this.db.exec("CREATE INDEX IF NOT EXISTS idx_entities_canonical ON entities(canonical)");
     // Older versions could leave alias chains (a → b → c) and unregistered
@@ -297,26 +312,69 @@ export class Store {
     }));
   }
 
-  insertEvalQuestion(goal: Atom, expected: Bindings[], sourceDoc?: string): number {
+  insertEvalQuestion(
+    goal: Atom,
+    expected: Bindings[],
+    opts: Partial<Pick<EvalQuestion, "split" | "question" | "aliases" | "acceptable">> = {},
+  ): number {
+    const { split = "train", question = null, aliases = {}, acceptable = [] } = opts;
     const res = this.db
-      .prepare("INSERT INTO eval_questions (goal, expected, source_doc) VALUES (?, ?, ?)")
-      .run(JSON.stringify(goal), JSON.stringify(expected), sourceDoc ?? null);
+      .prepare("INSERT INTO eval_questions (goal, expected, split, grading) VALUES (?, ?, ?, ?)")
+      .run(
+        JSON.stringify(goal),
+        JSON.stringify(expected),
+        split,
+        JSON.stringify({ question, aliases, acceptable }),
+      );
     return Number(res.lastInsertRowid);
   }
 
-  evalQuestions(): EvalQuestion[] {
-    return (
+  evalQuestions(split?: Split): EvalQuestion[] {
+    const all = (
       this.db.prepare("SELECT * FROM eval_questions ORDER BY id").all() as Array<{
         id: number;
         goal: string;
         expected: string;
+        split: Split;
+        grading: string;
         source_doc: string | null;
       }>
+    ).map((r) => {
+      const grading = JSON.parse(r.grading) as Partial<EvalQuestion>;
+      return {
+        id: r.id,
+        goal: JSON.parse(r.goal) as Atom,
+        expected: JSON.parse(r.expected) as Bindings[],
+        split: r.split,
+        question: grading.question ?? null,
+        aliases: grading.aliases ?? {},
+        acceptable: grading.acceptable ?? [],
+        sourceDoc: r.source_doc,
+      };
+    });
+    return split ? all.filter((q) => q.split === split) : all;
+  }
+
+  setRelationTypes(sig: RelationSignature): void {
+    this.db
+      .prepare(
+        "INSERT INTO relation_types (relation, subject, object) VALUES (?, ?, ?) " +
+          "ON CONFLICT(relation) DO UPDATE SET subject = excluded.subject, object = excluded.object",
+      )
+      .run(sig.name, JSON.stringify(sig.subject), JSON.stringify(sig.object));
+  }
+
+  relationTypes(): RelationSignature[] {
+    return (
+      this.db.prepare("SELECT * FROM relation_types ORDER BY relation").all() as Array<{
+        relation: string;
+        subject: string;
+        object: string;
+      }>
     ).map((r) => ({
-      id: r.id,
-      goal: JSON.parse(r.goal) as Atom,
-      expected: JSON.parse(r.expected) as Bindings[],
-      sourceDoc: r.source_doc,
+      name: r.relation,
+      subject: JSON.parse(r.subject) as string[],
+      object: JSON.parse(r.object) as string[],
     }));
   }
 

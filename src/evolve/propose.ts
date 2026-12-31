@@ -36,7 +36,7 @@ export async function proposeWithLLM(store: Store, known: Set<string>): Promise<
   const client = new Anthropic();
   const facts = store.allFacts().slice(0, 50);
   const relations = [...new Set(facts.map((f) => f.relation))];
-  const goalShapes = [...new Set(store.evalQuestions().map((q) => q.goal.relation))];
+  const goalShapes = [...new Set(store.evalQuestions("train").map((q) => q.goal.relation))];
   const existing = store.activeRules();
 
   const response = await client.messages.parse({

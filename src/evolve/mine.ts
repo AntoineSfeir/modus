@@ -9,6 +9,7 @@
  *   implication:    rH(?x,?z) :- r1(?x,?z)           (r1 ≠ rH)
  */
 
+import type { TypeSystem } from "../reason/types.js";
 import type { Atom, Rule } from "../types.js";
 
 export type CandidateRule = Pick<Rule, "name" | "head" | "body" | "confidence"> & {
@@ -63,6 +64,7 @@ function hasSharedObjectSupport(g: GroundAtoms, r1: string, r2: string): boolean
  * @param relations  every relation usable in a body (stored facts + heads of active rules)
  * @param targets    relations worth deriving (the eval questions' relations)
  * @param known      signatures of rules that already exist (any status)
+ * @param types      drops candidates that would join, say, a city to a label (optional)
  * @param ground     deductive closure for support pruning (optional: no pruning without it)
  */
 export function mineCandidates(
@@ -70,12 +72,14 @@ export function mineCandidates(
   targets: string[],
   known: Set<string>,
   ground?: GroundAtoms,
+  types?: TypeSystem,
 ): CandidateRule[] {
   const rels = [...new Set(relations)].sort();
   const heads = [...new Set(targets)].sort();
   const out: CandidateRule[] = [];
 
   const push = (c: Omit<CandidateRule, "origin">) => {
+    if (types && !types.ruleFits(c)) return;
     const sig = signature(c.head, c.body);
     if (known.has(sig)) return;
     known.add(sig);

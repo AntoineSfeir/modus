@@ -9,15 +9,11 @@
 
 import { Chainer } from "../reason/chainer.js";
 import type { Store } from "../db.js";
-import type { Bindings, EvalQuestion, Rule } from "../types.js";
+import type { EvalQuestion, Rule } from "../types.js";
+import { grade, type Grade } from "./grade.js";
 
-export interface QuestionScore {
+export interface QuestionScore extends Grade {
   questionId: number;
-  /** How many of the expected bindings were proven. */
-  found: number;
-  expected: number;
-  /** Answers that match no expected binding. */
-  spurious: number;
 }
 
 export interface BenchmarkResult {
@@ -27,13 +23,6 @@ export interface BenchmarkResult {
   /** Some question's search hit a limit, so spurious answers may be uncounted. */
   truncated: boolean;
   perQuestion: QuestionScore[];
-}
-
-function sameBindings(a: Bindings, b: Bindings): boolean {
-  const ak = Object.keys(a);
-  const bk = Object.keys(b);
-  if (ak.length !== bk.length) return false;
-  return ak.every((k) => a[k] === b[k]);
 }
 
 export function benchmark(
@@ -53,33 +42,11 @@ export function benchmark(
     const chainer = new Chainer(store, rules);
     const answers = chainer.query(q.goal);
     if (chainer.truncated) result.truncated = true;
-    // Answers use canonical names, so expected bindings must too.
-    const expected = q.expected.map((exp) =>
-      Object.fromEntries(Object.entries(exp).map(([k, v]) => [k, store.resolveEntity(v)])),
-    );
-    let found = 0;
-    let spurious = 0;
-    const matched = new Set<number>();
-    for (const answer of answers) {
-      const idx = expected.findIndex(
-        (exp, i) => !matched.has(i) && sameBindings(answer.bindings, exp),
-      );
-      if (idx >= 0) {
-        matched.add(idx);
-        found += 1;
-      } else {
-        spurious += 1;
-      }
-    }
-    result.correct += found;
-    result.expectedTotal += q.expected.length;
-    result.spurious += spurious;
-    result.perQuestion.push({
-      questionId: q.id,
-      found,
-      expected: q.expected.length,
-      spurious,
-    });
+    const g = grade(q, answers.map((a) => a.bindings), (n) => store.resolveEntity(n));
+    result.correct += g.found;
+    result.expectedTotal += g.expected;
+    result.spurious += g.spurious;
+    result.perQuestion.push({ questionId: q.id, ...g });
   }
 
   return result;

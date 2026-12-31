@@ -125,7 +125,24 @@ export interface EvalQuestion {
   goal: Atom;
   /** The exhaustive set of acceptable bindings for the goal's variables. */
   expected: Bindings[];
+  /** Evolution sees only "train"; "test" is for reporting what it learned. */
+  split: Split;
+  /** The question in plain English, for baselines that don't speak goals. */
+  question: string | null;
+  /** Other names for expected answers: accepted name → name in `expected`. */
+  aliases: Record<string, string>;
+  /** True answers the documents don't support: neither required nor wrong. */
+  acceptable: string[];
   sourceDoc: string | null;
+}
+
+export type Split = "train" | "test";
+
+/** What kinds of entity a relation connects. An empty list means "any". */
+export interface RelationSignature {
+  name: string;
+  subject: string[];
+  object: string[];
 }
 
 /** One event in a rule's history: proposed, validated, activated, rejected, archived. */
@@ -148,5 +165,13 @@ export interface ExtractionResult {
 export interface DomainConfig {
   name: string;
   description: string;
-  relations: { name: string; description: string }[];
+  relations: {
+    name: string;
+    description: string;
+    /** Entity types allowed on each side; omit for "any". */
+    subject?: string[];
+    object?: string[];
+    /** Only rules conclude this relation: typed, but never extracted. */
+    derived?: boolean;
+  }[];
 }

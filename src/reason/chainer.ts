@@ -24,6 +24,7 @@ import type {
 } from "../types.js";
 import type { Store } from "../db.js";
 import { combineProofs } from "./confidence.js";
+import { TypeSystem } from "./types.js";
 
 const MAX_DEPTH = 8;
 /**
@@ -260,6 +261,7 @@ export class Chainer {
     const states = this.prove(goal, {}, 0, new Set());
     this.assumptionBudget = 0;
 
+    const types = TypeSystem.of(this.store);
     const seen = new Set<string>();
     const out: MissingPremises[] = [];
     for (const s of states) {
@@ -267,6 +269,8 @@ export class Chainer {
       const assume = s.assumptions.map((a) =>
         friendlyVars(substAtom(a, s.bindings)),
       );
+      // Don't suggest finding evidence for something that makes no sense.
+      if (!assume.every((a) => types.atomFits(a))) continue;
       const key = assume
         .map((a) => `${a.subject}|${a.relation}|${a.object}`)
         .sort()

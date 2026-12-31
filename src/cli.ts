@@ -15,9 +15,22 @@
 import { readFileSync } from "node:fs";
 import { Store } from "./db.js";
 import { Chainer, renderProof } from "./reason/chainer.js";
-import { extractDocument } from "./extract.js";
+import { extractDocument, loadSchema, storeTriples, TripleFileSchema } from "./extract.js";
 import { parseGoal } from "./goal.js";
-import type { DomainConfig, Rule } from "./types.js";
+import type { DomainConfig, Rule, Split } from "./types.js";
+
+function parseSplit(value: string | undefined): Split {
+  if (value !== "train" && value !== "test") {
+    throw new Error(`split must be "train" or "test", got ${JSON.stringify(value)}`);
+  }
+  return value;
+}
+
+/** Value of `--name value`, or undefined if the flag is absent. */
+function flag(args: string[], name: string): string | undefined {
+  const i = args.indexOf(name);
+  return i < 0 ? undefined : (args[i + 1] ?? "");
+}
 
 const DB_PATH = process.env.MODUS_DB ?? "modus.db";
 
@@ -33,6 +46,7 @@ async function main(): Promise<void> {
           throw new Error("usage: modus ingest <domain.json> <doc> [...docs]");
         }
         const domain = JSON.parse(readFileSync(domainPath, "utf8")) as DomainConfig;
+        loadSchema(store, domain);
         for (const doc of docs) {
           const text = readFileSync(doc, "utf8");
           process.stdout.write(`Extracting ${doc} ... `);
@@ -42,6 +56,36 @@ async function main(): Promise<void> {
             console.log(`  ✗ ${r.triple} — ${r.reason}`);
           }
         }
+        break;
+      }
+
+      case "import-triples": {
+        const [domainPath, triplesPath] = args;
+        if (!domainPath || !triplesPath) {
+          throw new Error("usage: modus import-triples <domain.json> <triples.json>");
+        }
+        const domain = JSON.parse(readFileSync(domainPath, "utf8")) as DomainConfig;
+        const file = TripleFileSchema.parse(JSON.parse(readFileSync(triplesPath, "utf8")));
+        loadSchema(store, domain);
+        let accepted = 0;
+        let rejected = 0;
+        for (const [doc, triples] of Object.entries(file.docs)) {
+          const text = readFileSync(doc, "utf8");
+          const result = storeTriples(store, domain, doc, text, triples, file.extractor);
+          accepted += result.accepted;
+          rejected += result.rejected.length;
+          for (const x of result.rejected) console.log(`  ✗ ${doc}: ${x.triple} — ${x.reason}`);
+        }
+        console.log(`${accepted} accepted, ${rejected} rejected`);
+        break;
+      }
+
+      case "load-schema": {
+        const [domainPath] = args;
+        if (!domainPath) throw new Error("usage: modus load-schema <domain.json>");
+        const domain = JSON.parse(readFileSync(domainPath, "utf8")) as DomainConfig;
+        loadSchema(store, domain);
+        console.log(`Loaded types for ${domain.relations.length} relations.`);
         break;
       }
 
@@ -108,6 +152,14 @@ async function main(): Promise<void> {
       case "check": {
         const { sweep } = await import("./reason/consistency.js");
         const { contradictions, incomplete } = sweep(store);
+        const { TypeSystem } = await import("./reason/types.js");
+        for (const clash of TypeSystem.of(store).clashes) {
+          console.log(`TYPE CLASH: "${clash.entity}" is used as two different kinds of thing:`);
+          for (const f of clash.facts) {
+            console.log(`  (${f.subject}, ${f.relation}, ${f.object}) ← ${f.sourceDoc ?? f.extractor}`);
+          }
+          process.exitCode = 1;
+        }
         if (incomplete.length > 0) {
           console.log(
             `INCOMPLETE: the search hit its limit in ${incomplete.length} place(s), so contradictions may be missing:`,
@@ -165,22 +217,40 @@ async function main(): Promise<void> {
         if (!evalsPath) throw new Error("usage: modus load-evals <evals.json>");
         const raw = JSON.parse(readFileSync(evalsPath, "utf8")) as Array<{
           goal: string;
-          expected: Record<string, string>[];
+          question?: string;
+          split?: string;
+          expected: (Record<string, string> & { aliases?: string[] })[];
+          acceptable?: string[];
         }>;
         store.clearEvalQuestions();
         for (const q of raw) {
-          const expected = q.expected.map((b) =>
-            Object.fromEntries(Object.entries(b).map(([k, v]) => [k, v.replaceAll("_", " ")])),
-          );
-          store.insertEvalQuestion(parseGoal(q.goal), expected);
+          const aliases: Record<string, string> = {};
+          const expected = q.expected.map(({ aliases: names = [], ...bindings }) => {
+            const clean = Object.fromEntries(
+              Object.entries(bindings).map(([k, v]) => [k, String(v).replaceAll("_", " ")]),
+            );
+            const [name] = Object.values(clean);
+            if (name !== undefined) for (const alias of names) aliases[alias] = name;
+            return clean;
+          });
+          store.insertEvalQuestion(parseGoal(q.goal), expected, {
+            split: parseSplit(q.split ?? "train"),
+            question: q.question ?? null,
+            aliases,
+            acceptable: q.acceptable ?? [],
+          });
         }
-        console.log(`Loaded ${raw.length} eval questions.`);
+        const test = store.evalQuestions("test").length;
+        console.log(`Loaded ${raw.length} eval questions (${raw.length - test} train, ${test} test).`);
         break;
       }
 
       case "eval": {
         const { benchmark } = await import("./evolve/benchmark.js");
-        const questions = store.evalQuestions();
+        const splitArg = flag(args, "--split");
+        const questions = store.evalQuestions(
+          splitArg === undefined ? undefined : parseSplit(splitArg),
+        );
         const result = benchmark(store, questions, store.activeRules());
         console.log(
           `correct ${result.correct}/${result.expectedTotal} · spurious ${result.spurious} · rules ${store.activeRules().length}`,
@@ -218,8 +288,13 @@ async function main(): Promise<void> {
           }
         }
         console.log(
-          `evolution: ${report.before.correct}/${report.before.expectedTotal} → ${report.after.correct}/${report.after.expectedTotal} correct, ${report.after.spurious} spurious`,
+          `evolution (train): ${report.before.correct}/${report.before.expectedTotal} → ${report.after.correct}/${report.after.expectedTotal} correct, ${report.after.spurious} spurious`,
         );
+        if (store.evalQuestions("test").length > 0) {
+          console.log("Held-out questions were not used. Score them with: eval --split test");
+        } else {
+          console.log("No held-out questions, so this only shows the rules fit what they were chosen on.");
+        }
         break;
       }
 
@@ -259,6 +334,8 @@ async function main(): Promise<void> {
             "modus — facts trace to sources, rules trace to evidence",
             "",
             "  ingest <domain.json> <doc> [...docs]",
+            "  import-triples <domain.json> <triples.json>  (verify and store triples extracted elsewhere)",
+            "  load-schema <domain.json>   (what kinds of entity each relation connects)",
             "  load-rules <rules.json>",
             '  ask "<s> <r> <o>" [--at YYYY-MM-DD]   (?terms are variables; --at = as of a date)',
             "  check            (contradiction sweep over functional constraints)",
@@ -267,7 +344,7 @@ async function main(): Promise<void> {
             "  alias <name> <canonical>",
             "  seed-demo        (offline demo facts, no API needed)",
             "  load-evals <evals.json>",
-            "  eval             (score active rules against the eval set)",
+            "  eval [--split train|test]   (score active rules)",
             "  evolve [--llm]   (propose rules, keep what provably helps)",
             "  lineage          (every rule's history: proposed/validated/activated/rejected)",
             "  stats",

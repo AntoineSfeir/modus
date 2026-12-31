@@ -13,16 +13,18 @@ modus answers multi-hop questions over your documents and proves every step. It 
 1. **Extraction (LLM, constrained).** An LLM reads documents and fills in `(subject, relation, object)` triples against a fixed relation schema. It cannot invent relation types, and every triple must carry a verbatim supporting quote. Any triple whose quote can't be located in the source document is rejected — hallucinated evidence never enters the graph.
 2. **Storage (SQLite).** Facts with full provenance (source doc, character span, confidence, extractor), entities with an alias table, rules with lineage.
 3. **Reasoning (deterministic, frozen).** A backward-chaining inference engine proves queries against facts + Horn rules, producing proof trees with confidence propagated along every path. No LLM is involved at query time. This kernel never changes.
-4. **Evolution (the Darwin Gödel Machine pattern, applied to knowledge instead of code).** Candidate rules are *proposed* — by a deterministic pattern miner, or by an LLM that sees fact shapes but never the eval answers — then *scored empirically* against a held-out eval set. A candidate is accepted only if it strictly increases correct answers without adding wrong ones; one winner is activated per generation and everything rescored, so later generations build on earlier discoveries. Every decision is recorded in rule lineage: facts trace to sources, rules trace to the evidence that earned them.
+4. **Evolution (the Darwin Gödel Machine pattern, applied to knowledge instead of code).** Candidate rules are *proposed* — by a deterministic pattern miner, or by an LLM that sees fact shapes but never the eval answers — then *scored empirically* against a set of training questions. Questions marked `"split": "test"` are never shown to evolution, so they can measure whether the rules generalize. A candidate is accepted only if it strictly increases correct answers without adding wrong ones; one winner is activated per generation and everything rescored, so later generations build on earlier discoveries. Every decision is recorded in rule lineage: facts trace to sources, rules trace to the evidence that earned them.
 
 ```
 $ npx tsx src/cli.ts evolve     # fresh graph, zero rules, 2/8 eval questions provable
-gen 1: scored 115 candidates · accepted signed_to<-signed_to~acquired → 4/8 correct
-gen 2: scored 120 candidates · accepted based_in<-signed_to+based_in → 6/8 correct
-gen 3: scored 125 candidates · accepted performed_in<-performs_at+located_in → 7/8 correct
-gen 4: scored 138 candidates · accepted performed_in<-member_of+performed_in → 8/8 correct
-evolution: 2/8 → 8/8 correct, 0 spurious
+gen 1: scored 7 candidates · accepted signed_to<-signed_to~acquired → 4/8 correct
+gen 2: scored 9 candidates · accepted based_in<-signed_to+based_in → 6/8 correct
+gen 3: scored 12 candidates · accepted performed_in<-performs_at+located_in → 7/8 correct
+gen 4: scored 14 candidates · accepted performed_in<-member_of+performed_in → 8/8 correct
+evolution (train): 2/8 → 8/8 correct, 0 spurious
 ```
+
+The sample's questions are all training questions, so 8/8 shows the rules fit, not that they generalize.
 
 Note gen 4: it uses `performed_in` in a rule body — a relation that only became derivable when gen 3's rule was accepted. The system bootstraps on its own discoveries.
 
@@ -91,14 +93,15 @@ Every line is a claim, every leaf is a quote you can check.
 | Command | What it does |
 |---|---|
 | `ingest <domain.json> <doc> [...]` | Extract triples from documents, verify evidence quotes, store with provenance |
+| `load-schema <domain.json>` | Load what kinds of entity each relation connects (`ingest` and `seed-demo` do this too) |
 | `load-rules <rules.json>` | Load or update inference rules |
 | `ask "<s> <r> <o>" [--at YYYY-MM-DD]` | Prove a goal; `?terms` are variables; `--at` restricts to facts valid on that date. When nothing is provable, abduction names the smallest missing premises that would complete a proof |
-| `check` | Contradiction sweep: derive everything, flag functional-constraint violations with both proofs |
+| `check` | Contradiction sweep: derive everything, flag functional-constraint violations with both proofs, and entities used as two kinds of thing |
 | `load-constraints <constraints.json>` | Declare functional relations ("one object per subject at a time") |
 | `facts` | List stored facts with source spans |
 | `alias <name> <canonical>` | Merge two names for the same entity, including in facts already stored |
-| `load-evals <evals.json>` | Load the held-out eval questions (the evolution fitness function) |
-| `eval` | Score the active rules against the eval set |
+| `load-evals <evals.json>` | Load eval questions; each may set `split` to `train` (the default, evolution's fitness function) or `test` (held out) |
+| `eval [--split train\|test]` | Score the active rules against the eval questions |
 | `evolve [--llm]` | Propose candidate rules, keep only what provably helps, record lineage |
 | `lineage` | Every rule's history: proposed → validated → activated (or rejected, with scores) |
 | `seed-demo` | Offline demo facts with verified source spans |
@@ -113,6 +116,7 @@ Database path defaults to `./modus.db` (override with `MODUS_DB`). Extraction mo
 - **"I don't know" is a feature.** No proof means no answer — not a confident guess.
 - **Confidence is honest.** Extraction confidence and rule confidence multiply along proof paths, so a shaky 3-hop answer *says* it's shaky. Several proofs of the same answer combine into the probability that at least one holds, counting any fact or rule application they share only once. Separate evidence raises confidence; the same evidence reached by two routes doesn't.
 - **"Didn't find" is not "doesn't exist".** Search is bounded (8 rule steps deep, with a work budget per query). When a query or the contradiction sweep hits its budget, it says the result is incomplete rather than reporting a clean bill of health.
+- **Types narrow suggestions, not truth.** Relations can declare what they connect (`signed_to`: artist → label). That rules out nonsensical candidate rules and missing-premise hints, but never proves or blocks an answer.
 - **Facts live in time.** Every fact can carry a validity interval; a proof is only valid where its premises' intervals overlap, and `--at` asks what was provable on a given date.
 - **Events are entities.** An n-ary happening (who played, where, when) becomes an event node with binary role edges (`headlined`, `held_at`, `held_on`) — the kernel stays binary, the structure stays queryable.
 - **Failure is informative.** When no proof exists, abduction reports the smallest set of missing premises that would complete one — "I don't know, but here is exactly what would change that."

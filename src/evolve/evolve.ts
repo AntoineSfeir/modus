@@ -4,7 +4,8 @@
  *
  *   1. Candidates are PROPOSED (statistical miner here, LLM proposer in
  *      propose.ts) — proposers have no authority over truth.
- *   2. Each candidate is SCORED empirically on the held-out eval set.
+ *   2. Each candidate is SCORED empirically on the training questions. Test
+ *      questions are never read here, not even their goals.
  *   3. A candidate is ACCEPTED only if it strictly increases correct answers
  *      without adding spurious ones; the single best candidate is activated
  *      per generation, then everything is rescored against the new baseline.
@@ -17,6 +18,7 @@ import { Chainer } from "../reason/chainer.js";
 import type { Store } from "../db.js";
 import type { EvalQuestion, Rule } from "../types.js";
 import { benchmark, improves, type BenchmarkResult } from "./benchmark.js";
+import { TypeSystem } from "../reason/types.js";
 import { mineCandidates, signature, type CandidateRule, type GroundAtoms } from "./mine.js";
 
 export interface GenerationReport {
@@ -81,9 +83,10 @@ export function evolve(
   opts: { maxGenerations?: number; proposer?: (known: Set<string>) => CandidateRule[] } = {},
 ): EvolveReport {
   const maxGenerations = opts.maxGenerations ?? 10;
-  const questions: EvalQuestion[] = store.evalQuestions();
+  const questions: EvalQuestion[] = store.evalQuestions("train");
+  const types = TypeSystem.of(store);
   if (questions.length === 0) {
-    throw new Error("No eval questions loaded. Run load-evals first — evolution needs a fitness function.");
+    throw new Error("No training questions loaded. Run load-evals first — evolution needs a fitness function.");
   }
 
   const generations: GenerationReport[] = [];
@@ -100,8 +103,10 @@ export function evolve(
     const targets = [...new Set(questions.map((q) => q.goal.relation))];
     const vocab = relationVocabulary(store, active);
     const candidates = opts.proposer
-      ? opts.proposer(known).filter((c) => !known.has(signature(c.head, c.body)))
-      : mineCandidates(vocab, targets, known, deductiveClosure(store, active, vocab));
+      ? opts.proposer(known).filter(
+            (c) => !known.has(signature(c.head, c.body)) && types.ruleFits(c),
+          )
+      : mineCandidates(vocab, targets, known, deductiveClosure(store, active, vocab), types);
 
     let best: { candidate: CandidateRule; result: BenchmarkResult } | null = null;
     const nearMisses: { candidate: CandidateRule; result: BenchmarkResult }[] = [];

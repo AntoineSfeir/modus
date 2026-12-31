@@ -6,9 +6,11 @@
 import assert from "node:assert/strict";
 import { Store } from "./db.js";
 import { evolve } from "./evolve/evolve.js";
+import { grade } from "./evolve/grade.js";
 import type { CandidateRule } from "./evolve/mine.js";
 import { Chainer } from "./reason/chainer.js";
 import { sweep } from "./reason/consistency.js";
+import { TypeSystem } from "./reason/types.js";
 import type { Atom } from "./types.js";
 
 const atom = (s: string): Atom => {
@@ -224,6 +226,64 @@ withStore((s) => {
     ["proposed", "validated", "activated"].map((e) => [added?.id, e]),
     "lineage belongs to the new rule",
   );
+});
+
+// ── Held-out questions ───────────────────────────────────────────────────────
+
+// Evolution never learns from a test question, even one it could answer.
+withStore((s) => {
+  addFact(s, "a p b");
+  addFact(s, "a r c");
+  s.insertEvalQuestion(atom("a q ?y"), [{ "?y": "b" }], { split: "train" });
+  s.insertEvalQuestion(atom("a hidden ?y"), [{ "?y": "c" }], { split: "test" });
+  const report = evolve(s);
+  assert.equal(report.after.expectedTotal, 1, "only training questions are scored");
+  assert.ok(
+    s.allRules().every((r) => r.head.relation !== "hidden"),
+    "no rule targets a test question",
+  );
+});
+withStore((s) => {
+  addFact(s, "a p b");
+  s.insertEvalQuestion(atom("a q ?y"), [{ "?y": "b" }], { split: "test" });
+  assert.throws(() => evolve(s), /training questions/, "test questions alone aren't enough");
+});
+
+// ── Grading ──────────────────────────────────────────────────────────────────
+
+withStore((s) => {
+  s.insertEvalQuestion(atom("x in ?a"), [{ "?a": "Omaha" }, { "?a": "The Faint" }], {
+    aliases: { "Faint, the band": "The Faint" },
+    acceptable: ["Lincoln"],
+  });
+  const [q] = s.evalQuestions();
+  const score = (...names: string[]) => grade(q!, names.map((n) => ({ "?a": n })));
+  assert.deepEqual(score("omaha, Nebraska", "faint"), { found: 2, expected: 2, spurious: 0 });
+  assert.deepEqual(score("Omaha", "omaha"), { found: 1, expected: 2, spurious: 0 }, "no double credit");
+  assert.deepEqual(score("Lincoln"), { found: 0, expected: 2, spurious: 0 }, "acceptable is neutral");
+  assert.deepEqual(score("Boston"), { found: 0, expected: 2, spurious: 1 });
+});
+
+// ── Entity types ─────────────────────────────────────────────────────────────
+
+withStore((s) => {
+  s.setRelationTypes({ name: "signed_to", subject: ["artist", "person"], object: ["label"] });
+  s.setRelationTypes({ name: "member_of", subject: ["person"], object: ["artist"] });
+  s.setRelationTypes({ name: "based_in", subject: ["label", "person"], object: ["city"] });
+  addFact(s, "ramona member_of velvet");
+  addFact(s, "velvet signed_to copper");
+  addFact(s, "copper based_in lafayette");
+  addRule(s, "scene", "?a based_in ?c", ["?a signed_to ?l", "?l based_in ?c"]);
+  addRule(s, "band", "?p based_in ?c", ["?p member_of ?b", "?b based_in ?c"]);
+  const types = TypeSystem.of(s);
+  assert.ok(types.atomFits(atom("ramona signed_to copper")));
+  assert.ok(!types.atomFits(atom("ramona signed_to velvet")), "a band is not a label");
+  assert.ok(types.atomFits(atom("stranger signed_to somewhere")), "unknown entities fit anywhere");
+  assert.ok(!types.ruleFits({ head: atom("?x based_in ?z"), body: [atom("?x signed_to ?z")] }));
+  const hints = new Chainer(s).abduce(atom("ramona based_in nowhere")).flatMap((m) => m.assume);
+  assert.ok(hints.every((a) => types.atomFits(a)), "abduction only suggests sensible premises");
+  addFact(s, "copper member_of velvet");
+  assert.deepEqual(TypeSystem.of(s).clashes.map((c) => c.entity), ["copper"], "clash is reported");
 });
 
 console.log("All regression tests passed.");

@@ -9,6 +9,8 @@
 
 import { readFileSync } from "node:fs";
 import type { Store } from "./db.js";
+import { loadSchema } from "./extract.js";
+import type { DomainConfig } from "./types.js";
 import { locateQuote } from "./verify.js";
 
 interface Seed {
@@ -133,6 +135,10 @@ const SEEDS: Seed[] = [
 ];
 
 export function seedDemo(store: Store, repoRoot: URL): number {
+  loadSchema(
+    store,
+    JSON.parse(readFileSync(new URL("corpus/sample/domain.json", repoRoot), "utf8")) as DomainConfig,
+  );
   let inserted = 0;
   for (const s of SEEDS) {
     const text = readFileSync(new URL(s.doc, repoRoot), "utf8");
