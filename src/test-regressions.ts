@@ -249,6 +249,19 @@ withStore((s) => {
   assert.throws(() => evolve(s), /training questions/, "test questions alone aren't enough");
 });
 
+// A true answer missing from the key sinks a good rule under the strict gate,
+// but not the balanced one, which still refuses rules that are mostly wrong.
+for (const gate of ["strict", "balanced"] as const) {
+  withStore((s) => {
+    for (const o of ["b", "c", "d", "unlisted"]) addFact(s, `a good ${o}`);
+    for (const o of ["b", ...Array.from({ length: 30 }, (_, i) => `junk${i}`)]) addFact(s, `a bad ${o}`);
+    s.insertEvalQuestion(atom("a q ?y"), ["b", "c", "d"].map((y) => ({ "?y": y })));
+    evolve(s, { gate });
+    const kept = s.activeRules().map((r) => r.name);
+    assert.deepEqual(kept, gate === "strict" ? [] : ["q<-good"], `${gate} gate`);
+  });
+}
+
 // ── Grading ──────────────────────────────────────────────────────────────────
 
 withStore((s) => {

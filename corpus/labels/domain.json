@@ -1,0 +1,17 @@
+{
+  "name": "record-labels",
+  "description": "record labels, the people who founded them, and those people's bands",
+  "relations": [
+    { "name": "signed_to", "subject": ["band", "person"], "object": ["label"], "description": "a band or solo artist has released music on a record label, at any time" },
+    { "name": "founded_by", "subject": ["label"], "object": ["person"], "description": "a record label was founded or co-founded by a person (one triple per founder)" },
+    { "name": "based_in", "subject": ["label"], "object": ["city"], "description": "a record label is or was headquartered in a city (city name only, no state or country)" },
+    { "name": "formed_in", "subject": ["band"], "object": ["city"], "description": "a band was formed in, or originates from, a city (city name only, no state or country)" },
+    { "name": "member_of", "subject": ["person"], "object": ["band"], "description": "a person is or was a member of a band" },
+    { "name": "label_city", "subject": ["band"], "object": ["city"], "description": "where a band's record label is based", "derived": true },
+    { "name": "label_founder", "subject": ["band"], "object": ["person"], "description": "who founded a band's record label", "derived": true },
+    { "name": "founder_band", "subject": ["label"], "object": ["band"], "description": "a band that a label's founder was in", "derived": true },
+    { "name": "founder_scene", "subject": ["label"], "object": ["city"], "description": "where the bands of a label's founder were formed", "derived": true },
+    { "name": "band_label", "subject": ["person"], "object": ["label"], "description": "a label that released music by a person's band", "derived": true },
+    { "name": "scene", "subject": ["person"], "object": ["city"], "description": "where a person's bands were formed", "derived": true }
+  ]
+}

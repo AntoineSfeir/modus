@@ -6,8 +6,8 @@
  *      propose.ts) — proposers have no authority over truth.
  *   2. Each candidate is SCORED empirically on the training questions. Test
  *      questions are never read here, not even their goals.
- *   3. A candidate is ACCEPTED only if it strictly increases correct answers
- *      without adding spurious ones; the single best candidate is activated
+ *   3. A candidate is ACCEPTED only if it passes the gate (benchmark.ts): by
+ *      default, more correct answers and no spurious ones. The single best candidate is activated
  *      per generation, then everything is rescored against the new baseline.
  *   4. Every decision is RECORDED in rule lineage: scores, generation, shape.
  *
@@ -17,7 +17,7 @@
 import { Chainer } from "../reason/chainer.js";
 import type { Store } from "../db.js";
 import type { EvalQuestion, Rule } from "../types.js";
-import { benchmark, improves, type BenchmarkResult } from "./benchmark.js";
+import { beats, benchmark, improves, type BenchmarkResult, type Gate } from "./benchmark.js";
 import { TypeSystem } from "../reason/types.js";
 import { mineCandidates, signature, type CandidateRule, type GroundAtoms } from "./mine.js";
 
@@ -80,9 +80,10 @@ function unusedName(store: Store, name: string): string {
 
 export function evolve(
   store: Store,
-  opts: { maxGenerations?: number; proposer?: (known: Set<string>) => CandidateRule[] } = {},
+  opts: { maxGenerations?: number; gate?: Gate; proposer?: (known: Set<string>) => CandidateRule[] } = {},
 ): EvolveReport {
   const maxGenerations = opts.maxGenerations ?? 10;
+  const gate = opts.gate ?? "strict";
   const questions: EvalQuestion[] = store.evalQuestions("train");
   const types = TypeSystem.of(store);
   if (questions.length === 0) {
@@ -123,12 +124,8 @@ export function evolve(
         createdAt: "",
       };
       const result = benchmark(store, questions, [...active, trial]);
-      if (improves(result, baseline)) {
-        if (
-          best === null ||
-          result.correct > best.result.correct ||
-          (result.correct === best.result.correct && result.spurious < best.result.spurious)
-        ) {
+      if (improves(result, baseline, gate)) {
+        if (best === null || beats(result, best.result, gate)) {
           best = { candidate, result };
         }
       } else if (result.correct > baseline.correct) {
@@ -153,7 +150,8 @@ export function evolve(
         spurious: miss.result.spurious,
         baselineCorrect: baseline.correct,
         baselineSpurious: baseline.spurious,
-        reason: "added spurious answers",
+        gate,
+        reason: gate === "strict" ? "added spurious answers" : "too many spurious answers for what it gained",
       });
     }
 
@@ -170,6 +168,7 @@ export function evolve(
       store.recordLineage(id, "proposed", { generation: gen, shape: best.candidate.shape });
       store.recordLineage(id, "validated", {
         generation: gen,
+        gate,
         correct: best.result.correct,
         spurious: best.result.spurious,
         baselineCorrect: baseline.correct,

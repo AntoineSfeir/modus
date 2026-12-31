@@ -12,7 +12,7 @@
  * Database path: MODUS_DB env var, default ./modus.db
  */
 
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { Store } from "./db.js";
 import { Chainer, renderProof } from "./reason/chainer.js";
 import { extractDocument, loadSchema, storeTriples, TripleFileSchema } from "./extract.js";
@@ -275,7 +275,11 @@ async function main(): Promise<void> {
           console.log(`LLM proposed ${proposals.length} candidate rules.`);
           proposer = () => proposals;
         }
-        const report = evolve(store, { proposer });
+        const gate = flag(args, "--gate") ?? "strict";
+        if (gate !== "strict" && gate !== "balanced") {
+          throw new Error(`gate must be "strict" or "balanced", got "${gate}"`);
+        }
+        const report = evolve(store, { proposer, gate });
         for (const g of report.generations) {
           const acc = g.accepted
             ? `accepted ${g.accepted.name} (${g.accepted.shape}) → ${g.afterAccept?.correct}/${g.afterAccept?.expectedTotal} correct`
@@ -295,6 +299,34 @@ async function main(): Promise<void> {
         } else {
           console.log("No held-out questions, so this only shows the rules fit what they were chosen on.");
         }
+        break;
+      }
+
+      case "baseline": {
+        const { runBaseline } = await import("./baseline.js");
+        const mode = args[0];
+        const out = flag(args, "--out");
+        if ((mode !== "closed" && mode !== "open") || !out) {
+          throw new Error("usage: modus baseline closed|open --out <answers.json> [--split test]");
+        }
+        const questions = store.evalQuestions(parseSplit(flag(args, "--split") ?? "test"));
+        const docs = [...new Set(store.allFacts().flatMap((f) => f.sourceDoc ?? []))].sort();
+        const result = await runBaseline(
+          mode,
+          questions,
+          docs.map((path) => ({ path, text: readFileSync(path, "utf8") })),
+        );
+        writeFileSync(out, JSON.stringify(result, null, 1) + "\n");
+        console.log(`Wrote ${result.answers.length} answers to ${out}.`);
+        break;
+      }
+
+      case "compare": {
+        const { compare } = await import("./baseline.js");
+        const split = parseSplit(flag(args, "--split") ?? "test");
+        const splitAt = args.indexOf("--split");
+        const files = args.filter((_, i) => splitAt < 0 || (i !== splitAt && i !== splitAt + 1));
+        console.log(compare(store, store.evalQuestions(split), files));
         break;
       }
 
@@ -345,7 +377,9 @@ async function main(): Promise<void> {
             "  seed-demo        (offline demo facts, no API needed)",
             "  load-evals <evals.json>",
             "  eval [--split train|test]   (score active rules)",
-            "  evolve [--llm]   (propose rules, keep what provably helps)",
+            "  baseline closed|open --out <answers.json>   (ask an LLM the same questions)",
+            "  compare [answers.json ...] [--split test]   (score modus and baselines side by side)",
+            "  evolve [--llm] [--gate strict|balanced]   (propose rules, keep what helps; balanced suits incomplete answer keys)",
             "  lineage          (every rule's history: proposed/validated/activated/rejected)",
             "  stats",
           ].join("\n"),

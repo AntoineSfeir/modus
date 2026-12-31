@@ -1,0 +1,2228 @@
+[
+ {
+  "goal": "the_specials label_founder ?a",
+  "question": "Who founded a record label that released The Specials's music?",
+  "split": "train",
+  "cluster": "2 Tone Records",
+  "expected": [
+   {
+    "?a": "Jerry Dammers",
+    "aliases": [
+     "Jeremy David Hounsell Dammers"
+    ]
+   }
+  ],
+  "acceptable": [
+   "Chris Wright",
+   "Christopher Norman Wright",
+   "Nik Powell",
+   "Richard Branson",
+   "Richard Charles Nicholas Branson",
+   "Sir Richard Branson",
+   "Sir Richard Charles Nicholas Branson",
+   "Terry Ellis",
+   "Thomas Dennis Newman",
+   "Tom Newman"
+  ]
+ },
+ {
+  "goal": "2_tone_records founder_band ?a",
+  "question": "Which bands has a founder of 2 Tone Records been a member of?",
+  "split": "train",
+  "cluster": "2 Tone Records",
+  "expected": [
+   {
+    "?a": "The Specials",
+    "aliases": [
+     "Specials"
+    ]
+   },
+   {
+    "?a": "The Special AKA",
+    "aliases": []
+   }
+  ],
+  "acceptable": []
+ },
+ {
+  "goal": "2_tone_records founder_scene ?a",
+  "question": "In which cities were the bands of 2 Tone Records's founders formed?",
+  "split": "train",
+  "cluster": "2 Tone Records",
+  "expected": [
+   {
+    "?a": "Coventry",
+    "aliases": [
+     "Coventry, England, UK",
+     "Coventry, England, United Kingdom",
+     "Coventry, Warwickshire",
+     "Coventry, West Midlands"
+    ]
+   }
+  ],
+  "acceptable": []
+ },
+ {
+  "goal": "jerry_dammers band_label ?a",
+  "question": "Which record labels have released music by bands Jerry Dammers was a member of?",
+  "split": "train",
+  "cluster": "2 Tone Records",
+  "expected": [
+   {
+    "?a": "2 Tone Records",
+    "aliases": [
+     "Two-Tone Records"
+    ]
+   }
+  ],
+  "acceptable": [
+   "Chrysalis Records",
+   "LC 1626",
+   "Virgin Records"
+  ]
+ },
+ {
+  "goal": "jerry_dammers scene ?a",
+  "question": "In which cities were the bands Jerry Dammers was a member of formed?",
+  "split": "train",
+  "cluster": "2 Tone Records",
+  "expected": [
+   {
+    "?a": "Coventry",
+    "aliases": [
+     "Coventry, England, UK",
+     "Coventry, England, United Kingdom",
+     "Coventry, Warwickshire",
+     "Coventry, West Midlands"
+    ]
+   }
+  ],
+  "acceptable": []
+ },
+ {
+  "goal": "biff_bang_pow! label_founder ?a",
+  "question": "Who founded a record label that released Biff Bang Pow!'s music?",
+  "split": "test",
+  "cluster": "Creation Records",
+  "expected": [
+   {
+    "?a": "Alan McGee",
+    "aliases": [
+     "359 MUSIC"
+    ]
+   }
+  ],
+  "acceptable": []
+ },
+ {
+  "goal": "creation_records founder_band ?a",
+  "question": "Which bands has a founder of Creation Records been a member of?",
+  "split": "test",
+  "cluster": "Creation Records",
+  "expected": [
+   {
+    "?a": "Biff Bang Pow!",
+    "aliases": []
+   }
+  ],
+  "acceptable": []
+ },
+ {
+  "goal": "creation_records founder_scene ?a",
+  "question": "In which cities were the bands of Creation Records's founders formed?",
+  "split": "test",
+  "cluster": "Creation Records",
+  "expected": [
+   {
+    "?a": "London",
+    "aliases": [
+     "Augusta",
+     "Big Smoke",
+     "Kaerlud",
+     "Karelundein",
+     "LDN",
+     "Llan Dian",
+     "Llyn Dain",
+     "Lon.",
+     "Lond.",
+     "Londini",
+     "Londiniensium",
+     "Londinio",
+     "Londinion",
+     "Londinium",
+     "London",
+     "London U.K.",
+     "London UK",
+     "London, England",
+     "London, UK",
+     "London, United Kingdom",
+     "Loniniensi",
+     "Loñ",
+     "Loñ.",
+     "Lunden",
+     "Lundenburgh",
+     "Lundenburh",
+     "Lundenwic",
+     "Trinovantum",
+     "the Big Smoke"
+    ]
+   }
+  ],
+  "acceptable": []
+ },
+ {
+  "goal": "alan_mcgee band_label ?a",
+  "question": "Which record labels have released music by bands Alan McGee was a member of?",
+  "split": "test",
+  "cluster": "Creation Records",
+  "expected": [
+   {
+    "?a": "Creation Records",
+    "aliases": []
+   }
+  ],
+  "acceptable": []
+ },
+ {
+  "goal": "alan_mcgee scene ?a",
+  "question": "In which cities were the bands Alan McGee was a member of formed?",
+  "split": "test",
+  "cluster": "Creation Records",
+  "expected": [
+   {
+    "?a": "London",
+    "aliases": [
+     "Augusta",
+     "Big Smoke",
+     "Kaerlud",
+     "Karelundein",
+     "LDN",
+     "Llan Dian",
+     "Llyn Dain",
+     "Lon.",
+     "Lond.",
+     "Londini",
+     "Londiniensium",
+     "Londinio",
+     "Londinion",
+     "Londinium",
+     "London",
+     "London U.K.",
+     "London UK",
+     "London, England",
+     "London, UK",
+     "London, United Kingdom",
+     "Loniniensi",
+     "Loñ",
+     "Loñ.",
+     "Lunden",
+     "Lundenburgh",
+     "Lundenburh",
+     "Lundenwic",
+     "Trinovantum",
+     "the Big Smoke"
+    ]
+   }
+  ],
+  "acceptable": []
+ },
+ {
+  "goal": "lcd_soundsystem label_city ?a",
+  "question": "In which city is a record label that released LCD Soundsystem's music based?",
+  "split": "train",
+  "cluster": "DFA Records",
+  "expected": [
+   {
+    "?a": "New York City",
+    "aliases": [
+     "Big Apple",
+     "Capital of the World",
+     "Center of the Universe",
+     "City of New York",
+     "Empire City",
+     "N. Y.",
+     "N. Y. C.",
+     "N. Y., N. Y.",
+     "N.Y.",
+     "N.Y.C.",
+     "NY",
+     "NY City",
+     "NY, NY",
+     "NYC",
+     "New York",
+     "New York (NY)",
+     "New York (city)",
+     "New York City (NYC)",
+     "New York City, NY",
+     "New York City, New York",
+     "New York City, New York, United States",
+     "New York City, USA",
+     "New York City, United States",
+     "New York City, United States of America",
+     "New York, N.Y.",
+     "New York, NY",
+     "New York, New York",
+     "New York, New York, USA",
+     "city of New York",
+     "the five boroughs",
+     "紐約市"
+    ]
+   }
+  ],
+  "acceptable": []
+ },
+ {
+  "goal": "lcd_soundsystem label_founder ?a",
+  "question": "Who founded a record label that released LCD Soundsystem's music?",
+  "split": "train",
+  "cluster": "DFA Records",
+  "expected": [
+   {
+    "?a": "James Murphy",
+    "aliases": [
+     "James Jeremiah Murphy"
+    ]
+   },
+   {
+    "?a": "Tim Goldsworthy",
+    "aliases": []
+   },
+   {
+    "?a": "Jonathan Galkin",
+    "aliases": []
+   }
+  ],
+  "acceptable": [
+   "B.G. De Sylva",
+   "B.G. DeSylva",
+   "Buddy DeSylva",
+   "Buddy de Sylva",
+   "Edward D. Easton",
+   "Edward Denison Easton",
+   "George Gard \"Buddy\" DeSylva",
+   "George Gard DeSylva",
+   "John Herndon Mercer",
+   "Johnny Mercer"
+  ]
+ },
+ {
+  "goal": "dfa_records founder_band ?a",
+  "question": "Which bands has a founder of DFA Records been a member of?",
+  "split": "train",
+  "cluster": "DFA Records",
+  "expected": [
+   {
+    "?a": "LCD Soundsystem",
+    "aliases": [
+     "LCD Sound system"
+    ]
+   },
+   {
+    "?a": "The DFA",
+    "aliases": [
+     "DFA",
+     "Tim Goldsworthy & James Murphy"
+    ]
+   }
+  ],
+  "acceptable": []
+ },
+ {
+  "goal": "dfa_records founder_scene ?a",
+  "question": "In which cities were the bands of DFA Records's founders formed?",
+  "split": "train",
+  "cluster": "DFA Records",
+  "expected": [
+   {
+    "?a": "Brooklyn",
+    "aliases": [
+     "Brooklyn, NY",
+     "Brooklyn, New York",
+     "Brooklyn, New York City",
+     "Brooklyn, New York City, New York"
+    ]
+   }
+  ],
+  "acceptable": []
+ },
+ {
+  "goal": "james_murphy band_label ?a",
+  "question": "Which record labels have released music by bands James Murphy was a member of?",
+  "split": "train",
+  "cluster": "DFA Records",
+  "expected": [
+   {
+    "?a": "Columbia Records",
+    "aliases": [
+     "Columbia"
+    ]
+   },
+   {
+    "?a": "DFA Records",
+    "aliases": [
+     "DFA",
+     "Death From Above",
+     "Death From Above Records"
+    ]
+   }
+  ],
+  "acceptable": [
+   "Capitol",
+   "Capitol Records",
+   "Warner Bros. Records",
+   "Warner Brothers Records"
+  ]
+ },
+ {
+  "goal": "james_murphy scene ?a",
+  "question": "In which cities were the bands James Murphy was a member of formed?",
+  "split": "train",
+  "cluster": "DFA Records",
+  "expected": [
+   {
+    "?a": "Brooklyn",
+    "aliases": [
+     "Brooklyn, NY",
+     "Brooklyn, New York",
+     "Brooklyn, New York City",
+     "Brooklyn, New York City, New York"
+    ]
+   }
+  ],
+  "acceptable": []
+ },
+ {
+  "goal": "converge label_founder ?a",
+  "question": "Who founded a record label that released Converge's music?",
+  "split": "test",
+  "cluster": "Deathwish Inc.",
+  "expected": [
+   {
+    "?a": "Jacob Bannon",
+    "aliases": []
+   },
+   {
+    "?a": "Brett Gurewitz",
+    "aliases": [
+     "Brett W. Gurewitz",
+     "Mr. Brett"
+    ]
+   }
+  ],
+  "acceptable": [
+   "Raghunath Das",
+   "Ray Cappo"
+  ]
+ },
+ {
+  "goal": "deathwish_inc. founder_band ?a",
+  "question": "Which bands has a founder of Deathwish Inc. been a member of?",
+  "split": "test",
+  "cluster": "Deathwish Inc.",
+  "expected": [
+   {
+    "?a": "Converge",
+    "aliases": []
+   }
+  ],
+  "acceptable": []
+ },
+ {
+  "goal": "deathwish_inc. founder_scene ?a",
+  "question": "In which cities were the bands of Deathwish Inc.'s founders formed?",
+  "split": "test",
+  "cluster": "Deathwish Inc.",
+  "expected": [
+   {
+    "?a": "Salem",
+    "aliases": [
+     "Salem, MA",
+     "Salem, Massachusetts"
+    ]
+   }
+  ],
+  "acceptable": []
+ },
+ {
+  "goal": "jacob_bannon band_label ?a",
+  "question": "Which record labels have released music by bands Jacob Bannon was a member of?",
+  "split": "test",
+  "cluster": "Deathwish Inc.",
+  "expected": [
+   {
+    "?a": "Deathwish Inc.",
+    "aliases": [
+     "Deathwish"
+    ]
+   },
+   {
+    "?a": "Epitaph Records",
+    "aliases": [
+     "Epitaph"
+    ]
+   },
+   {
+    "?a": "Equal Vision Records",
+    "aliases": []
+   }
+  ],
+  "acceptable": [
+   "Undecided Records"
+  ]
+ },
+ {
+  "goal": "jacob_bannon scene ?a",
+  "question": "In which cities were the bands Jacob Bannon was a member of formed?",
+  "split": "test",
+  "cluster": "Deathwish Inc.",
+  "expected": [
+   {
+    "?a": "Salem",
+    "aliases": [
+     "Salem, MA",
+     "Salem, Massachusetts"
+    ]
+   }
+  ],
+  "acceptable": []
+ },
+ {
+  "goal": "fugazi label_city ?a",
+  "question": "In which city is a record label that released Fugazi's music based?",
+  "split": "train",
+  "cluster": "Dischord Records",
+  "expected": [
+   {
+    "?a": "Washington, D.C.",
+    "aliases": [
+     "City of Washington, D.C.",
+     "D. C.",
+     "D.C.",
+     "D.C. Washington",
+     "DC",
+     "District of Columbia",
+     "Federal City (D.C.)",
+     "Nation's Capital (D.C.)",
+     "The District",
+     "US-DC",
+     "WDC",
+     "Washington",
+     "Washington City, D.C.",
+     "Washington D.C.",
+     "Washington DC",
+     "Washington, D.C.",
+     "Washington, DC",
+     "Washington, District of Columbia",
+     "哥倫比亞特區",
+     "華府",
+     "華盛頓"
+    ]
+   }
+  ],
+  "acceptable": []
+ },
+ {
+  "goal": "fugazi label_founder ?a",
+  "question": "Who founded a record label that released Fugazi's music?",
+  "split": "train",
+  "cluster": "Dischord Records",
+  "expected": [
+   {
+    "?a": "Ian MacKaye",
+    "aliases": [
+     "Ian Thomas Garner MacKaye"
+    ]
+   },
+   {
+    "?a": "Jeff Nelson",
+    "aliases": []
+   }
+  ],
+  "acceptable": []
+ },
+ {
+  "goal": "dischord_records founder_band ?a",
+  "question": "Which bands has a founder of Dischord Records been a member of?",
+  "split": "train",
+  "cluster": "Dischord Records",
+  "expected": [
+   {
+    "?a": "Fugazi",
+    "aliases": []
+   },
+   {
+    "?a": "Minor Threat",
+    "aliases": []
+   },
+   {
+    "?a": "The Evens",
+    "aliases": []
+   },
+   {
+    "?a": "Embrace",
+    "aliases": []
+   },
+   {
+    "?a": "Pailhead",
+    "aliases": []
+   },
+   {
+    "?a": "The Teen Idles",
+    "aliases": []
+   }
+  ],
+  "acceptable": [
+   "Egg Hunt",
+   "Teen Idols"
+  ]
+ },
+ {
+  "goal": "dischord_records founder_scene ?a",
+  "question": "In which cities were the bands of Dischord Records's founders formed?",
+  "split": "train",
+  "cluster": "Dischord Records",
+  "expected": [
+   {
+    "?a": "Washington, D.C.",
+    "aliases": [
+     "City of Washington, D.C.",
+     "D. C.",
+     "D.C.",
+     "D.C. Washington",
+     "DC",
+     "District of Columbia",
+     "Federal City (D.C.)",
+     "Nation's Capital (D.C.)",
+     "The District",
+     "US-DC",
+     "WDC",
+     "Washington",
+     "Washington City, D.C.",
+     "Washington D.C.",
+     "Washington DC",
+     "Washington, D.C.",
+     "Washington, DC",
+     "Washington, District of Columbia",
+     "哥倫比亞特區",
+     "華府",
+     "華盛頓"
+    ]
+   }
+  ],
+  "acceptable": [
+   "Metropolitan Government of Nashville and Davidson County",
+   "Nashville",
+   "Nashville, TN",
+   "Nashville, Tenn.",
+   "Nashville, Tennessee",
+   "Nashville–Davidson County"
+  ]
+ },
+ {
+  "goal": "ian_mackaye band_label ?a",
+  "question": "Which record labels have released music by bands Ian MacKaye was a member of?",
+  "split": "train",
+  "cluster": "Dischord Records",
+  "expected": [
+   {
+    "?a": "Dischord Records",
+    "aliases": []
+   }
+  ],
+  "acceptable": [
+   "Golf Records",
+   "Honest Don's",
+   "Honest Don's Records"
+  ]
+ },
+ {
+  "goal": "ian_mackaye scene ?a",
+  "question": "In which cities were the bands Ian MacKaye was a member of formed?",
+  "split": "train",
+  "cluster": "Dischord Records",
+  "expected": [
+   {
+    "?a": "Washington, D.C.",
+    "aliases": [
+     "City of Washington, D.C.",
+     "D. C.",
+     "D.C.",
+     "D.C. Washington",
+     "DC",
+     "District of Columbia",
+     "Federal City (D.C.)",
+     "Nation's Capital (D.C.)",
+     "The District",
+     "US-DC",
+     "WDC",
+     "Washington",
+     "Washington City, D.C.",
+     "Washington D.C.",
+     "Washington DC",
+     "Washington, D.C.",
+     "Washington, DC",
+     "Washington, District of Columbia",
+     "哥倫比亞特區",
+     "華府",
+     "華盛頓"
+    ]
+   }
+  ],
+  "acceptable": [
+   "Metropolitan Government of Nashville and Davidson County",
+   "Nashville",
+   "Nashville, TN",
+   "Nashville, Tenn.",
+   "Nashville, Tennessee",
+   "Nashville–Davidson County"
+  ]
+ },
+ {
+  "goal": "sonic_youth label_city ?a",
+  "question": "In which city is a record label that released Sonic Youth's music based?",
+  "split": "test",
+  "cluster": "Ecstatic Peace!",
+  "expected": [
+   {
+    "?a": "Easthampton",
+    "aliases": [
+     "Easthampton, MA",
+     "Easthampton, Massachusetts"
+    ]
+   }
+  ],
+  "acceptable": [
+   "Augusta",
+   "Big Apple",
+   "Big Smoke",
+   "Capital of the World",
+   "Center of the Universe",
+   "City of New York",
+   "Empire City",
+   "Kaerlud",
+   "Karelundein",
+   "LDN",
+   "Llan Dian",
+   "Llyn Dain",
+   "Lon.",
+   "Lond.",
+   "Londini",
+   "Londiniensium",
+   "Londinio",
+   "Londinion",
+   "Londinium",
+   "London",
+   "London U.K.",
+   "London UK",
+   "London, England",
+   "London, UK",
+   "London, United Kingdom",
+   "Loniniensi",
+   "Loñ",
+   "Loñ.",
+   "Lunden",
+   "Lundenburgh",
+   "Lundenburh",
+   "Lundenwic",
+   "N. Y.",
+   "N. Y. C.",
+   "N. Y., N. Y.",
+   "N.Y.",
+   "N.Y.C.",
+   "NY",
+   "NY City",
+   "NY, NY",
+   "NYC",
+   "New York",
+   "New York (NY)",
+   "New York (city)",
+   "New York City",
+   "New York City (NYC)",
+   "New York City, NY",
+   "New York City, New York",
+   "New York City, New York, United States",
+   "New York City, USA",
+   "New York City, United States",
+   "New York City, United States of America",
+   "New York, N.Y.",
+   "New York, NY",
+   "New York, New York",
+   "New York, New York, USA",
+   "Santa Monica",
+   "Santa Monica, CA",
+   "Santa Monica, California",
+   "Trinovantum",
+   "city of New York",
+   "the Big Smoke",
+   "the five boroughs",
+   "紐約市"
+  ]
+ },
+ {
+  "goal": "sonic_youth label_founder ?a",
+  "question": "Who founded a record label that released Sonic Youth's music?",
+  "split": "test",
+  "cluster": "Ecstatic Peace!",
+  "expected": [
+   {
+    "?a": "Thurston Moore",
+    "aliases": [
+     "Thurston Joseph Moore"
+    ]
+   }
+  ],
+  "acceptable": [
+   "David Geffen",
+   "David Lawrence Geffen",
+   "Glenn Branca",
+   "Glenn Gilbert Branca",
+   "Paul Smith"
+  ]
+ },
+ {
+  "goal": "ecstatic_peace! founder_band ?a",
+  "question": "Which bands has a founder of Ecstatic Peace! been a member of?",
+  "split": "test",
+  "cluster": "Ecstatic Peace!",
+  "expected": [
+   {
+    "?a": "Sonic Youth",
+    "aliases": [
+     "SY"
+    ]
+   }
+  ],
+  "acceptable": [
+   "The Backbeat Band"
+  ]
+ },
+ {
+  "goal": "ecstatic_peace! founder_scene ?a",
+  "question": "In which cities were the bands of Ecstatic Peace!'s founders formed?",
+  "split": "test",
+  "cluster": "Ecstatic Peace!",
+  "expected": [
+   {
+    "?a": "New York City",
+    "aliases": [
+     "Big Apple",
+     "Capital of the World",
+     "Center of the Universe",
+     "City of New York",
+     "Empire City",
+     "N. Y.",
+     "N. Y. C.",
+     "N. Y., N. Y.",
+     "N.Y.",
+     "N.Y.C.",
+     "NY",
+     "NY City",
+     "NY, NY",
+     "NYC",
+     "New York",
+     "New York (NY)",
+     "New York (city)",
+     "New York City (NYC)",
+     "New York City, NY",
+     "New York City, New York",
+     "New York City, New York, United States",
+     "New York City, USA",
+     "New York City, United States",
+     "New York City, United States of America",
+     "New York, N.Y.",
+     "New York, NY",
+     "New York, New York",
+     "New York, New York, USA",
+     "city of New York",
+     "the five boroughs",
+     "紐約市"
+    ]
+   }
+  ],
+  "acceptable": []
+ },
+ {
+  "goal": "thurston_moore band_label ?a",
+  "question": "Which record labels have released music by bands Thurston Moore was a member of?",
+  "split": "test",
+  "cluster": "Ecstatic Peace!",
+  "expected": [
+   {
+    "?a": "Ecstatic Peace!",
+    "aliases": [
+     "Ecstatic Peace records + tapes"
+    ]
+   },
+   {
+    "?a": "Neutral Records",
+    "aliases": []
+   }
+  ],
+  "acceptable": [
+   "Blast First",
+   "DGC Records",
+   "David Geffen Company"
+  ]
+ },
+ {
+  "goal": "thurston_moore scene ?a",
+  "question": "In which cities were the bands Thurston Moore was a member of formed?",
+  "split": "test",
+  "cluster": "Ecstatic Peace!",
+  "expected": [
+   {
+    "?a": "New York City",
+    "aliases": [
+     "Big Apple",
+     "Capital of the World",
+     "Center of the Universe",
+     "City of New York",
+     "Empire City",
+     "N. Y.",
+     "N. Y. C.",
+     "N. Y., N. Y.",
+     "N.Y.",
+     "N.Y.C.",
+     "NY",
+     "NY City",
+     "NY, NY",
+     "NYC",
+     "New York",
+     "New York (NY)",
+     "New York (city)",
+     "New York City (NYC)",
+     "New York City, NY",
+     "New York City, New York",
+     "New York City, New York, United States",
+     "New York City, USA",
+     "New York City, United States",
+     "New York City, United States of America",
+     "New York, N.Y.",
+     "New York, NY",
+     "New York, New York",
+     "New York, New York, USA",
+     "city of New York",
+     "the five boroughs",
+     "紐約市"
+    ]
+   }
+  ],
+  "acceptable": []
+ },
+ {
+  "goal": "bad_religion label_founder ?a",
+  "question": "Who founded a record label that released Bad Religion's music?",
+  "split": "train",
+  "cluster": "Epitaph Records",
+  "expected": [
+   {
+    "?a": "Brett Gurewitz",
+    "aliases": [
+     "Brett W. Gurewitz",
+     "Mr. Brett"
+    ]
+   }
+  ],
+  "acceptable": [
+   "A. Nugetre",
+   "Ahmet Ertegun",
+   "Ahmet Ertegün",
+   "Herb Abramson",
+   "Herbert C. Abramson",
+   "Herbert Charles Abramson",
+   "Nugetre"
+  ]
+ },
+ {
+  "goal": "epitaph_records founder_band ?a",
+  "question": "Which bands has a founder of Epitaph Records been a member of?",
+  "split": "train",
+  "cluster": "Epitaph Records",
+  "expected": [
+   {
+    "?a": "Bad Religion",
+    "aliases": []
+   },
+   {
+    "?a": "Error",
+    "aliases": []
+   }
+  ],
+  "acceptable": []
+ },
+ {
+  "goal": "brett_gurewitz band_label ?a",
+  "question": "Which record labels have released music by bands Brett Gurewitz was a member of?",
+  "split": "train",
+  "cluster": "Epitaph Records",
+  "expected": [
+   {
+    "?a": "Epitaph Records",
+    "aliases": [
+     "Epitaph"
+    ]
+   },
+   {
+    "?a": "Atlantic Records",
+    "aliases": [
+     "Atlantic",
+     "LC 00121",
+     "LC 0121"
+    ]
+   }
+  ],
+  "acceptable": []
+ },
+ {
+  "goal": "nofx label_city ?a",
+  "question": "In which city is a record label that released NOFX's music based?",
+  "split": "test",
+  "cluster": "Fat Wreck Chords",
+  "expected": [
+   {
+    "?a": "San Francisco",
+    "aliases": [
+     "Baghdad by the Bay",
+     "City and County of San Francisco",
+     "Frisco",
+     "Paris of the West",
+     "SF",
+     "SFO",
+     "San Fran",
+     "San Francisco County",
+     "San Francisco County, California",
+     "San Francisco, CA",
+     "San Francisco, Calif.",
+     "San Francisco, California",
+     "The City by the Bay",
+     "The Golden City"
+    ]
+   }
+  ],
+  "acceptable": [
+   "Hollywood",
+   "Hollywood, CA",
+   "Hollywood, California",
+   "Hollywood, Los Angeles",
+   "Tinseltown"
+  ]
+ },
+ {
+  "goal": "nofx label_founder ?a",
+  "question": "Who founded a record label that released NOFX's music?",
+  "split": "test",
+  "cluster": "Fat Wreck Chords",
+  "expected": [
+   {
+    "?a": "Brett Gurewitz",
+    "aliases": [
+     "Brett W. Gurewitz",
+     "Mr. Brett"
+    ]
+   },
+   {
+    "?a": "Fat Mike",
+    "aliases": [
+     "Cokie The Clown",
+     "Michael Burkett",
+     "Michael John Burkett",
+     "Mike Burkett",
+     "Mike Rabbsitch",
+     "Mike Rakhabit",
+     "Mike Roskope"
+    ]
+   }
+  ],
+  "acceptable": []
+ },
+ {
+  "goal": "fat_wreck_chords founder_band ?a",
+  "question": "Which bands has a founder of Fat Wreck Chords been a member of?",
+  "split": "test",
+  "cluster": "Fat Wreck Chords",
+  "expected": [
+   {
+    "?a": "NOFX",
+    "aliases": [
+     "Home Street Home",
+     "NO F-X",
+     "NOFX & Friends",
+     "No F-X",
+     "No FX",
+     "NoF-X"
+    ]
+   },
+   {
+    "?a": "Me First and the Gimme Gimmes",
+    "aliases": [
+     "Me First",
+     "Me First & Gimme Gimmes",
+     "Me First & Gimme Gimmies",
+     "Me First & Gimmie Gimmes",
+     "Me First & Gimmie Gimmies",
+     "Me First & The Gimme Gimmes",
+     "Me First & The Gimme Gimmies",
+     "Me First & The Gimmie Gimmies",
+     "Me First and Gimme Gimmes",
+     "Me First and Gimme Gimmies",
+     "Me First and Gimmie Gimmes",
+     "Me First and Gimmie Gimmies",
+     "Me First and The Gimme Gimmes",
+     "Me First and The Gimme Gimmies",
+     "Me First and The Gimmie Gimmes",
+     "Me First and The Gimmie Gimmies",
+     "The Gimmes"
+    ]
+   },
+   {
+    "?a": "False Alarm",
+    "aliases": []
+   }
+  ],
+  "acceptable": []
+ },
+ {
+  "goal": "fat_wreck_chords founder_scene ?a",
+  "question": "In which cities were the bands of Fat Wreck Chords's founders formed?",
+  "split": "test",
+  "cluster": "Fat Wreck Chords",
+  "expected": [
+   {
+    "?a": "Los Angeles",
+    "aliases": [
+     "City of Angels",
+     "City of Los Angeles",
+     "Double Dubuque",
+     "L.A.",
+     "LA",
+     "LA, California",
+     "La La Land",
+     "Los Angeles, CA",
+     "Pink City",
+     "The town of Our Lady the Queen of the Angels of the Little Portion",
+     "Tinsel Town"
+    ]
+   }
+  ],
+  "acceptable": [
+   "Beverly Hills",
+   "Beverly Hills, CA",
+   "Beverly Hills, California",
+   "CA",
+   "Cal.",
+   "Cali.",
+   "Calif.",
+   "California",
+   "California, United States",
+   "City of Beverly Hills",
+   "Golden State",
+   "State of California",
+   "The Golden State",
+   "US-CA",
+   "加州"
+  ]
+ },
+ {
+  "goal": "fat_mike band_label ?a",
+  "question": "Which record labels have released music by bands Fat Mike was a member of?",
+  "split": "test",
+  "cluster": "Fat Wreck Chords",
+  "expected": [
+   {
+    "?a": "Epitaph Records",
+    "aliases": [
+     "Epitaph"
+    ]
+   },
+   {
+    "?a": "Fat Wreck Chords",
+    "aliases": []
+   },
+   {
+    "?a": "Mystic Records",
+    "aliases": []
+   }
+  ],
+  "acceptable": []
+ },
+ {
+  "goal": "fat_mike scene ?a",
+  "question": "In which cities were the bands Fat Mike was a member of formed?",
+  "split": "test",
+  "cluster": "Fat Wreck Chords",
+  "expected": [
+   {
+    "?a": "Los Angeles",
+    "aliases": [
+     "City of Angels",
+     "City of Los Angeles",
+     "Double Dubuque",
+     "L.A.",
+     "LA",
+     "LA, California",
+     "La La Land",
+     "Los Angeles, CA",
+     "Pink City",
+     "The town of Our Lady the Queen of the Angels of the Little Portion",
+     "Tinsel Town"
+    ]
+   }
+  ],
+  "acceptable": [
+   "Beverly Hills",
+   "Beverly Hills, CA",
+   "Beverly Hills, California",
+   "CA",
+   "Cal.",
+   "Cali.",
+   "Calif.",
+   "California",
+   "California, United States",
+   "City of Beverly Hills",
+   "Golden State",
+   "State of California",
+   "The Golden State",
+   "US-CA",
+   "加州"
+  ]
+ },
+ {
+  "goal": "rancid label_city ?a",
+  "question": "In which city is a record label that released Rancid's music based?",
+  "split": "train",
+  "cluster": "Hellcat Records",
+  "expected": [
+   {
+    "?a": "Los Angeles",
+    "aliases": [
+     "City of Angels",
+     "City of Los Angeles",
+     "Double Dubuque",
+     "L.A.",
+     "LA",
+     "LA, California",
+     "La La Land",
+     "Los Angeles, CA",
+     "Pink City",
+     "The town of Our Lady the Queen of the Angels of the Little Portion",
+     "Tinsel Town"
+    ]
+   },
+   {
+    "?a": "San Francisco",
+    "aliases": [
+     "Baghdad by the Bay",
+     "City and County of San Francisco",
+     "Frisco",
+     "Paris of the West",
+     "SF",
+     "SFO",
+     "San Fran",
+     "San Francisco County",
+     "San Francisco County, California",
+     "San Francisco, CA",
+     "San Francisco, Calif.",
+     "San Francisco, California",
+     "The City by the Bay",
+     "The Golden City"
+    ]
+   }
+  ],
+  "acceptable": [
+   "Hollywood",
+   "Hollywood, CA",
+   "Hollywood, California",
+   "Hollywood, Los Angeles",
+   "Tinseltown"
+  ]
+ },
+ {
+  "goal": "rancid label_founder ?a",
+  "question": "Who founded a record label that released Rancid's music?",
+  "split": "train",
+  "cluster": "Hellcat Records",
+  "expected": [
+   {
+    "?a": "Tim Armstrong",
+    "aliases": [
+     "Lint",
+     "Tim Timebomb",
+     "Timothy Lockwood Armstrong",
+     "Timothy Ross Armstrong"
+    ]
+   },
+   {
+    "?a": "Brett Gurewitz",
+    "aliases": [
+     "Brett W. Gurewitz",
+     "Mr. Brett"
+    ]
+   },
+   {
+    "?a": "Fat Mike",
+    "aliases": [
+     "Cokie The Clown",
+     "Michael Burkett",
+     "Michael John Burkett",
+     "Mike Burkett",
+     "Mike Rabbsitch",
+     "Mike Rakhabit",
+     "Mike Roskope"
+    ]
+   }
+  ],
+  "acceptable": []
+ },
+ {
+  "goal": "hellcat_records founder_band ?a",
+  "question": "Which bands has a founder of Hellcat Records been a member of?",
+  "split": "train",
+  "cluster": "Hellcat Records",
+  "expected": [
+   {
+    "?a": "Rancid",
+    "aliases": []
+   },
+   {
+    "?a": "Operation Ivy",
+    "aliases": []
+   },
+   {
+    "?a": "Transplants",
+    "aliases": [
+     "The Transplants"
+    ]
+   }
+  ],
+  "acceptable": []
+ },
+ {
+  "goal": "hellcat_records founder_scene ?a",
+  "question": "In which cities were the bands of Hellcat Records's founders formed?",
+  "split": "train",
+  "cluster": "Hellcat Records",
+  "expected": [
+   {
+    "?a": "Berkeley",
+    "aliases": [
+     "BURK",
+     "Berkeley, CA",
+     "Berkeley, California",
+     "Bkly"
+    ]
+   }
+  ],
+  "acceptable": [
+   "'Murica",
+   "EUA",
+   "Merica",
+   "Murica",
+   "U. S.",
+   "U. S. A.",
+   "U.S.",
+   "U.S. of America",
+   "U.S.A.",
+   "US",
+   "US of A",
+   "US of America",
+   "USA",
+   "United States",
+   "United States of America",
+   "the States",
+   "the U.S.",
+   "the U.S. of A",
+   "the U.S. of America",
+   "the U.S.A.",
+   "the US",
+   "the US of A",
+   "the US of America",
+   "the USA",
+   "the United States",
+   "the United States of America"
+  ]
+ },
+ {
+  "goal": "tim_armstrong band_label ?a",
+  "question": "Which record labels have released music by bands Tim Armstrong was a member of?",
+  "split": "train",
+  "cluster": "Hellcat Records",
+  "expected": [
+   {
+    "?a": "Hellcat Records",
+    "aliases": []
+   },
+   {
+    "?a": "Epitaph Records",
+    "aliases": [
+     "Epitaph"
+    ]
+   },
+   {
+    "?a": "Fat Wreck Chords",
+    "aliases": []
+   }
+  ],
+  "acceptable": [
+   "Atlantic",
+   "Atlantic Records",
+   "LC 00121",
+   "LC 0121",
+   "Lookout Records",
+   "Lookout!",
+   "Lookout! Records"
+  ]
+ },
+ {
+  "goal": "tim_armstrong scene ?a",
+  "question": "In which cities were the bands Tim Armstrong was a member of formed?",
+  "split": "train",
+  "cluster": "Hellcat Records",
+  "expected": [
+   {
+    "?a": "Berkeley",
+    "aliases": [
+     "BURK",
+     "Berkeley, CA",
+     "Berkeley, California",
+     "Bkly"
+    ]
+   }
+  ],
+  "acceptable": [
+   "'Murica",
+   "EUA",
+   "Merica",
+   "Murica",
+   "U. S.",
+   "U. S. A.",
+   "U.S.",
+   "U.S. of America",
+   "U.S.A.",
+   "US",
+   "US of A",
+   "US of America",
+   "USA",
+   "United States",
+   "United States of America",
+   "the States",
+   "the U.S.",
+   "the U.S. of A",
+   "the U.S. of America",
+   "the U.S.A.",
+   "the US",
+   "the US of A",
+   "the US of America",
+   "the USA",
+   "the United States",
+   "the United States of America"
+  ]
+ },
+ {
+  "goal": "beat_happening label_city ?a",
+  "question": "In which city is a record label that released Beat Happening's music based?",
+  "split": "test",
+  "cluster": "K Records",
+  "expected": [
+   {
+    "?a": "Olympia",
+    "aliases": [
+     "Olympia, WA",
+     "Olympia, Washington"
+    ]
+   }
+  ],
+  "acceptable": []
+ },
+ {
+  "goal": "beat_happening label_founder ?a",
+  "question": "Who founded a record label that released Beat Happening's music?",
+  "split": "test",
+  "cluster": "K Records",
+  "expected": [
+   {
+    "?a": "Calvin Johnson",
+    "aliases": [
+     "Selector Dub Narcotic"
+    ]
+   }
+  ],
+  "acceptable": []
+ },
+ {
+  "goal": "k_records founder_band ?a",
+  "question": "Which bands has a founder of K Records been a member of?",
+  "split": "test",
+  "cluster": "K Records",
+  "expected": [
+   {
+    "?a": "Dub Narcotic Sound System",
+    "aliases": []
+   },
+   {
+    "?a": "The Go Team",
+    "aliases": []
+   },
+   {
+    "?a": "Beat Happening",
+    "aliases": []
+   }
+  ],
+  "acceptable": []
+ },
+ {
+  "goal": "k_records founder_scene ?a",
+  "question": "In which cities were the bands of K Records's founders formed?",
+  "split": "test",
+  "cluster": "K Records",
+  "expected": [
+   {
+    "?a": "Olympia",
+    "aliases": [
+     "Olympia, WA",
+     "Olympia, Washington"
+    ]
+   }
+  ],
+  "acceptable": []
+ },
+ {
+  "goal": "calvin_johnson band_label ?a",
+  "question": "Which record labels have released music by bands Calvin Johnson was a member of?",
+  "split": "test",
+  "cluster": "K Records",
+  "expected": [
+   {
+    "?a": "K Records",
+    "aliases": []
+   }
+  ],
+  "acceptable": []
+ },
+ {
+  "goal": "calvin_johnson scene ?a",
+  "question": "In which cities were the bands Calvin Johnson was a member of formed?",
+  "split": "test",
+  "cluster": "K Records",
+  "expected": [
+   {
+    "?a": "Olympia",
+    "aliases": [
+     "Olympia, WA",
+     "Olympia, Washington"
+    ]
+   }
+  ],
+  "acceptable": []
+ },
+ {
+  "goal": "black_flag label_city ?a",
+  "question": "In which city is a record label that released Black Flag's music based?",
+  "split": "train",
+  "cluster": "SST Records",
+  "expected": [
+   {
+    "?a": "Long Beach",
+    "aliases": [
+     "Long Beach, CA",
+     "Long Beach, California"
+    ]
+   }
+  ],
+  "acceptable": []
+ },
+ {
+  "goal": "black_flag label_founder ?a",
+  "question": "Who founded a record label that released Black Flag's music?",
+  "split": "train",
+  "cluster": "SST Records",
+  "expected": [
+   {
+    "?a": "Greg Ginn",
+    "aliases": [
+     "Gregory Regis Ginn"
+    ]
+   }
+  ],
+  "acceptable": []
+ },
+ {
+  "goal": "sst_records founder_band ?a",
+  "question": "Which bands has a founder of SST Records been a member of?",
+  "split": "train",
+  "cluster": "SST Records",
+  "expected": [
+   {
+    "?a": "Black Flag",
+    "aliases": []
+   }
+  ],
+  "acceptable": []
+ },
+ {
+  "goal": "sst_records founder_scene ?a",
+  "question": "In which cities were the bands of SST Records's founders formed?",
+  "split": "train",
+  "cluster": "SST Records",
+  "expected": [
+   {
+    "?a": "Hermosa Beach",
+    "aliases": [
+     "Hermosa Beach, CA",
+     "Hermosa Beach, California"
+    ]
+   }
+  ],
+  "acceptable": []
+ },
+ {
+  "goal": "greg_ginn band_label ?a",
+  "question": "Which record labels have released music by bands Greg Ginn was a member of?",
+  "split": "train",
+  "cluster": "SST Records",
+  "expected": [
+   {
+    "?a": "SST Records",
+    "aliases": [
+     "Solid State Transmitters",
+     "Solid State Tuners"
+    ]
+   }
+  ],
+  "acceptable": []
+ },
+ {
+  "goal": "greg_ginn scene ?a",
+  "question": "In which cities were the bands Greg Ginn was a member of formed?",
+  "split": "train",
+  "cluster": "SST Records",
+  "expected": [
+   {
+    "?a": "Hermosa Beach",
+    "aliases": [
+     "Hermosa Beach, CA",
+     "Hermosa Beach, California"
+    ]
+   }
+  ],
+  "acceptable": []
+ },
+ {
+  "goal": "bright_eyes label_city ?a",
+  "question": "In which city is a record label that released Bright Eyes's music based?",
+  "split": "test",
+  "cluster": "Saddle Creek Records",
+  "expected": [
+   {
+    "?a": "Omaha",
+    "aliases": [
+     "Omaha, NE",
+     "Omaha, Nebraska"
+    ]
+   }
+  ],
+  "acceptable": [
+   "'Murica",
+   "Augusta",
+   "Big Smoke",
+   "EUA",
+   "Kaerlud",
+   "Karelundein",
+   "LDN",
+   "Llan Dian",
+   "Llyn Dain",
+   "Lon.",
+   "Lond.",
+   "Londini",
+   "Londiniensium",
+   "Londinio",
+   "Londinion",
+   "Londinium",
+   "London",
+   "London U.K.",
+   "London UK",
+   "London, England",
+   "London, UK",
+   "London, United Kingdom",
+   "Loniniensi",
+   "Loñ",
+   "Loñ.",
+   "Lunden",
+   "Lundenburgh",
+   "Lundenburh",
+   "Lundenwic",
+   "Merica",
+   "Murica",
+   "Trinovantum",
+   "U. S.",
+   "U. S. A.",
+   "U.S.",
+   "U.S. of America",
+   "U.S.A.",
+   "US",
+   "US of A",
+   "US of America",
+   "USA",
+   "United States",
+   "United States of America",
+   "the Big Smoke",
+   "the States",
+   "the U.S.",
+   "the U.S. of A",
+   "the U.S. of America",
+   "the U.S.A.",
+   "the US",
+   "the US of A",
+   "the US of America",
+   "the USA",
+   "the United States",
+   "the United States of America"
+  ]
+ },
+ {
+  "goal": "bright_eyes label_founder ?a",
+  "question": "Who founded a record label that released Bright Eyes's music?",
+  "split": "test",
+  "cluster": "Saddle Creek Records",
+  "expected": [
+   {
+    "?a": "Conor Oberst",
+    "aliases": [
+     "Conor Mullen Oberst"
+    ]
+   }
+  ],
+  "acceptable": []
+ },
+ {
+  "goal": "saddle_creek_records founder_band ?a",
+  "question": "Which bands has a founder of Saddle Creek Records been a member of?",
+  "split": "test",
+  "cluster": "Saddle Creek Records",
+  "expected": [
+   {
+    "?a": "Better Oblivion Community Center",
+    "aliases": []
+   },
+   {
+    "?a": "Bright Eyes",
+    "aliases": [
+     "Bright Eye"
+    ]
+   },
+   {
+    "?a": "The Faint",
+    "aliases": [
+     "Norman Bailer"
+    ]
+   },
+   {
+    "?a": "Commander Venus",
+    "aliases": []
+   },
+   {
+    "?a": "Park Ave.",
+    "aliases": []
+   },
+   {
+    "?a": "Monsters of Folk",
+    "aliases": []
+   },
+   {
+    "?a": "Conor Oberst and the Mystic Valley Band",
+    "aliases": []
+   },
+   {
+    "?a": "Desaparecidos",
+    "aliases": []
+   }
+  ],
+  "acceptable": []
+ },
+ {
+  "goal": "saddle_creek_records founder_scene ?a",
+  "question": "In which cities were the bands of Saddle Creek Records's founders formed?",
+  "split": "test",
+  "cluster": "Saddle Creek Records",
+  "expected": [
+   {
+    "?a": "Omaha",
+    "aliases": [
+     "Omaha, NE",
+     "Omaha, Nebraska"
+    ]
+   }
+  ],
+  "acceptable": [
+   "'Murica",
+   "EUA",
+   "Merica",
+   "Murica",
+   "U. S.",
+   "U. S. A.",
+   "U.S.",
+   "U.S. of America",
+   "U.S.A.",
+   "US",
+   "US of A",
+   "US of America",
+   "USA",
+   "United States",
+   "United States of America",
+   "the States",
+   "the U.S.",
+   "the U.S. of A",
+   "the U.S. of America",
+   "the U.S.A.",
+   "the US",
+   "the US of A",
+   "the US of America",
+   "the USA",
+   "the United States",
+   "the United States of America"
+  ]
+ },
+ {
+  "goal": "conor_oberst band_label ?a",
+  "question": "Which record labels have released music by bands Conor Oberst was a member of?",
+  "split": "test",
+  "cluster": "Saddle Creek Records",
+  "expected": [
+   {
+    "?a": "Saddle Creek Records",
+    "aliases": []
+   }
+  ],
+  "acceptable": [
+   "Astralwerks",
+   "Astralwerks Records",
+   "Dead Oceans",
+   "Polydor",
+   "Polydor Records",
+   "Relapse Records",
+   "Rough Trade",
+   "Rough Trade Records",
+   "Universal Music Division Polydor",
+   "Wichita Recordings"
+  ]
+ },
+ {
+  "goal": "conor_oberst scene ?a",
+  "question": "In which cities were the bands Conor Oberst was a member of formed?",
+  "split": "test",
+  "cluster": "Saddle Creek Records",
+  "expected": [
+   {
+    "?a": "Omaha",
+    "aliases": [
+     "Omaha, NE",
+     "Omaha, Nebraska"
+    ]
+   }
+  ],
+  "acceptable": [
+   "'Murica",
+   "EUA",
+   "Merica",
+   "Murica",
+   "U. S.",
+   "U. S. A.",
+   "U.S.",
+   "U.S. of America",
+   "U.S.A.",
+   "US",
+   "US of A",
+   "US of America",
+   "USA",
+   "United States",
+   "United States of America",
+   "the States",
+   "the U.S.",
+   "the U.S. of A",
+   "the U.S. of America",
+   "the U.S.A.",
+   "the US",
+   "the US of A",
+   "the US of America",
+   "the USA",
+   "the United States",
+   "the United States of America"
+  ]
+ },
+ {
+  "goal": "the_white_stripes label_city ?a",
+  "question": "In which city is a record label that released The White Stripes's music based?",
+  "split": "train",
+  "cluster": "Third Man Records",
+  "expected": [
+   {
+    "?a": "Nashville",
+    "aliases": [
+     "Metropolitan Government of Nashville and Davidson County",
+     "Nashville, TN",
+     "Nashville, Tenn.",
+     "Nashville, Tennessee",
+     "Nashville–Davidson County"
+    ]
+   }
+  ],
+  "acceptable": [
+   "Big Apple",
+   "Capital of the World",
+   "Center of the Universe",
+   "City of New York",
+   "Duwamps",
+   "Emerald City",
+   "Empire City",
+   "Long Beach",
+   "Long Beach, CA",
+   "Long Beach, California",
+   "N. Y.",
+   "N. Y. C.",
+   "N. Y., N. Y.",
+   "N.Y.",
+   "N.Y.C.",
+   "NY",
+   "NY City",
+   "NY, NY",
+   "NYC",
+   "New York",
+   "New York (NY)",
+   "New York (city)",
+   "New York Alki",
+   "New York City",
+   "New York City (NYC)",
+   "New York City, NY",
+   "New York City, New York",
+   "New York City, New York, United States",
+   "New York City, USA",
+   "New York City, United States",
+   "New York City, United States of America",
+   "New York, N.Y.",
+   "New York, NY",
+   "New York, New York",
+   "New York, New York, USA",
+   "Paramount Plaza",
+   "Seattle",
+   "Seattle, WA",
+   "Seattle, Washington",
+   "city of New York",
+   "the five boroughs",
+   "紐約市"
+  ]
+ },
+ {
+  "goal": "the_white_stripes label_founder ?a",
+  "question": "Who founded a record label that released The White Stripes's music?",
+  "split": "train",
+  "cluster": "Third Man Records",
+  "expected": [
+   {
+    "?a": "Jack White",
+    "aliases": [
+     "Blind Jack Lazarus",
+     "Jack Doc Gillis",
+     "Jack III White",
+     "John Anthony Gillis",
+     "John Anthony White",
+     "John Anthony White né Gillis",
+     "John S. O'Leary",
+     "Tall Poppy Red",
+     "Whip Triplet"
+    ]
+   }
+  ],
+  "acceptable": [
+   "Bruce Pavitt",
+   "WB",
+   "WBEI",
+   "Warner Bros",
+   "Warner Bros. Entertainment",
+   "Warner Bros. Entertainment Inc.",
+   "Warner Bros. Entertainment, Inc.",
+   "Warner Bros. Pictures",
+   "Warner Brothers"
+  ]
+ },
+ {
+  "goal": "third_man_records founder_band ?a",
+  "question": "Which bands has a founder of Third Man Records been a member of?",
+  "split": "train",
+  "cluster": "Third Man Records",
+  "expected": [
+   {
+    "?a": "The White Stripes",
+    "aliases": [
+     "White Stripes"
+    ]
+   },
+   {
+    "?a": "The Raconteurs",
+    "aliases": [
+     "Raconteurs",
+     "Saboteurs",
+     "The Saboteurs"
+    ]
+   },
+   {
+    "?a": "The Dead Weather",
+    "aliases": []
+   }
+  ],
+  "acceptable": []
+ },
+ {
+  "goal": "third_man_records founder_scene ?a",
+  "question": "In which cities were the bands of Third Man Records's founders formed?",
+  "split": "train",
+  "cluster": "Third Man Records",
+  "expected": [
+   {
+    "?a": "Detroit",
+    "aliases": [
+     "City of Detroit",
+     "Detroit, MI",
+     "Detroit, Michigan",
+     "Détroit",
+     "Motor City",
+     "The 313",
+     "The D",
+     "Waawiyaataanong"
+    ]
+   }
+  ],
+  "acceptable": [
+   "Metropolitan Government of Nashville and Davidson County",
+   "Nashville",
+   "Nashville, TN",
+   "Nashville, Tenn.",
+   "Nashville, Tennessee",
+   "Nashville–Davidson County"
+  ]
+ },
+ {
+  "goal": "jack_white band_label ?a",
+  "question": "Which record labels have released music by bands Jack White was a member of?",
+  "split": "train",
+  "cluster": "Third Man Records",
+  "expected": [
+   {
+    "?a": "Third Man Records",
+    "aliases": []
+   }
+  ],
+  "acceptable": [
+   "Sub Pop",
+   "Sub Pop Records",
+   "Sympathy for the Record Industry",
+   "WMG",
+   "Warner Bros. Records",
+   "Warner Brothers Records",
+   "Warner Music",
+   "Warner Music Group",
+   "Warner Music Group Corp."
+  ]
+ },
+ {
+  "goal": "jack_white scene ?a",
+  "question": "In which cities were the bands Jack White was a member of formed?",
+  "split": "train",
+  "cluster": "Third Man Records",
+  "expected": [
+   {
+    "?a": "Detroit",
+    "aliases": [
+     "City of Detroit",
+     "Detroit, MI",
+     "Detroit, Michigan",
+     "Détroit",
+     "Motor City",
+     "The 313",
+     "The D",
+     "Waawiyaataanong"
+    ]
+   }
+  ],
+  "acceptable": [
+   "Metropolitan Government of Nashville and Davidson County",
+   "Nashville",
+   "Nashville, TN",
+   "Nashville, Tenn.",
+   "Nashville, Tennessee",
+   "Nashville–Davidson County"
+  ]
+ },
+ {
+  "goal": "swans label_founder ?a",
+  "question": "Who founded a record label that released Swans's music?",
+  "split": "test",
+  "cluster": "Young God Records",
+  "expected": [
+   {
+    "?a": "Michael Gira",
+    "aliases": [
+     "Michael Rolfe Gira"
+    ]
+   }
+  ],
+  "acceptable": [
+   "Daniel Miller",
+   "Daniel Otto Joachim Miller",
+   "Glenn Branca",
+   "Glenn Gilbert Branca",
+   "Martin Atkins",
+   "Martin Clive Atkins",
+   "Nik Powell",
+   "Richard Branson",
+   "Richard Charles Nicholas Branson",
+   "Sir Richard Branson",
+   "Sir Richard Charles Nicholas Branson",
+   "Stephen John Pearce",
+   "Stevo Pearce",
+   "Thomas Dennis Newman",
+   "Tom Newman"
+  ]
+ },
+ {
+  "goal": "young_god_records founder_band ?a",
+  "question": "Which bands has a founder of Young God Records been a member of?",
+  "split": "test",
+  "cluster": "Young God Records",
+  "expected": [
+   {
+    "?a": "Swans",
+    "aliases": []
+   }
+  ],
+  "acceptable": []
+ },
+ {
+  "goal": "young_god_records founder_scene ?a",
+  "question": "In which cities were the bands of Young God Records's founders formed?",
+  "split": "test",
+  "cluster": "Young God Records",
+  "expected": [
+   {
+    "?a": "New York City",
+    "aliases": [
+     "Big Apple",
+     "Capital of the World",
+     "Center of the Universe",
+     "City of New York",
+     "Empire City",
+     "N. Y.",
+     "N. Y. C.",
+     "N. Y., N. Y.",
+     "N.Y.",
+     "N.Y.C.",
+     "NY",
+     "NY City",
+     "NY, NY",
+     "NYC",
+     "New York",
+     "New York (NY)",
+     "New York (city)",
+     "New York City (NYC)",
+     "New York City, NY",
+     "New York City, New York",
+     "New York City, New York, United States",
+     "New York City, USA",
+     "New York City, United States",
+     "New York City, United States of America",
+     "New York, N.Y.",
+     "New York, NY",
+     "New York, New York",
+     "New York, New York, USA",
+     "city of New York",
+     "the five boroughs",
+     "紐約市"
+    ]
+   }
+  ],
+  "acceptable": []
+ },
+ {
+  "goal": "michael_gira band_label ?a",
+  "question": "Which record labels have released music by bands Michael Gira was a member of?",
+  "split": "test",
+  "cluster": "Young God Records",
+  "expected": [
+   {
+    "?a": "Young God Records",
+    "aliases": []
+   }
+  ],
+  "acceptable": [
+   "Atavistic",
+   "Atavistic Records",
+   "Caroline",
+   "Caroline Records",
+   "EMI",
+   "EMI (United Kingdom)",
+   "EMI Music",
+   "EMI Records",
+   "EMI Records Inc.",
+   "EMI Records Limited",
+   "EMI Records Ltd.",
+   "EMI Records, Ltd.",
+   "Homestead Records",
+   "Invisible",
+   "Invisible Records",
+   "LC 01056",
+   "LC 1056",
+   "MCA Records",
+   "Mute",
+   "Mute Records",
+   "Neutral Records",
+   "Some Bizzare",
+   "Some Bizzare Records",
+   "UNI Records",
+   "Uni",
+   "Virgin Records"
+  ]
+ },
+ {
+  "goal": "michael_gira scene ?a",
+  "question": "In which cities were the bands Michael Gira was a member of formed?",
+  "split": "test",
+  "cluster": "Young God Records",
+  "expected": [
+   {
+    "?a": "New York City",
+    "aliases": [
+     "Big Apple",
+     "Capital of the World",
+     "Center of the Universe",
+     "City of New York",
+     "Empire City",
+     "N. Y.",
+     "N. Y. C.",
+     "N. Y., N. Y.",
+     "N.Y.",
+     "N.Y.C.",
+     "NY",
+     "NY City",
+     "NY, NY",
+     "NYC",
+     "New York",
+     "New York (NY)",
+     "New York (city)",
+     "New York City (NYC)",
+     "New York City, NY",
+     "New York City, New York",
+     "New York City, New York, United States",
+     "New York City, USA",
+     "New York City, United States",
+     "New York City, United States of America",
+     "New York, N.Y.",
+     "New York, NY",
+     "New York, New York",
+     "New York, New York, USA",
+     "city of New York",
+     "the five boroughs",
+     "紐約市"
+    ]
+   }
+  ],
+  "acceptable": []
+ }
+]

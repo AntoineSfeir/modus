@@ -13,7 +13,7 @@ modus answers multi-hop questions over your documents and proves every step. It 
 1. **Extraction (LLM, constrained).** An LLM reads documents and fills in `(subject, relation, object)` triples against a fixed relation schema. It cannot invent relation types, and every triple must carry a verbatim supporting quote. Any triple whose quote can't be located in the source document is rejected — hallucinated evidence never enters the graph.
 2. **Storage (SQLite).** Facts with full provenance (source doc, character span, confidence, extractor), entities with an alias table, rules with lineage.
 3. **Reasoning (deterministic, frozen).** A backward-chaining inference engine proves queries against facts + Horn rules, producing proof trees with confidence propagated along every path. No LLM is involved at query time. This kernel never changes.
-4. **Evolution (the Darwin Gödel Machine pattern, applied to knowledge instead of code).** Candidate rules are *proposed* — by a deterministic pattern miner, or by an LLM that sees fact shapes but never the eval answers — then *scored empirically* against a set of training questions. Questions marked `"split": "test"` are never shown to evolution, so they can measure whether the rules generalize. A candidate is accepted only if it strictly increases correct answers without adding wrong ones; one winner is activated per generation and everything rescored, so later generations build on earlier discoveries. Every decision is recorded in rule lineage: facts trace to sources, rules trace to the evidence that earned them.
+4. **Evolution (the Darwin Gödel Machine pattern, applied to knowledge instead of code).** Candidate rules are *proposed* — by a deterministic pattern miner, or by an LLM that sees fact shapes but never the eval answers — then *scored empirically* against a set of training questions. Questions marked `"split": "test"` are never shown to evolution, so they can measure whether the rules generalize. By default a candidate is accepted only if it strictly increases correct answers without adding wrong ones; one winner is activated per generation and everything rescored, so later generations build on earlier discoveries. Every decision is recorded in rule lineage: facts trace to sources, rules trace to the evidence that earned them.
 
 ```
 $ npx tsx src/cli.ts evolve     # fresh graph, zero rules, 2/8 eval questions provable
@@ -27,6 +27,10 @@ evolution (train): 2/8 → 8/8 correct, 0 spurious
 The sample's questions are all training questions, so 8/8 shows the rules fit, not that they generalize.
 
 Note gen 4: it uses `performed_in` in a rule body — a relation that only became derivable when gen 3's rule was accepted. The system bootstraps on its own discoveries.
+
+## Does it work on real documents?
+
+On 39 held-out multi-hop questions over 42 Wikipedia excerpts, modus finds 57 of 57 expected answers, the same as an LLM given all the documents, with a quoted proof for each. Its first attempt found 7. The [full write-up](corpus/labels/README.md) covers both, and what the test can't show.
 
 ## Quick start
 
@@ -102,7 +106,10 @@ Every line is a claim, every leaf is a quote you can check.
 | `alias <name> <canonical>` | Merge two names for the same entity, including in facts already stored |
 | `load-evals <evals.json>` | Load eval questions; each may set `split` to `train` (the default, evolution's fitness function) or `test` (held out) |
 | `eval [--split train\|test]` | Score the active rules against the eval questions |
-| `evolve [--llm]` | Propose candidate rules, keep only what provably helps, record lineage |
+| `evolve [--llm] [--gate strict\|balanced]` | Propose candidate rules, keep only what helps, record lineage. `strict` allows no unexpected answers; `balanced` maximizes F1, for answer keys that aren't complete |
+| `import-triples <domain.json> <triples.json>` | Verify and store triples extracted elsewhere |
+| `baseline closed\|open --out <answers.json>` | Ask an LLM the same questions, from memory or with the documents |
+| `compare [answers.json ...] [--split test]` | Score modus and baselines side by side |
 | `lineage` | Every rule's history: proposed → validated → activated (or rejected, with scores) |
 | `seed-demo` | Offline demo facts with verified source spans |
 | `stats` | Fact/rule counts |
