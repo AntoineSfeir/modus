@@ -54,6 +54,8 @@ split AB vs AC`],
   ["using a theorem where it doesn't apply", "theorem X: -\nfor A B C\ngiven triangle ABC\nshow AC > AB\nproof\nuse I.19 (A B C)"],
   ["a new point with an old name", "theorem X: -\nfor A B C\ngiven triangle ABC, AB = AC\nshow AB = BC\nproof\nC = I.1 (A B)"],
   ["a case that isn't one", "theorem X: -\nfor A B C\ngiven triangle ABC\nshow AB = AC\nproof\nsplit AB vs AC\nif AB = BC\nD = Post. 2 (A B)"],
+  ["something made in only one of two cases", "theorem X: -\nfor A B C\ngiven B is not C\nmake L\nshow AL = BC\nproof\nsplit A vs B\n  if A is B\n    L = line meets circle (B C C)"],
+  ["something made wrongly in one case", "theorem X: -\nfor A B C\ngiven B is not C\nmake L\nshow AL = BC\nproof\nsplit A vs B\n  if A is B\n    L = line meets circle (B C C)\n  if A is not B\n    L = line meets circle (A B B)"],
   ["an order for points that may not be in a line", "theorem X: -\nfor A B C\ngiven A is not B, B is not C, A is not C\nshow A-B-C\nproof\nsplit order of ABC"],
 ];
 for (const [what, source, before] of wrong) {

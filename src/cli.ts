@@ -522,7 +522,7 @@ async function main(): Promise<void> {
         const { readProofs, sayEntry, saySteps } = await import("./proof/language.js");
         const { discoverAll } = await import("./proof/discover.js");
         let text = `# Written by "modus discover", from the theorems in ${basename(file)}.\n# "drawn by modus" means it came up with the drawing and the cases itself. The rest keep\n# the proof they came with.\n\n`;
-        for (const { entry, found } of discoverAll(readProofs(readFileSync(file, "utf8")), 20000)) {
+        for (const { entry, found } of discoverAll(readProofs(readFileSync(file, "utf8")), 45000)) {
           text += `${sayEntry(entry)}\n`;
           if (entry.kind !== "theorem") continue;
           console.log(found ? `✓ ${entry.name}: tried ${found.tried}, ${(found.ms / 1000).toFixed(1)}s\n${saySteps(found.steps, "    ")}` : `✗ ${entry.name}: found nothing, so it keeps the proof it came with\n`);

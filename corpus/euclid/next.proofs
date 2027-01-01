@@ -11,11 +11,13 @@
 # drawn beyond what's given away below, and 25, which relies on 24. It didn't
 # find 23, 24 or either part of 26.
 #
-# Afterwards: letting it suppose which side is longer when there are several goals
-# still gave 2 of 6, so that was undone. Part of the trouble is how I.2 and I.3
-# are written here: they need the two lines to start at different points, and
-# these theorems don't say that. When a person handles that case and supplies the
-# drawing, modus finds the reasons for both parts of 26.
+# Since then, with these as practice, it finds 4 of 6: both parts of 26 as well.
+# They no longer count as unseen. What changed:
+#   - I.2 and I.3 had been written so that the two lines had to start at different
+#     points, which these theorems don't promise. They don't need that any more.
+#   - With several goals, it can now suppose that one side is longer.
+# Sketching impossible cases "not to scale", for ideas about what to draw, made no
+# difference (402 tries with it, 408 without), so it was left out.
 #
 # 21 needs a way to say "D is inside the triangle". Saying that the line from B
 # through D reaches AC at E also gives away the line Euclid draws.

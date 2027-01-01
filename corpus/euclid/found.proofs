@@ -31,19 +31,23 @@ unstated line meets circle: A line from the centre of a circle meets the circle.
 
 theorem I.2: From a given point, a line can be drawn equal to a given line.
   for A B C
-  given A is not B, B is not C
+  given B is not C
   make L
   show AL = BC
   drawn by modus
   proof
-  D = circles meet (A B)
-  E = Post. 2 (D B)
-  F = line meets circle (B E C)
-  L = line meets circle (D A F)
+  split A vs C
+    if A is C
+      L = circles meet (A B)
+    if A is not C
+      D = circles meet (A C)
+      E = Post. 2 (D C)
+      F = line meets circle (C E B)
+      L = line meets circle (D A F)
 
 theorem I.3: From the longer of two lines, a part equal to the shorter can be cut off.
   for A B C D
-  given C is not D, A is not C, AB > CD
+  given C is not D, AB > CD
   make E
   show A-E-B, AE = CD
   drawn by modus
@@ -110,11 +114,11 @@ theorem I.11: A line can be drawn at right angles to another, from a point on it
     if A is not D
       split order of ACD
         if C-D-A
-          E G = moving a triangle (B D F B F D)
-          split F vs G
-        if D-A-C
           E G = moving a triangle (B D F B D F)
           split D vs G
+        if D-A-C
+          E G = moving a triangle (B D F B F D)
+          split F vs G
 
 unstated Pasch: A line that goes into a triangle through one side comes out through another.
   for A B P E M
@@ -255,7 +259,7 @@ theorem I.18: In any triangle, the longer side is opposite the bigger angle.
   proof
   split angle ABC vs angle ACB
     if angle ACB > angle ABC
-      D = I.3 (A C B A)
+      D = I.3 (A C A B)
       use I.16 (B C D A)
 
 theorem I.19: In any triangle, the bigger angle is opposite the longer side.

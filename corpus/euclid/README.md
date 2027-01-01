@@ -76,9 +76,12 @@ This gives modus the theorems without their proofs. It has to choose what to dra
 and which cases to look at, building on what it found before. The result is
 `found.proofs`, which is what the app shows.
 
-It finds 16 of the 18 entries, in about 6 seconds. 4 of those need nothing drawn.
+It finds 16 of the 18 entries. 4 of those need nothing drawn. Most take under a
+second, and proposition 2 takes about 25.
 
-- **Proposition 2**: the same four steps as Euclid, after trying 135,000 things.
+- **Proposition 2**: the same four steps as Euclid, after trying 500,000 things. It
+  also saw that they don't work if two of the points are the same, and drew that
+  case differently.
 - **Proposition 6**: cut the longer side down to the shorter, and that's impossible.
 - **Proposition 16**, second half: one added point, where the handwritten proof used two.
 - **Not found**: proposition 13, and the first half of 16. They keep the
@@ -92,7 +95,8 @@ and they were refused.
 
 **On theorems it hadn't been built around, it does much worse.** Propositions 21 to
 26 were written down first, then tried with the search unchanged: it proved 2 of 6,
-and one of those relies on another it couldn't prove. See `next.proofs`.
+and one of those relies on another it couldn't prove. With two things fixed since,
+it finds 4, but they no longer count as unseen. See `next.proofs`.
 
 What it was still given: the theorems, their order, and the list of axioms, all
 chosen by a person who knew the proofs. Combining steps that had worked together

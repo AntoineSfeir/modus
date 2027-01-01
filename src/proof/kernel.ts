@@ -319,6 +319,7 @@ export class Kernel {
     const add = (fact: Fact, from: number[], rule = "order") => (added = this.record(fact, rule, from) || added);
 
     for (const { at: [a, b], id } of this.placed("same") as { at: [string, string]; id: number }[]) {
+      for (const p of this.points) add(equal([length(a, p)], [length(b, p)]), [id]);
       // Whatever is known of either is true of the other.
       for (const other of [...this.facts.values()]) {
         const f = this.log[other]!.fact;
