@@ -2,6 +2,7 @@
 
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { healthy } from "./proof/practise.js";
 import { drawSteps, isTrue, type P, random, sketch } from "./proof/figure.js";
 import { angle, difference, type Fact, Kernel, length, type Theorem } from "./proof/kernel.js";
 import { readFact, readProofs, sayFact } from "./proof/language.js";
@@ -171,6 +172,16 @@ console.log(`ok  ${byModus.length} proofs it came up with check out`);
 {
   const more = readProofs(readFileSync("corpus/euclid/more.proofs", "utf8"));
   for (const r of checkAll([...saved, ...more])) assert.ok(r.ok, `more.proofs, ${r.name}: ${r.problem}`);
+  const own = readProofs(readFileSync("corpus/euclid/practice.proofs", "utf8"));
+  for (const r of checkAll([...saved, ...more, ...own])) assert.ok(r.ok, `practice.proofs, ${r.name}: ${r.problem}`);
+  // They're about figures that can be drawn, and true of them.
+  const r = random(5);
+  for (const e of own) {
+    const good = Array.from({ length: 30 }, () => sketch(e.points, e.given, r)).filter((s) => s !== null).filter(healthy);
+    assert.ok(good.length >= 10, `${e.name}: it can hardly be drawn`);
+    for (const s of good) assert.ok(e.show.every((f) => isTrue(f, s)), e.name);
+  }
+  console.log(`ok  ${own.length} theorems it made up itself check out`);
   // What was put down before the first try is what was proved.
   const asked = new Map([...readProofs(readFileSync("corpus/euclid/next.proofs", "utf8")), ...readProofs(readFileSync("corpus/euclid/parallels.proofs", "utf8"))].map((e) => [e.name, e]));
   const what = (e: (typeof more)[number]) => [e.given.map(sayFact), e.makes, e.show.map(sayFact)];

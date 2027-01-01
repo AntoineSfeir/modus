@@ -52,7 +52,7 @@ function add(f: Figure, r: Random): Figure {
  * line. What can't really be drawn gets squashed like that, and anything at all
  * can be proved of a figure that can't be.
  */
-function healthy(s: Sketch): boolean {
+export function healthy(s: Sketch): boolean {
   const points = [...s.keys()];
   const at = (p: string) => s.get(p)!;
   if (pairs(points).some(([a, b]) => distance(at(a), at(b)) < 0.1 || distance(at(a), at(b)) > 100)) return false;

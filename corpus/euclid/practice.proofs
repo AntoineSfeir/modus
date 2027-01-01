@@ -1,0 +1,181 @@
+# Written by "modus practise". It made up these theorems itself, from figures
+# drawn at random, and proved them. Nobody chose them.
+#
+# What it has never seen fail, but can't prove:
+#   - triangle ABC, triangle BCD, AD is parallel to CB → area ABC = area BCD (seen 301 times)
+#   - triangle ABC, triangle ACD, AD is parallel to BC, DB is parallel to AC → area ABC = area ACD (seen 23 times)
+#   - triangle ABC, triangle ACD, angle BAC = right, BD is parallel to CA → area ABC = area ACD (seen 21 times)
+#   - triangle CBD, triangle ABD, triangle ACD, AD is parallel to BC, angle BCD = right → area ABD = area ACD (seen 20 times)
+#   - triangle CAB, triangle BAD, triangle DBC, angle BAC = angle ACB, BD is parallel to CA → angle ABD = angle BCD + angle BDC (seen 18 times)
+#   - triangle ABD, triangle ACD, AD is parallel to CB, A-E-B → area ABD = area ACD (seen 17 times)
+#   - triangle ADE, triangle BCE, BD is parallel to AC, D-E-C, A-E-B → area ADE = area BCE (seen 17 times)
+#   - triangle ABC, triangle ACD, CA is parallel to DB, A-E-D, B-E-C → area ABC = area ACD (seen 17 times)
+#   - triangle CBD, triangle DAC, BC = AC, CD is parallel to AB → angle BCD = angle CAD + angle ADC (seen 14 times)
+#   - triangle ABD, triangle ADE, A-C-D, BE is parallel to CD → area ABD = area ADE (seen 14 times)
+#   - triangle BAC, triangle ABD, triangle BCD, BD is parallel to AC, angle ABC = right → area ABD = area BCD (seen 13 times)
+#   - triangle ABD, triangle ACE, triangle ADE, AD is parallel to CB, D-E-C → area ABD = area ACE + area ADE (seen 12 times)
+#   - triangle BAC, triangle ABD, triangle BCD, angle BAC = angle ABC, BD is parallel to AC → area ABD = area BCD (seen 11 times)
+#   - triangle ABC, triangle ACE, A-C-D, BE is parallel to CD → area ABC = area ACE (seen 11 times)
+#   - triangle ACD, triangle ADE, B-A-D, CE is parallel to DB → area ACD = area ADE (seen 11 times)
+
+theorem found 1: right = angle BAC + angle ACB.
+  for A B C
+  given triangle CAB, angle ABC = right
+  show right = angle BAC + angle ACB
+  drawn by modus
+  proof
+  split right vs angle BAC + angle ACB
+    if right > angle BAC + angle ACB
+      use I.19 (A B C)
+      D = I.3 (A C A B)
+      use I.32 (B A D C)
+      use I.32 (B C D A)
+    if angle BAC + angle ACB > right
+      use I.17 (A B C)
+      use I.19 (A B C)
+      D = I.3 (A C A B)
+      use I.32 (B A D C)
+      use I.32 (B C D A)
+
+theorem found 2: AC = BD.
+  for A B C D
+  given BD is parallel to AC, CB is parallel to DA
+  show AC = BD
+  drawn by modus
+  proof
+  E F = moving a triangle (A B C B A C)
+  split E vs D
+    if E is not D
+      use either way (B D A C E F)
+      use either way (A D B C E F)
+
+theorem found 3: line ADE.
+  for A B C D E
+  given AD is parallel to BC, DE is parallel to CB
+  show line ADE
+  drawn by modus
+  proof
+  split whether ADE is a line
+    if triangle ADE
+      use one parallel (D A E B C)
+
+theorem found 4: right = angle ABC + angle ACD.
+  for A B C D
+  given AC = BC, BD is parallel to CA, BC is parallel to AD
+  show right = angle ABC + angle ACD
+  drawn by modus
+  proof
+  use found 2 (B A D C)
+  use found 2 (B A C D)
+  E F = moving a triangle (A B C A B C)
+  use I.27 (C A B E F)
+  use I.27 (C B A E F)
+  use I.32 (A C F E)
+  use I.32 (A E F C)
+
+theorem found 5: AD = CD.
+  for A B C D
+  given triangle CAB, angle ACB = right, A-D-B, AD = BD
+  show AD = CD
+  drawn by modus
+  proof
+  use I.32 (C A D B)
+  use I.32 (C B D A)
+  split AD vs CD
+    if AD > CD
+      use I.18 (D C A)
+      use I.18 (D C B)
+    if CD > AD
+      use I.18 (D A C)
+      use I.18 (D B C)
+
+theorem found 6: AC is parallel to BD.
+  for A B C D
+  given triangle ACD, triangle DAB, angle CAD = angle ADB, angle ADB = right
+  show AC is parallel to BD
+  drawn by modus
+  proof
+  split whether AC meets BD at E
+    if line ACE
+      split side of ACE
+        if ray ACE
+          use I.17 (E A D)
+          split side of DBE
+        if C-A-E
+          use I.16 first part (D E A C)
+          split side of DBE
+
+theorem found 7: angle ACB = right.
+  for A B C D
+  given AD is parallel to BC, AC is parallel to DB, AB = CD
+  show angle ACB = right
+  drawn by modus
+  proof
+  use found 2 (B A C D)
+  use found 2 (B A D C)
+  E F = moving a triangle (A B C A B D)
+  use I.27 (D A B E F)
+  use I.27 (D B A E F)
+  use I.32 (A D F E)
+  use I.32 (A E F D)
+
+theorem found 8: angle ADC = right.
+  for A B C D
+  given AD is parallel to BC, angle BCD = right
+  show angle ADC = right
+  drawn by modus
+  proof
+  E F = moving a triangle (C D B D C A)
+  use found 6 (C E B D)
+  use one parallel (D A E B C)
+  split F vs D
+
+theorem found 9: AC is parallel to BD.
+  for A B C D
+  given BC = AC, AD is parallel to CB, angle ABD = angle BAC
+  show AC is parallel to BD
+  drawn by modus
+  proof
+  split whether AC meets BD at E
+    if line ACE
+      split side of ACE
+        if ray ACE
+          use I.17 (E A B)
+          split side of BDE
+        if C-A-E
+          use I.16 first part (B E A C)
+          split side of BDE
+
+theorem found 10: BE = DE.
+  for A B C D E
+  given angle BAC = angle ABC, BD is parallel to CA, angle ACD = angle ABC, A-E-D, C-E-B
+  show BE = DE
+  drawn by modus
+  proof
+  use I.29 (A C B D E)
+  use I.29 (C A D B E)
+  use I.32 (A B E C)
+  use I.32 (C D E A)
+  split BE vs DE
+    if BE > DE
+      use I.18 (E D B)
+      use I.19 (A C D)
+      use I.19 (E A C)
+    if DE > BE
+      use I.18 (E B D)
+      use I.19 (A D C)
+      use I.19 (E C A)
+
+theorem found 11: angle ABD = angle ACD.
+  for A B C D
+  given CD is parallel to BA, angle ABC = right, AC = BD
+  show angle ABD = angle ACD
+  drawn by modus
+  proof
+  use found 1 (C B A)
+  use found 8 (D A B C)
+  use found 1 (D C B)
+  E F = moving a triangle (B C A C B D)
+  use found 6 (B E A C)
+  use one parallel (C D E A B)
+  split F vs C

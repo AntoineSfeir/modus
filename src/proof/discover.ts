@@ -251,7 +251,11 @@ export class Discoverer {
         const split: Split = { ...ask({ by: "meet", at: apart.at, point }), cases: [{ when: { kind: "line", at: [...apart.at.slice(0, 2), point] }, steps }] };
         const others = goals.filter((g) => g !== apart);
         const again = k.supposeMeeting(apart.at, point);
-        if (!this.prover.run(again, steps, [{ kind: "absurd" }]) || !k.never(apart.at, again)) return null;
+        const works = (() => {
+          // A step that only worked because of something since left out is an error, not an answer.
+          try { return this.prover.run(again, steps, [{ kind: "absurd" }]); } catch (err) { if (err instanceof OutOfTime) throw err; return false; }
+        })();
+        if (!works || !k.never(apart.at, again)) return null;
         const rest = this.solve(k, sketches, others, depth, splits, fresh);
         if (rest) return [...used, split, ...rest];
       }
