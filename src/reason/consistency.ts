@@ -15,14 +15,22 @@ import { Chainer, intersect, isVar } from "./chainer.js";
 import type { Store } from "../db.js";
 import type { Contradiction, ProofNode, Rule, SweepResult } from "../types.js";
 
-/** The first pair of proofs whose claims hold at the same time, if any. */
-function overlapping(a: ProofNode[], b: ProofNode[]): [ProofNode, ProofNode] | null {
-  for (const p of a) {
-    for (const q of b) {
-      if (intersect(p.interval, q.interval) !== null) return [p, q];
-    }
-  }
-  return null;
+/** Every pair of proofs, one from each side, whose claims hold at the same time. */
+function overlapping(a: ProofNode[], b: ProofNode[]): [ProofNode, ProofNode][] {
+  return a.flatMap((p) =>
+    b.filter((q) => intersect(p.interval, q.interval) !== null).map((q): [ProofNode, ProofNode] => [p, q]),
+  );
+}
+
+/** The documents a proof ultimately rests on. */
+export function proofSources(node: ProofNode): string[] {
+  const docs = new Set<string>();
+  const visit = (n: ProofNode) => {
+    if (n.fact?.sourceDoc) docs.add(n.fact.sourceDoc);
+    n.children?.forEach(visit);
+  };
+  visit(node);
+  return [...docs].sort();
 }
 
 export function sweep(store: Store, rules: Rule[] = store.activeRules()): SweepResult {
@@ -52,12 +60,15 @@ export function sweep(store: Store, rules: Rule[] = store.activeRules()): SweepR
       if (chainer.truncated) incomplete.push({ relation: c.relation, subject });
 
       const conflicting = new Map<string, ProofNode>();
+      const sources: [string[], string[]][] = [];
       for (let i = 0; i < answers.length; i++) {
         for (let j = i + 1; j < answers.length; j++) {
           const a = answers[i]!;
           const b = answers[j]!;
-          const pair = overlapping(a.proofs, b.proofs);
+          const pairs = overlapping(a.proofs, b.proofs);
+          const pair = pairs[0];
           if (!pair) continue;
+          for (const [p, q] of pairs) sources.push([proofSources(p), proofSources(q)]);
           const [ao, bo] = [a.bindings["?o"] ?? "?", b.bindings["?o"] ?? "?"];
           if (!conflicting.has(ao)) conflicting.set(ao, pair[0]);
           if (!conflicting.has(bo)) conflicting.set(bo, pair[1]);
@@ -69,6 +80,7 @@ export function sweep(store: Store, rules: Rule[] = store.activeRules()): SweepR
           subject,
           objects: [...conflicting.keys()],
           proofs: [...conflicting.values()],
+          sources,
         });
       }
     }

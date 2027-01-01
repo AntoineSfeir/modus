@@ -63,6 +63,13 @@ CREATE TABLE IF NOT EXISTS eval_questions (
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
+-- Sources no longer trusted. Their facts stay stored but are never used.
+CREATE TABLE IF NOT EXISTS retractions (
+  source_doc TEXT PRIMARY KEY,
+  reason     TEXT,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
 CREATE TABLE IF NOT EXISTS relation_types (
   relation TEXT PRIMARY KEY,
   subject  TEXT NOT NULL,             -- JSON string[]; empty = any type
@@ -77,12 +84,13 @@ CREATE TABLE IF NOT EXISTS constraints (
 );
 `;
 
-/** Facts with both ends resolved through the alias table. */
+/** Usable facts: both ends resolved through the alias table, retracted sources left out. */
 const SELECT_FACTS = `
 SELECT f.*, s.canonical AS canonical_subject, o.canonical AS canonical_object
 FROM facts f
 LEFT JOIN entities s ON s.name = f.subject
-LEFT JOIN entities o ON o.name = f.object`;
+LEFT JOIN entities o ON o.name = f.object
+WHERE (f.source_doc IS NULL OR f.source_doc NOT IN (SELECT source_doc FROM retractions))`;
 
 export class Store {
   readonly db: Database.Database;
@@ -230,7 +238,7 @@ export class Store {
       params.push(this.resolveEntity(goal.object));
     }
     const sql =
-      SELECT_FACTS + (where.length ? ` WHERE ${where.join(" AND ")}` : "") + " ORDER BY f.id";
+      SELECT_FACTS + where.map((w) => ` AND ${w}`).join("") + " ORDER BY f.id";
     return (this.statement(sql).all(...params) as FactRow[]).map(rowToFact);
   }
 
@@ -356,6 +364,39 @@ export class Store {
     return split ? all.filter((q) => q.split === split) : all;
   }
 
+  /** Stop using everything a source said. Returns how many facts that removes. */
+  retractSource(doc: string, reason: string | null = null): number {
+    const { n } = this.db
+      .prepare("SELECT COUNT(*) AS n FROM facts WHERE source_doc = ?")
+      .get(doc) as { n: number };
+    this.db
+      .prepare(
+        "INSERT INTO retractions (source_doc, reason) VALUES (?, ?) " +
+          "ON CONFLICT(source_doc) DO UPDATE SET reason = excluded.reason",
+      )
+      .run(doc, reason);
+    return n;
+  }
+
+  /** Trust a retracted source again. Returns whether it had been retracted. */
+  restoreSource(doc: string): boolean {
+    return this.db.prepare("DELETE FROM retractions WHERE source_doc = ?").run(doc).changes > 0;
+  }
+
+  retractions(): { sourceDoc: string; reason: string | null; createdAt: string }[] {
+    return (
+      this.db.prepare("SELECT * FROM retractions ORDER BY source_doc").all() as Array<{
+        source_doc: string;
+        reason: string | null;
+        created_at: string;
+      }>
+    ).map((r) => ({ sourceDoc: r.source_doc, reason: r.reason, createdAt: r.created_at }));
+  }
+
+  hasSource(doc: string): boolean {
+    return this.db.prepare("SELECT 1 FROM facts WHERE source_doc = ? LIMIT 1").get(doc) !== undefined;
+  }
+
   setRelationTypes(sig: RelationSignature): void {
     this.db
       .prepare(
@@ -384,7 +425,7 @@ export class Store {
   }
 
   factCount(): number {
-    const row = this.db.prepare("SELECT COUNT(*) AS n FROM facts").get() as {
+    const row = this.db.prepare(`SELECT COUNT(*) AS n FROM (${SELECT_FACTS})`).get() as {
       n: number;
     };
     return row.n;

@@ -180,8 +180,48 @@ async function main(): Promise<void> {
             `CONTRADICTION: ${c.subject} ${c.relation} → {${c.objects.join(", ")}} at overlapping times`,
           );
           for (const p of c.proofs) console.log(renderProof(p, 1));
+          for (const [a, b] of c.sources) console.log(`  sources: ${a.join(" + ")}  vs  ${b.join(" + ")}`);
         }
         process.exitCode = 1;
+        break;
+      }
+
+      case "retract": {
+        const reason = flag(args, "--reason") ?? null;
+        const reasonAt = args.indexOf("--reason");
+        const docs = args.filter((_, i) => reasonAt < 0 || (i !== reasonAt && i !== reasonAt + 1));
+        if (docs.length === 0) throw new Error("usage: modus retract <doc> [...docs] [--reason <text>]");
+        const unknown = docs.filter((d) => !store.hasSource(d));
+        if (unknown.length > 0) throw new Error(`No facts come from: ${unknown.join(", ")}`);
+        const { retractionImpact } = await import("./reason/impact.js");
+        const { lost, weakened, incomplete } = retractionImpact(store, () => {
+          for (const d of docs) {
+            console.log(`Retracted ${d} (${store.retractSource(d, reason)} facts)`);
+          }
+        });
+        const show = (c: { subject: string; relation: string; object: string }) =>
+          `${c.subject} ${c.relation} ${c.object}`;
+        for (const c of lost) console.log(`  no longer provable: ${show(c)}`);
+        for (const c of weakened) {
+          console.log(`  less certain: ${show(c)}  (${c.before.toFixed(2)} → ${c.after.toFixed(2)})`);
+        }
+        console.log(`${lost.length} conclusions lost, ${weakened.length} weakened.`);
+        if (incomplete) console.log("Warning: a search hit its limit, so this list may be missing some.");
+        break;
+      }
+
+      case "restore": {
+        if (args.length === 0) throw new Error("usage: modus restore <doc> [...docs]");
+        for (const d of args) {
+          console.log(store.restoreSource(d) ? `Restored ${d}` : `${d} was not retracted`);
+        }
+        break;
+      }
+
+      case "retractions": {
+        for (const r of store.retractions()) {
+          console.log(`${r.sourceDoc}  ${r.createdAt}${r.reason ? `  ${r.reason}` : ""}`);
+        }
         break;
       }
 
@@ -374,6 +414,9 @@ async function main(): Promise<void> {
             '  ask "<s> <r> <o>" [--at YYYY-MM-DD]   (?terms are variables; --at = as of a date)',
             "  check            (contradiction sweep over functional constraints)",
             "  load-constraints <constraints.json>",
+            "  retract <doc> [...docs] [--reason <text>]   (stop trusting a source; lists what falls with it)",
+            "  restore <doc> [...docs]",
+            "  retractions",
             "  facts",
             "  alias <name> <canonical>",
             "  seed-demo        (offline demo facts, no API needed)",

@@ -116,7 +116,10 @@ export interface Contradiction {
   relation: string;
   subject: string;
   objects: string[];
+  /** One proof per object. */
   proofs: ProofNode[];
+  /** Every clashing pair of proofs, as the documents each side rests on. */
+  sources: [string[], string[]][];
 }
 
 /** A held-out benchmark question for the evolution loop. */

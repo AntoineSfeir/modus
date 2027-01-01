@@ -84,6 +84,7 @@ export interface Contradiction {
   subject: string;
   objects: string[];
   proofs: ProofNode[];
+  sources: [string[], string[]][];
 }
 
 export interface SweepReport {

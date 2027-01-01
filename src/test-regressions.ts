@@ -11,6 +11,7 @@ import { grade } from "./evolve/grade.js";
 import type { CandidateRule } from "./evolve/mine.js";
 import { Chainer } from "./reason/chainer.js";
 import { sweep } from "./reason/consistency.js";
+import { retractionImpact } from "./reason/impact.js";
 import { TypeSystem } from "./reason/types.js";
 import type { Atom } from "./types.js";
 
@@ -310,6 +311,44 @@ withStore((s) => {
   assert.ok(hints.every((a) => types.atomFits(a)), "abduction only suggests sensible premises");
   addFact(s, "copper member_of velvet");
   assert.deepEqual(TypeSystem.of(s).clashes.map((c) => c.entity), ["copper"], "clash is reported");
+});
+
+// ── Retraction ───────────────────────────────────────────────────────────────
+
+// Conclusions fall with their only source, survive on a second one, and return.
+withStore((s) => {
+  addFact(s, "ann works_for acme", { doc: "d1", confidence: 0.8 });
+  addFact(s, "ann works_for acme", { doc: "d2", confidence: 0.8 });
+  addFact(s, "acme based_in wick", { doc: "d3" });
+  addRule(s, "where", "?p works_in ?t", ["?p works_for ?c", "?c based_in ?t"]);
+  const provable = () => new Chainer(s).query(atom("ann works_in ?t")).length;
+
+  const first = retractionImpact(s, () => s.retractSource("d1"));
+  assert.equal(provable(), 1, "a second source keeps the conclusion");
+  assert.deepEqual(first.lost, []);
+  assert.ok(first.weakened.some((c) => c.relation === "works_in"), "but it is less certain");
+
+  const second = retractionImpact(s, () => s.retractSource("d2"));
+  assert.equal(provable(), 0, "nothing supports it now");
+  assert.deepEqual(second.lost.map((c) => c.relation).sort(), ["works_for", "works_in"]);
+
+  addFact(s, "ann works_for acme", { doc: "d2" });
+  assert.equal(provable(), 0, "re-importing a retracted source doesn't revive it");
+  assert.equal(s.restoreSource("d2"), true);
+  assert.equal(provable(), 1, "restoring does");
+});
+
+// A contradiction names every pair of documents that disagree.
+withStore((s) => {
+  s.addConstraint("in");
+  addFact(s, "v in a", { doc: "d1" });
+  addFact(s, "v in a", { doc: "d2" });
+  addFact(s, "v in b", { doc: "d3" });
+  const [c] = sweep(s).contradictions;
+  const pairs = c!.sources.map(([a, b]) => [...a, ...b].sort().join("+")).sort();
+  assert.deepEqual(pairs, ["d1+d3", "d2+d3"]);
+  s.retractSource("d3");
+  assert.equal(sweep(s).contradictions.length, 0, "retracting the odd one out settles it");
 });
 
 console.log("All regression tests passed.");
