@@ -66,16 +66,22 @@ export default function ProofTree({ node, depth = 0, onOpenSource, activeSource 
   return (
     <div className={depth === 0 ? "" : "mt-2"}>
       <div className="text-[12.5px] leading-snug text-fg">
-        {goal} <span className="tabular-nums text-dim">[{conf}]</span>
+        {node.computed ?? goal}{" "}
+        {!node.computed && <span className="tabular-nums text-dim">[{conf}]</span>}
+        {(node.interval.from || node.interval.to) && (
+          <span className="ml-1.5 text-[10px] tabular-nums text-dim">
+            {node.interval.from ?? "…"}→{node.interval.to ?? ""}
+          </span>
+        )}
       </div>
-      <div className="mt-0.5 flex items-center gap-1.5">
+      {node.rule && <div className="mt-0.5 flex items-center gap-1.5">
         <span className="rounded-full border border-select/40 bg-select/10 px-2 py-px text-[10px] text-select">
-          {node.rule?.name}
+          {node.rule.name}
         </span>
         <span className="text-[10px] tabular-nums text-dim">
-          rule conf {node.rule?.confidence.toFixed(2)}
+          rule conf {node.rule.confidence.toFixed(2)}
         </span>
-      </div>
+      </div>}
       <div className="ml-[2px] mt-1 border-l border-line pl-3">
         {(node.children ?? []).map((child, i) => (
           <ProofTree

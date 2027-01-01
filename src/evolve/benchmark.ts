@@ -9,29 +9,20 @@
 
 import { Chainer } from "../reason/chainer.js";
 import type { Store } from "../db.js";
-import type { Bindings, EvalQuestion, Rule } from "../types.js";
+import type { EvalQuestion, Rule } from "../types.js";
+import { grade, type Grade } from "./grade.js";
 
-export interface QuestionScore {
+export interface QuestionScore extends Grade {
   questionId: number;
-  /** How many of the expected bindings were proven. */
-  found: number;
-  expected: number;
-  /** Answers that match no expected binding. */
-  spurious: number;
 }
 
 export interface BenchmarkResult {
   correct: number;
   expectedTotal: number;
   spurious: number;
+  /** Some question's search hit a limit, so spurious answers may be uncounted. */
+  truncated: boolean;
   perQuestion: QuestionScore[];
-}
-
-function sameBindings(a: Bindings, b: Bindings): boolean {
-  const ak = Object.keys(a);
-  const bk = Object.keys(b);
-  if (ak.length !== bk.length) return false;
-  return ak.every((k) => a[k] === b[k]);
 }
 
 export function benchmark(
@@ -43,41 +34,56 @@ export function benchmark(
     correct: 0,
     expectedTotal: 0,
     spurious: 0,
+    truncated: false,
     perQuestion: [],
   };
 
   for (const q of questions) {
     const chainer = new Chainer(store, rules);
-    const answers = chainer.query(q.goal);
-    let found = 0;
-    let spurious = 0;
-    const matched = new Set<number>();
-    for (const answer of answers) {
-      const idx = q.expected.findIndex(
-        (exp, i) => !matched.has(i) && sameBindings(answer.bindings, exp),
-      );
-      if (idx >= 0) {
-        matched.add(idx);
-        found += 1;
-      } else {
-        spurious += 1;
-      }
-    }
-    result.correct += found;
-    result.expectedTotal += q.expected.length;
-    result.spurious += spurious;
-    result.perQuestion.push({
-      questionId: q.id,
-      found,
-      expected: q.expected.length,
-      spurious,
-    });
+    const answers = chainer.query(q.goal, { at: q.at });
+    if (chainer.truncated) result.truncated = true;
+    const g = grade(q, answers.map((a) => a.bindings), (n) => store.resolveEntity(n));
+    result.correct += g.found;
+    result.expectedTotal += g.expected;
+    result.spurious += g.spurious;
+    result.perQuestion.push({ questionId: q.id, ...g });
   }
 
   return result;
 }
 
-/** Strictly better: more correct answers, no new spurious ones. */
-export function improves(candidate: BenchmarkResult, base: BenchmarkResult): boolean {
-  return candidate.correct > base.correct && candidate.spurious <= base.spurious;
+/**
+ * How a candidate earns its place.
+ *
+ *   strict    more correct answers and no new unexpected ones. Right when the
+ *             answer key is complete.
+ *   balanced  a higher F1: extras are tolerated if enough correct answers come
+ *             with them. For real-world keys, which are never complete: there,
+ *             "unexpected" often just means "true, but nobody wrote it down".
+ */
+export type Gate = "strict" | "balanced";
+
+function f1(r: BenchmarkResult): number {
+  const total = r.expectedTotal + r.correct + r.spurious;
+  return total === 0 ? 0 : (2 * r.correct) / total;
+}
+
+/**
+ * Whichever gate, a candidate that newly overruns the search limits fails:
+ * its unexpected answers can't be counted.
+ */
+export function improves(
+  candidate: BenchmarkResult,
+  base: BenchmarkResult,
+  gate: Gate = "strict",
+): boolean {
+  if (candidate.truncated && !base.truncated) return false;
+  if (candidate.correct <= base.correct) return false;
+  return gate === "strict" ? candidate.spurious <= base.spurious : f1(candidate) > f1(base);
+}
+
+/** Of two candidates that both improve on the baseline, is `a` the better? */
+export function beats(a: BenchmarkResult, b: BenchmarkResult, gate: Gate = "strict"): boolean {
+  if (gate === "balanced") return f1(a) > f1(b);
+  return a.correct > b.correct || (a.correct === b.correct && a.spurious < b.spurious);
 }

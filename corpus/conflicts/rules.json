@@ -1,0 +1,149 @@
+[
+ {
+  "name": "company_province<-based_in+in_province",
+  "head": {
+   "subject": "?x",
+   "relation": "company_province",
+   "object": "?z"
+  },
+  "body": [
+   {
+    "subject": "?x",
+    "relation": "based_in",
+    "object": "?y"
+   },
+   {
+    "subject": "?y",
+    "relation": "in_province",
+    "object": "?z"
+   }
+  ],
+  "confidence": 0.8
+ },
+ {
+  "name": "employer_owner<-works_for+owned_by",
+  "head": {
+   "subject": "?x",
+   "relation": "employer_owner",
+   "object": "?z"
+  },
+  "body": [
+   {
+    "subject": "?x",
+    "relation": "works_for",
+    "object": "?y"
+   },
+   {
+    "subject": "?y",
+    "relation": "owned_by",
+    "object": "?z"
+   }
+  ],
+  "confidence": 0.8
+ },
+ {
+  "name": "employer_owner_province<-employer_owner+company_province",
+  "head": {
+   "subject": "?x",
+   "relation": "employer_owner_province",
+   "object": "?z"
+  },
+  "body": [
+   {
+    "subject": "?x",
+    "relation": "employer_owner",
+    "object": "?y"
+   },
+   {
+    "subject": "?y",
+    "relation": "company_province",
+    "object": "?z"
+   }
+  ],
+  "confidence": 0.8
+ },
+ {
+  "name": "employer_province<-works_for+company_province",
+  "head": {
+   "subject": "?x",
+   "relation": "employer_province",
+   "object": "?z"
+  },
+  "body": [
+   {
+    "subject": "?x",
+    "relation": "works_for",
+    "object": "?y"
+   },
+   {
+    "subject": "?y",
+    "relation": "company_province",
+    "object": "?z"
+   }
+  ],
+  "confidence": 0.8
+ },
+ {
+  "name": "mentor_employer<-mentored_by+works_for",
+  "head": {
+   "subject": "?x",
+   "relation": "mentor_employer",
+   "object": "?z"
+  },
+  "body": [
+   {
+    "subject": "?x",
+    "relation": "mentored_by",
+    "object": "?y"
+   },
+   {
+    "subject": "?y",
+    "relation": "works_for",
+    "object": "?z"
+   }
+  ],
+  "confidence": 0.8
+ },
+ {
+  "name": "mentor_province<-mentor_employer+company_province",
+  "head": {
+   "subject": "?x",
+   "relation": "mentor_province",
+   "object": "?z"
+  },
+  "body": [
+   {
+    "subject": "?x",
+    "relation": "mentor_employer",
+    "object": "?y"
+   },
+   {
+    "subject": "?y",
+    "relation": "company_province",
+    "object": "?z"
+   }
+  ],
+  "confidence": 0.8
+ },
+ {
+  "name": "owner_province<-owned_by+company_province",
+  "head": {
+   "subject": "?x",
+   "relation": "owner_province",
+   "object": "?z"
+  },
+  "body": [
+   {
+    "subject": "?x",
+    "relation": "owned_by",
+    "object": "?y"
+   },
+   {
+    "subject": "?y",
+    "relation": "company_province",
+    "object": "?z"
+   }
+  ],
+  "confidence": 0.8
+ }
+]

@@ -105,10 +105,11 @@ const server = createServer((req, res) => {
 
     if (req.method === "GET" && url.pathname === "/api/check") {
       // Contradiction sweep over the declared functional constraints.
-      const contradictions = sweep(store);
+      const { contradictions, incomplete } = sweep(store);
       return json(res, 200, {
         constraints: store.constraints().length,
         contradictions,
+        incomplete,
       });
     }
 
@@ -131,9 +132,10 @@ const server = createServer((req, res) => {
           const chainer = new Chainer(store);
           const parsed = parseGoal(goal);
           const answers = chainer.query(parsed, { at: at ?? null });
+          const truncated = chainer.truncated;
           // When nothing is provable, say what evidence would complete a proof.
           const missing = answers.length === 0 ? chainer.abduce(parsed, { at: at ?? null }) : [];
-          json(res, 200, { answers, missing });
+          json(res, 200, { answers, missing, truncated });
         } catch (err) {
           json(res, 400, { error: err instanceof Error ? err.message : String(err) });
         }

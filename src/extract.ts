@@ -42,9 +42,33 @@ const ExtractionSchema = z.object({
   triples: z.array(TripleSchema),
 });
 
-function systemPrompt(domain: DomainConfig): string {
-  const relations = domain.relations
-    .map((r) => `- ${r.name}: ${r.description}`)
+export type Triple = z.infer<typeof TripleSchema>;
+
+/** Triples extracted elsewhere, to be verified and stored by `import-triples`. */
+export const TripleFileSchema = z.object({
+  extractor: z.string(),
+  docs: z.record(z.string(), z.array(TripleSchema)),
+});
+
+function extractable(domain: DomainConfig): DomainConfig["relations"] {
+  return domain.relations.filter((r) => !r.derived);
+}
+
+/** Tell the store what kinds of entity each relation connects. */
+export function loadSchema(store: Store, domain: DomainConfig): void {
+  for (const r of domain.relations) {
+    if (r.complete !== undefined) store.setComplete(r.name, r.complete);
+    store.setRelationTypes({ name: r.name, subject: r.subject ?? [], object: r.object ?? [] });
+  }
+}
+
+export function systemPrompt(domain: DomainConfig): string {
+  const relations = extractable(domain)
+    .map((r) => {
+      const types =
+        r.subject && r.object ? ` (${r.subject.join(" or ")} → ${r.object.join(" or ")})` : "";
+      return `- ${r.name}${types}: ${r.description}`;
+    })
     .join("\n");
   return `You extract knowledge-graph triples from documents in the domain: ${domain.description}
 
@@ -93,10 +117,25 @@ export async function extractDocument(
     throw new Error("Extraction returned no parseable output");
   }
 
-  const allowed = new Set(domain.relations.map((r) => r.name));
+  return storeTriples(store, domain, docPath, docText, parsed.triples, MODEL);
+}
+
+/**
+ * The gate every extracted triple passes, whoever extracted it: a relation
+ * from the schema, and a quote that really is in the document.
+ */
+export function storeTriples(
+  store: Store,
+  domain: DomainConfig,
+  docPath: string,
+  docText: string,
+  triples: Triple[],
+  extractor: string,
+): ExtractionResult {
+  const allowed = new Set(extractable(domain).map((r) => r.name));
   const result: ExtractionResult = { accepted: 0, rejected: [] };
 
-  for (const t of parsed.triples) {
+  for (const t of triples) {
     const label = `(${t.subject}, ${t.relation}, ${t.object})`;
     if (!allowed.has(t.relation)) {
       result.rejected.push({ triple: label, reason: `unknown relation "${t.relation}"` });
@@ -116,7 +155,7 @@ export async function extractDocument(
       spanStart: span.start,
       spanEnd: span.end,
       confidence: t.confidence,
-      extractor: MODEL,
+      extractor,
       validFrom: t.valid_from,
       validTo: t.valid_to,
     });

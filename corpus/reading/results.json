@@ -1,0 +1,2834 @@
+[
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 0,
+  "question": "sydney opera house formally_opened_by",
+  "verdict": "right",
+  "got": [
+   "Queen Elizabeth II"
+  ],
+  "quotes": [
+   "the building was formally opened by Queen Elizabeth II on 20 October 1973"
+  ],
+  "rejected": [],
+  "cost": 0.0004785,
+  "ms": 1063
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 0,
+  "question": "penicillin discovered_by",
+  "verdict": "right",
+  "got": [
+   "Alexander Fleming"
+  ],
+  "quotes": [
+   "Penicillin was discovered in 1928 by the Scottish physician Alexander Fleming as a crude extract of P. rubens."
+  ],
+  "rejected": [],
+  "cost": 0.0005023,
+  "ms": 1092
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 0,
+  "question": "golden gate bridge chief_engineer",
+  "verdict": "right",
+  "got": [
+   "Joseph Strauss"
+  ],
+  "quotes": [
+   "Joseph Strauss served as chief engineer for the project"
+  ],
+  "rejected": [],
+  "cost": 0.0006964,
+  "ms": 1551
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 0,
+  "question": "theremin patented_in_year",
+  "verdict": "right",
+  "got": [
+   "1928"
+  ],
+  "quotes": [
+   "who patented the device in 1928"
+  ],
+  "rejected": [],
+  "cost": 0.00035580000000000003,
+  "ms": 688
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 0,
+  "question": "casablanca music_composed_by",
+  "verdict": "right",
+  "got": [
+   "Max Steiner"
+  ],
+  "quotes": [
+   "The music was written by Max Steiner."
+  ],
+  "rejected": [],
+  "cost": 0.0004926,
+  "ms": 1754
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 0,
+  "question": "titanic built_by_shipyard",
+  "verdict": "right",
+  "got": [
+   "Harland and Wolff"
+  ],
+  "quotes": [
+   "The ship was built by the Harland and Wolff shipbuilding company in Belfast"
+  ],
+  "rejected": [],
+  "cost": 0.000685,
+  "ms": 1901
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 0,
+  "question": "minimoog made_by",
+  "verdict": "right",
+  "got": [
+   "Moog Music"
+  ],
+  "quotes": [
+   "The Minimoog is an analog synthesizer introduced by Moog Music in 1970."
+  ],
+  "rejected": [],
+  "cost": 0.00035989999999999997,
+  "ms": 2073
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 0,
+  "question": "nintendo founded_by",
+  "verdict": "right",
+  "got": [
+   "Fusajiro Yamauchi"
+  ],
+  "quotes": [
+   "Nintendo was founded as Nintendo Koppai on 23 September 1889 by craftsman Fusajiro Yamauchi in Shimogyō-ku, Kyoto, Japan"
+  ],
+  "rejected": [],
+  "cost": 0.0006548000000000001,
+  "ms": 950
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 0,
+  "question": "roland tr-808 discontinued_in_year",
+  "verdict": "right",
+  "got": [
+   "1983"
+  ],
+  "quotes": [
+   "By the time Roland discontinued it in 1983"
+  ],
+  "rejected": [],
+  "cost": 0.00042530000000000004,
+  "ms": 2291
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 0,
+  "question": "tim berners-lee knighted_in_year",
+  "verdict": "right",
+  "got": [
+   "2004"
+  ],
+  "quotes": [
+   "In 2004, Berners-Lee was knighted by Queen Elizabeth II for his pioneering work."
+  ],
+  "rejected": [],
+  "cost": 0.0005317999999999999,
+  "ms": 2421
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 0,
+  "question": "python named_after",
+  "verdict": "right",
+  "got": [
+   "Monty Python (the British comedy group)"
+  ],
+  "quotes": [
+   "Python's name is inspired by the British comedy group Monty Python"
+  ],
+  "rejected": [],
+  "cost": 0.0006201000000000001,
+  "ms": 2458
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 0,
+  "question": "radiohead tour_bus_made_by",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.0005577000000000001,
+  "ms": 491
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 0,
+  "question": "theremin national_instrument_of",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.0005492,
+  "ms": 459
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 0,
+  "question": "genesis formed_at_school",
+  "verdict": "right",
+  "got": [
+   "Charterhouse School"
+  ],
+  "quotes": [
+   "Genesis were an English rock band formed in 1967 at Charterhouse School in Godalming, Surrey."
+  ],
+  "rejected": [],
+  "cost": 0.0007742000000000001,
+  "ms": 2976
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 0,
+  "question": "radiohead previously_named",
+  "verdict": "right",
+  "got": [
+   "On a Friday"
+  ],
+  "quotes": [
+   "In 1985, the group formed On a Friday, the name referring to their usual rehearsal day"
+  ],
+  "rejected": [],
+  "cost": 0.0006867,
+  "ms": 1926
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 0,
+  "question": "roland tr-808 user_manual_written_by",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.0003077,
+  "ms": 749
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 0,
+  "question": "kraftwerk own_studio_called",
+  "verdict": "right",
+  "got": [
+   "Kling Klang Studio"
+  ],
+  "quotes": [
+   "After further investment in new equipment, the Kling Klang Studio became a fully working recording studio."
+  ],
+  "rejected": [],
+  "cost": 0.0007382,
+  "ms": 2038
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 0,
+  "question": "minimoog assembled_in_building_designed_by",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.000349,
+  "ms": 1809
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 0,
+  "question": "casablanca catering_by",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.0002943,
+  "ms": 1634
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 0,
+  "question": "abbey road cover_photographed_by",
+  "verdict": "right",
+  "got": [
+   "Iain Macmillan"
+  ],
+  "quotes": [
+   "photographer Iain Macmillan was given ten minutes to take the photo"
+  ],
+  "rejected": [],
+  "cost": 0.0006554,
+  "ms": 2317
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 0,
+  "question": "abbey road vinyl_pressed_in_city",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.0003973,
+  "ms": 1747
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 0,
+  "question": "kraftwerk record_sleeves_printed_by",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.0006515,
+  "ms": 1366
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 1,
+  "question": "sydney opera house formally_opened_by",
+  "verdict": "right",
+  "got": [
+   "Queen Elizabeth II"
+  ],
+  "quotes": [
+   "the building was formally opened by Queen Elizabeth II on 20 October 1973"
+  ],
+  "rejected": [],
+  "cost": 0.0004855,
+  "ms": 725
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 0,
+  "question": "mount everest named_after",
+  "verdict": "right",
+  "got": [
+   "Sir George Everest"
+  ],
+  "quotes": [
+   "he therefore decided that Peak XV should be named after British surveyor Sir George Everest"
+  ],
+  "rejected": [],
+  "cost": 0.0008076,
+  "ms": 2700
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 0,
+  "question": "golden gate bridge twinned_with_bridge",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.0007613,
+  "ms": 2124
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 1,
+  "question": "penicillin discovered_by",
+  "verdict": "right",
+  "got": [
+   "Alexander Fleming"
+  ],
+  "quotes": [
+   "Penicillin was discovered in 1928 by the Scottish physician Alexander Fleming"
+  ],
+  "rejected": [],
+  "cost": 0.0004948,
+  "ms": 747
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 1,
+  "question": "titanic built_by_shipyard",
+  "verdict": "right",
+  "got": [
+   "Harland and Wolff"
+  ],
+  "quotes": [
+   "The ship was built by the Harland and Wolff shipbuilding company in Belfast"
+  ],
+  "rejected": [],
+  "cost": 0.000578,
+  "ms": 868
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 1,
+  "question": "tim berners-lee knighted_in_year",
+  "verdict": "right",
+  "got": [
+   "2004"
+  ],
+  "quotes": [
+   "In 2004, Berners-Lee was knighted by Queen Elizabeth II for his pioneering work."
+  ],
+  "rejected": [],
+  "cost": 0.0003903,
+  "ms": 1382
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 1,
+  "question": "theremin patented_in_year",
+  "verdict": "right",
+  "got": [
+   "1928"
+  ],
+  "quotes": [
+   "who patented the device in 1928"
+  ],
+  "rejected": [],
+  "cost": 0.00035580000000000003,
+  "ms": 729
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 1,
+  "question": "casablanca music_composed_by",
+  "verdict": "right",
+  "got": [
+   "Max Steiner"
+  ],
+  "quotes": [
+   "The music was written by Max Steiner."
+  ],
+  "rejected": [],
+  "cost": 0.00045210000000000004,
+  "ms": 1114
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 1,
+  "question": "golden gate bridge chief_engineer",
+  "verdict": "right",
+  "got": [
+   "Joseph Strauss",
+   "Joseph B. Strauss"
+  ],
+  "quotes": [
+   "Joseph Strauss served as chief engineer for the project",
+   "Chief engineer – Joseph B. Strauss"
+  ],
+  "rejected": [],
+  "cost": 0.0006339,
+  "ms": 900
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 1,
+  "question": "nintendo founded_by",
+  "verdict": "right",
+  "got": [
+   "Fusajiro Yamauchi"
+  ],
+  "quotes": [
+   "Nintendo was founded as Nintendo Koppai on 23 September 1889 by craftsman Fusajiro Yamauchi in Shimogyō-ku, Kyoto, Japan"
+  ],
+  "rejected": [],
+  "cost": 0.0006478,
+  "ms": 883
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 1,
+  "question": "minimoog made_by",
+  "verdict": "right",
+  "got": [
+   "Moog Music"
+  ],
+  "quotes": [
+   "The Minimoog is an analog synthesizer introduced by Moog Music in 1970."
+  ],
+  "rejected": [],
+  "cost": 0.0003849,
+  "ms": 2108
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 1,
+  "question": "python named_after",
+  "verdict": "right",
+  "got": [
+   "Monty Python's Flying Circus"
+  ],
+  "quotes": [
+   "The name Python derives from the British comedy series Monty Python's Flying Circus."
+  ],
+  "rejected": [],
+  "cost": 0.0005991,
+  "ms": 1560
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 1,
+  "question": "genesis formed_at_school",
+  "verdict": "wrong",
+  "got": [
+   "Charterhouse School in Godalming, Surrey"
+  ],
+  "quotes": [
+   "Genesis were an English rock band formed in 1967 at Charterhouse School in Godalming, Surrey."
+  ],
+  "rejected": [],
+  "cost": 0.0006947,
+  "ms": 2074
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 1,
+  "question": "radiohead tour_bus_made_by",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.0005577000000000001,
+  "ms": 504
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 1,
+  "question": "theremin national_instrument_of",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.0005492,
+  "ms": 487
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 1,
+  "question": "roland tr-808 discontinued_in_year",
+  "verdict": "right",
+  "got": [
+   "1983"
+  ],
+  "quotes": [
+   "By the time Roland discontinued it in 1983"
+  ],
+  "rejected": [],
+  "cost": 0.0004103,
+  "ms": 1881
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 1,
+  "question": "abbey road cover_photographed_by",
+  "verdict": "right",
+  "got": [
+   "Iain Macmillan"
+  ],
+  "quotes": [
+   "photographer Iain Macmillan was given ten minutes to take the photo"
+  ],
+  "rejected": [],
+  "cost": 0.0006548999999999999,
+  "ms": 1574
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 1,
+  "question": "radiohead previously_named",
+  "verdict": "right",
+  "got": [
+   "On a Friday"
+  ],
+  "quotes": [
+   "In 1985, the group formed On a Friday, the name referring to their usual rehearsal day in the school's music room."
+  ],
+  "rejected": [],
+  "cost": 0.0007277000000000001,
+  "ms": 2095
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 1,
+  "question": "roland tr-808 user_manual_written_by",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.0003077,
+  "ms": 744
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 1,
+  "question": "kraftwerk own_studio_called",
+  "verdict": "right",
+  "got": [
+   "Kling Klang Studio"
+  ],
+  "quotes": [
+   "The group has always perceived its Kling Klang Studio as a complex music instrument"
+  ],
+  "rejected": [],
+  "cost": 0.0007442000000000001,
+  "ms": 1993
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 1,
+  "question": "mount everest named_after",
+  "verdict": "right",
+  "got": [
+   "Sir George Everest"
+  ],
+  "quotes": [
+   "he therefore decided that Peak XV should be named after British surveyor Sir George Everest"
+  ],
+  "rejected": [],
+  "cost": 0.0008106,
+  "ms": 1828
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 1,
+  "question": "kraftwerk record_sleeves_printed_by",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.000608,
+  "ms": 1013
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 1,
+  "question": "abbey road vinyl_pressed_in_city",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.0003753,
+  "ms": 1686
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 1,
+  "question": "minimoog assembled_in_building_designed_by",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.0002375,
+  "ms": 1988
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 1,
+  "question": "golden gate bridge twinned_with_bridge",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.0006778000000000001,
+  "ms": 1405
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 1,
+  "question": "casablanca catering_by",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.0003198,
+  "ms": 2102
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 2,
+  "question": "sydney opera house formally_opened_by",
+  "verdict": "right",
+  "got": [
+   "Queen Elizabeth II"
+  ],
+  "quotes": [
+   "The Sydney Opera House was formally opened by Queen Elizabeth II, on 20 October 1973."
+  ],
+  "rejected": [],
+  "cost": 0.0004875,
+  "ms": 773
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 2,
+  "question": "penicillin discovered_by",
+  "verdict": "right",
+  "got": [
+   "Alexander Fleming"
+  ],
+  "quotes": [
+   "Penicillin was discovered in 1928 by the Scottish physician Alexander Fleming"
+  ],
+  "rejected": [],
+  "cost": 0.0004973,
+  "ms": 833
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 2,
+  "question": "titanic built_by_shipyard",
+  "verdict": "right",
+  "got": [
+   "Harland and Wolff"
+  ],
+  "quotes": [
+   "The ship was built by the Harland and Wolff shipbuilding company in Belfast"
+  ],
+  "rejected": [],
+  "cost": 0.0005815,
+  "ms": 879
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 2,
+  "question": "genesis formed_at_school",
+  "verdict": "right",
+  "got": [
+   "Charterhouse School"
+  ],
+  "quotes": [
+   "The founding members of Genesis, Peter Gabriel, Tony Banks, Anthony \"Ant\" Phillips, Mike Rutherford and drummer Chris Stewart, met at Charterhouse School, a public school in Godalming, Surrey."
+  ],
+  "rejected": [],
+  "cost": 0.0005947000000000001,
+  "ms": 1127
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 2,
+  "question": "tim berners-lee knighted_in_year",
+  "verdict": "right",
+  "got": [
+   "2004"
+  ],
+  "quotes": [
+   "In 2004, Berners-Lee was knighted by Queen Elizabeth II for his pioneering work."
+  ],
+  "rejected": [],
+  "cost": 0.0003903,
+  "ms": 1329
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 2,
+  "question": "theremin patented_in_year",
+  "verdict": "right",
+  "got": [
+   "1928"
+  ],
+  "quotes": [
+   "Theremin, who patented the device in 1928."
+  ],
+  "rejected": [],
+  "cost": 0.0003518,
+  "ms": 659
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 2,
+  "question": "casablanca music_composed_by",
+  "verdict": "right",
+  "got": [
+   "Max Steiner"
+  ],
+  "quotes": [
+   "The music was written by Max Steiner."
+  ],
+  "rejected": [],
+  "cost": 0.0004616,
+  "ms": 1111
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 2,
+  "question": "nintendo founded_by",
+  "verdict": "right",
+  "got": [
+   "Fusajiro Yamauchi"
+  ],
+  "quotes": [
+   "Nintendo was founded as Nintendo Koppai on 23 September 1889 by craftsman Fusajiro Yamauchi in Shimogyō-ku, Kyoto, Japan"
+  ],
+  "rejected": [],
+  "cost": 0.0006488,
+  "ms": 939
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 2,
+  "question": "minimoog made_by",
+  "verdict": "right",
+  "got": [
+   "Moog Music"
+  ],
+  "quotes": [
+   "The Minimoog is an analog synthesizer introduced by Moog Music in 1970."
+  ],
+  "rejected": [],
+  "cost": 0.00040689999999999997,
+  "ms": 2456
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 2,
+  "question": "python named_after",
+  "verdict": "wrong",
+  "got": [
+   "the British comedy series Monty Python's Flying Circus"
+  ],
+  "quotes": [
+   "The name Python derives from the British comedy series Monty Python's Flying Circus."
+  ],
+  "rejected": [],
+  "cost": 0.0006306,
+  "ms": 2050
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 2,
+  "question": "radiohead tour_bus_made_by",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.0005577000000000001,
+  "ms": 485
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 2,
+  "question": "roland tr-808 discontinued_in_year",
+  "verdict": "right",
+  "got": [
+   "1983"
+  ],
+  "quotes": [
+   "By the time Roland discontinued it in 1983"
+  ],
+  "rejected": [],
+  "cost": 0.0004218,
+  "ms": 2163
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 2,
+  "question": "golden gate bridge chief_engineer",
+  "verdict": "right",
+  "got": [
+   "Joseph Strauss",
+   "Joseph B. Strauss"
+  ],
+  "quotes": [
+   "Joseph Strauss served as chief engineer for the project",
+   "Chief engineer – Joseph B. Strauss"
+  ],
+  "rejected": [],
+  "cost": 0.0007938999999999999,
+  "ms": 2054
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 2,
+  "question": "minimoog assembled_in_building_designed_by",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.0002885,
+  "ms": 1289
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 2,
+  "question": "kraftwerk own_studio_called",
+  "verdict": "right",
+  "got": [
+   "Kling Klang Studio"
+  ],
+  "quotes": [
+   "the Kling Klang Studio became a fully working recording studio"
+  ],
+  "rejected": [],
+  "cost": 0.0007382,
+  "ms": 1747
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 2,
+  "question": "theremin national_instrument_of",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.0005492,
+  "ms": 561
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 2,
+  "question": "abbey road cover_photographed_by",
+  "verdict": "right",
+  "got": [
+   "Iain Macmillan"
+  ],
+  "quotes": [
+   "photographer Iain Macmillan was given ten minutes to take the photo"
+  ],
+  "rejected": [],
+  "cost": 0.0006714,
+  "ms": 1895
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 2,
+  "question": "radiohead previously_named",
+  "verdict": "right",
+  "got": [
+   "On a Friday"
+  ],
+  "quotes": [
+   "In 1985, the group formed On a Friday"
+  ],
+  "rejected": [],
+  "cost": 0.0007117,
+  "ms": 2324
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 2,
+  "question": "roland tr-808 user_manual_written_by",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.0003077,
+  "ms": 690
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 2,
+  "question": "mount everest named_after",
+  "verdict": "right",
+  "got": [
+   "Sir George Everest"
+  ],
+  "quotes": [
+   "he therefore decided that Peak XV should be named after British surveyor Sir George Everest"
+  ],
+  "rejected": [],
+  "cost": 0.0008476,
+  "ms": 2179
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 2,
+  "question": "golden gate bridge twinned_with_bridge",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.0006958000000000001,
+  "ms": 1523
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 2,
+  "question": "kraftwerk record_sleeves_printed_by",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.0006365,
+  "ms": 1483
+ },
+ {
+  "run": "claude-haiku-5-5 whole page",
+  "n": 0,
+  "question": "penicillin discovered_by",
+  "verdict": "right",
+  "got": [
+   "Alexander Fleming"
+  ],
+  "quotes": [
+   "Penicillin was discovered in 1928 by the Scottish physician Alexander Fleming as a crude extract of P. rubens."
+  ],
+  "rejected": [],
+  "cost": 0.0024959,
+  "ms": 827
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 2,
+  "question": "abbey road vinyl_pressed_in_city",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.0003988,
+  "ms": 1986
+ },
+ {
+  "run": "claude-haiku-5-5 parts",
+  "n": 2,
+  "question": "casablanca catering_by",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.0003303,
+  "ms": 2104
+ },
+ {
+  "run": "claude-haiku-5-5 whole page",
+  "n": 0,
+  "question": "genesis formed_at_school",
+  "verdict": "missed",
+  "got": [],
+  "quotes": [],
+  "rejected": [
+   "genesis formed_at_school Charterhouse School in Godalming, Surrey — the quote doesn't contain the answer"
+  ],
+  "cost": 0.0022437000000000004,
+  "ms": 1495
+ },
+ {
+  "run": "claude-haiku-5-5 whole page",
+  "n": 0,
+  "question": "sydney opera house formally_opened_by",
+  "verdict": "right",
+  "got": [
+   "Queen Elizabeth II"
+  ],
+  "quotes": [
+   "The Sydney Opera House was formally opened by Queen Elizabeth II, on 20 October 1973."
+  ],
+  "rejected": [],
+  "cost": 0.0023801,
+  "ms": 1156
+ },
+ {
+  "run": "claude-haiku-5-5 whole page",
+  "n": 0,
+  "question": "minimoog made_by",
+  "verdict": "right",
+  "got": [
+   "Moog Music"
+  ],
+  "quotes": [
+   "The Minimoog is an analog synthesizer introduced by Moog Music in 1970."
+  ],
+  "rejected": [],
+  "cost": 0.0007537,
+  "ms": 2097
+ },
+ {
+  "run": "claude-haiku-5-5 whole page",
+  "n": 0,
+  "question": "theremin patented_in_year",
+  "verdict": "right",
+  "got": [
+   "1928"
+  ],
+  "quotes": [
+   "Theremin, who patented the device in 1928."
+  ],
+  "rejected": [],
+  "cost": 0.0019507,
+  "ms": 774
+ },
+ {
+  "run": "claude-haiku-5-5 whole page",
+  "n": 0,
+  "question": "titanic built_by_shipyard",
+  "verdict": "right",
+  "got": [
+   "Harland & Wolff"
+  ],
+  "quotes": [
+   "Builder Harland & Wolff, Belfast"
+  ],
+  "rejected": [],
+  "cost": 0.0024029,
+  "ms": 2001
+ },
+ {
+  "run": "claude-haiku-5-5 whole page",
+  "n": 0,
+  "question": "python named_after",
+  "verdict": "right",
+  "got": [
+   "Monty Python's Flying Circus"
+  ],
+  "quotes": [
+   "The name Python derives from the British comedy series Monty Python's Flying Circus."
+  ],
+  "rejected": [],
+  "cost": 0.0024316,
+  "ms": 1603
+ },
+ {
+  "run": "claude-haiku-5-5 whole page",
+  "n": 0,
+  "question": "casablanca music_composed_by",
+  "verdict": "right",
+  "got": [
+   "Max Steiner"
+  ],
+  "quotes": [
+   "The music was written by Max Steiner."
+  ],
+  "rejected": [],
+  "cost": 0.0024299,
+  "ms": 1574
+ },
+ {
+  "run": "claude-haiku-5-5 whole page",
+  "n": 0,
+  "question": "roland tr-808 discontinued_in_year",
+  "verdict": "right",
+  "got": [
+   "1983"
+  ],
+  "quotes": [
+   "By the time Roland discontinued it in 1983, it had become common on the used market"
+  ],
+  "rejected": [],
+  "cost": 0.0012752,
+  "ms": 1606
+ },
+ {
+  "run": "claude-haiku-5-5 whole page",
+  "n": 0,
+  "question": "radiohead tour_bus_made_by",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.0022252,
+  "ms": 500
+ },
+ {
+  "run": "claude-haiku-5-5 whole page",
+  "n": 0,
+  "question": "golden gate bridge chief_engineer",
+  "verdict": "right",
+  "got": [
+   "Joseph Strauss"
+  ],
+  "quotes": [
+   "Joseph Strauss served as chief engineer for the project"
+  ],
+  "rejected": [],
+  "cost": 0.0025756,
+  "ms": 2216
+ },
+ {
+  "run": "claude-haiku-5-5 whole page",
+  "n": 0,
+  "question": "radiohead previously_named",
+  "verdict": "right",
+  "got": [
+   "On a Friday"
+  ],
+  "quotes": [
+   "In 1985, the group formed On a Friday"
+  ],
+  "rejected": [],
+  "cost": 0.0024734,
+  "ms": 2259
+ },
+ {
+  "run": "claude-haiku-5-5 whole page",
+  "n": 0,
+  "question": "kraftwerk own_studio_called",
+  "verdict": "right",
+  "got": [
+   "Kling Klang Studio"
+  ],
+  "quotes": [
+   "the Kling Klang Studio became a fully working recording studio"
+  ],
+  "rejected": [],
+  "cost": 0.0026666000000000003,
+  "ms": 1831
+ },
+ {
+  "run": "claude-haiku-5-5 whole page",
+  "n": 0,
+  "question": "tim berners-lee knighted_in_year",
+  "verdict": "right",
+  "got": [
+   "2004"
+  ],
+  "quotes": [
+   "In 2004, Berners-Lee was knighted by Queen Elizabeth II for his pioneering work."
+  ],
+  "rejected": [],
+  "cost": 0.0025547000000000005,
+  "ms": 3586
+ },
+ {
+  "run": "claude-haiku-5-5 whole page",
+  "n": 0,
+  "question": "theremin national_instrument_of",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.0019183000000000002,
+  "ms": 487
+ },
+ {
+  "run": "claude-haiku-5-5 whole page",
+  "n": 0,
+  "question": "minimoog assembled_in_building_designed_by",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.0007093000000000001,
+  "ms": 1453
+ },
+ {
+  "run": "claude-haiku-5-5 whole page",
+  "n": 0,
+  "question": "abbey road cover_photographed_by",
+  "verdict": "right",
+  "got": [
+   "Iain Macmillan"
+  ],
+  "quotes": [
+   "photographer Iain Macmillan was given ten minutes to take the photo"
+  ],
+  "rejected": [],
+  "cost": 0.0025792000000000002,
+  "ms": 2014
+ },
+ {
+  "run": "claude-haiku-5-5 whole page",
+  "n": 0,
+  "question": "golden gate bridge twinned_with_bridge",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.0023798,
+  "ms": 619
+ },
+ {
+  "run": "claude-haiku-5-5 whole page",
+  "n": 0,
+  "question": "nintendo founded_by",
+  "verdict": "right",
+  "got": [
+   "Fusajiro Yamauchi"
+  ],
+  "quotes": [
+   "The history of Nintendo began when craftsman Fusajiro Yamauchi founded the company in 1889"
+  ],
+  "rejected": [],
+  "cost": 0.0025020999999999997,
+  "ms": 2940
+ },
+ {
+  "run": "claude-haiku-5-5 whole page",
+  "n": 0,
+  "question": "roland tr-808 user_manual_written_by",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.0011401000000000002,
+  "ms": 477
+ },
+ {
+  "run": "claude-haiku-5-5 whole page",
+  "n": 0,
+  "question": "casablanca catering_by",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.0024423,
+  "ms": 1727
+ },
+ {
+  "run": "claude-haiku-5-5 whole page",
+  "n": 0,
+  "question": "kraftwerk record_sleeves_printed_by",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.0025815,
+  "ms": 1323
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 0,
+  "question": "minimoog made_by",
+  "verdict": "right",
+  "got": [
+   "Moog Music"
+  ],
+  "quotes": [
+   "Manufacturer Moog Music"
+  ],
+  "rejected": [],
+  "cost": 0.005568,
+  "ms": 1214
+ },
+ {
+  "run": "claude-haiku-5-5 whole page",
+  "n": 0,
+  "question": "abbey road vinyl_pressed_in_city",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.00254,
+  "ms": 2187
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 0,
+  "question": "tim berners-lee knighted_in_year",
+  "verdict": "right",
+  "got": [
+   "2004"
+  ],
+  "quotes": [
+   "In 2004, Berners-Lee was knighted by Queen Elizabeth II for his pioneering work."
+  ],
+  "rejected": [],
+  "cost": 0.007946,
+  "ms": 1089
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 0,
+  "question": "sydney opera house formally_opened_by",
+  "verdict": "right",
+  "got": [
+   "Queen Elizabeth II"
+  ],
+  "quotes": [
+   "The Sydney Opera House was formally opened by Queen Elizabeth II, on 20 October 1973."
+  ],
+  "rejected": [],
+  "cost": 0.01004,
+  "ms": 1299
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 0,
+  "question": "genesis formed_at_school",
+  "verdict": "right",
+  "got": [
+   "Charterhouse School"
+  ],
+  "quotes": [
+   "Genesis were an English rock band formed in 1967 at Charterhouse School in Godalming, Surrey."
+  ],
+  "rejected": [],
+  "cost": 0.011614,
+  "ms": 1395
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 0,
+  "question": "titanic built_by_shipyard",
+  "verdict": "right",
+  "got": [
+   "Harland and Wolff"
+  ],
+  "quotes": [
+   "The ship was built by the Harland and Wolff shipbuilding company in Belfast"
+  ],
+  "rejected": [],
+  "cost": 0.0119,
+  "ms": 1456
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 0,
+  "question": "python named_after",
+  "verdict": "right",
+  "got": [
+   "Monty Python"
+  ],
+  "quotes": [
+   "Python's name is inspired by the British comedy group Monty Python"
+  ],
+  "rejected": [],
+  "cost": 0.009912,
+  "ms": 1298
+ },
+ {
+  "run": "claude-haiku-5-5 whole page",
+  "n": 0,
+  "question": "mount everest named_after",
+  "verdict": "right",
+  "got": [
+   "Sir George Everest"
+  ],
+  "quotes": [
+   "he therefore decided that Peak XV should be named after British surveyor Sir George Everest"
+  ],
+  "rejected": [],
+  "cost": 0.0026697,
+  "ms": 3691
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 0,
+  "question": "casablanca music_composed_by",
+  "verdict": "right",
+  "got": [
+   "Max Steiner"
+  ],
+  "quotes": [
+   "The music was written by Max Steiner."
+  ],
+  "rejected": [],
+  "cost": 0.008212,
+  "ms": 1261
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 0,
+  "question": "golden gate bridge chief_engineer",
+  "verdict": "right",
+  "got": [
+   "Joseph Strauss"
+  ],
+  "quotes": [
+   "Joseph Strauss served as chief engineer for the project"
+  ],
+  "rejected": [],
+  "cost": 0.012368,
+  "ms": 1090
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 0,
+  "question": "theremin patented_in_year",
+  "verdict": "right",
+  "got": [
+   "1928"
+  ],
+  "quotes": [
+   "It is named after its inventor, Leon Theremin, who patented the device in 1928."
+  ],
+  "rejected": [],
+  "cost": 0.007476,
+  "ms": 1103
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 0,
+  "question": "roland tr-808 discontinued_in_year",
+  "verdict": "right",
+  "got": [
+   "1983"
+  ],
+  "quotes": [
+   "By the time Roland discontinued it in 1983, it had become common on the used market"
+  ],
+  "rejected": [],
+  "cost": 0.006906,
+  "ms": 1315
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 0,
+  "question": "radiohead previously_named",
+  "verdict": "right",
+  "got": [
+   "On a Friday"
+  ],
+  "quotes": [
+   "In 1985, the group formed On a Friday, the name referring to their usual rehearsal day in the school's music room."
+  ],
+  "rejected": [],
+  "cost": 0.011404,
+  "ms": 1179
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 0,
+  "question": "nintendo founded_by",
+  "verdict": "right",
+  "got": [
+   "Fusajiro Yamauchi"
+  ],
+  "quotes": [
+   "Nintendo was founded as Nintendo Koppai on 23 September 1889 by craftsman Fusajiro Yamauchi"
+  ],
+  "rejected": [],
+  "cost": 0.013026,
+  "ms": 1243
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 0,
+  "question": "kraftwerk own_studio_called",
+  "verdict": "right",
+  "got": [
+   "Kling Klang Studio"
+  ],
+  "quotes": [
+   "The group has always perceived its Kling Klang Studio as a complex music instrument, as well as a sound laboratory"
+  ],
+  "rejected": [],
+  "cost": 0.012254,
+  "ms": 1226
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 0,
+  "question": "penicillin discovered_by",
+  "verdict": "right",
+  "got": [
+   "Alexander Fleming"
+  ],
+  "quotes": [
+   "Penicillin was discovered in 1928 by the Scottish physician Alexander Fleming as a crude extract of P. rubens."
+  ],
+  "rejected": [],
+  "cost": 0.010216,
+  "ms": 2852
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 0,
+  "question": "abbey road cover_photographed_by",
+  "verdict": "right",
+  "got": [
+   "Iain Macmillan"
+  ],
+  "quotes": [
+   "photographer Iain Macmillan was given ten minutes to take the photo"
+  ],
+  "rejected": [],
+  "cost": 0.011618,
+  "ms": 1336
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 0,
+  "question": "minimoog assembled_in_building_designed_by",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.00534,
+  "ms": 1000
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 0,
+  "question": "casablanca catering_by",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.004966,
+  "ms": 833
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 0,
+  "question": "radiohead tour_bus_made_by",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.011504,
+  "ms": 1034
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 0,
+  "question": "abbey road vinyl_pressed_in_city",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.006536,
+  "ms": 979
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 0,
+  "question": "theremin national_instrument_of",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.011654,
+  "ms": 975
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 0,
+  "question": "mount everest named_after",
+  "verdict": "right",
+  "got": [
+   "Sir George Everest"
+  ],
+  "quotes": [
+   "he therefore decided that Peak XV should be named after British surveyor Sir George Everest"
+  ],
+  "rejected": [],
+  "cost": 0.014312,
+  "ms": 1395
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 0,
+  "question": "golden gate bridge twinned_with_bridge",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.012266,
+  "ms": 969
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 0,
+  "question": "kraftwerk record_sleeves_printed_by",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.0117,
+  "ms": 931
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 0,
+  "question": "roland tr-808 user_manual_written_by",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.006844,
+  "ms": 945
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 1,
+  "question": "genesis formed_at_school",
+  "verdict": "right",
+  "got": [
+   "Charterhouse School"
+  ],
+  "quotes": [
+   "Genesis were an English rock band formed in 1967 at Charterhouse School in Godalming, Surrey."
+  ],
+  "rejected": [],
+  "cost": 0.011654,
+  "ms": 1341
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 1,
+  "question": "tim berners-lee knighted_in_year",
+  "verdict": "right",
+  "got": [
+   "2004"
+  ],
+  "quotes": [
+   "In 2004, Berners-Lee was knighted by Queen Elizabeth II for his pioneering work."
+  ],
+  "rejected": [],
+  "cost": 0.008076,
+  "ms": 1164
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 1,
+  "question": "minimoog made_by",
+  "verdict": "right",
+  "got": [
+   "Moog Music"
+  ],
+  "quotes": [
+   "The Minimoog is an analog synthesizer introduced by Moog Music in 1970."
+  ],
+  "rejected": [],
+  "cost": 0.006058,
+  "ms": 1642
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 1,
+  "question": "sydney opera house formally_opened_by",
+  "verdict": "right",
+  "got": [
+   "Queen Elizabeth II"
+  ],
+  "quotes": [
+   "The Sydney Opera House was formally opened by Queen Elizabeth II, on 20 October 1973."
+  ],
+  "rejected": [],
+  "cost": 0.01038,
+  "ms": 1812
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 1,
+  "question": "titanic built_by_shipyard",
+  "verdict": "right",
+  "got": [
+   "Harland and Wolff"
+  ],
+  "quotes": [
+   "The ship was built by the Harland and Wolff shipbuilding company in Belfast"
+  ],
+  "rejected": [],
+  "cost": 0.01206,
+  "ms": 1533
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 1,
+  "question": "casablanca music_composed_by",
+  "verdict": "right",
+  "got": [
+   "Max Steiner"
+  ],
+  "quotes": [
+   "The music was written by Max Steiner."
+  ],
+  "rejected": [],
+  "cost": 0.008032,
+  "ms": 1519
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 1,
+  "question": "python named_after",
+  "verdict": "right",
+  "got": [
+   "Monty Python"
+  ],
+  "quotes": [
+   "Python's name is inspired by the British comedy group Monty Python"
+  ],
+  "rejected": [],
+  "cost": 0.010102,
+  "ms": 1556
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 1,
+  "question": "golden gate bridge chief_engineer",
+  "verdict": "right",
+  "got": [
+   "Joseph Strauss"
+  ],
+  "quotes": [
+   "Joseph Strauss served as chief engineer for the project"
+  ],
+  "rejected": [],
+  "cost": 0.012378,
+  "ms": 1133
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 1,
+  "question": "roland tr-808 discontinued_in_year",
+  "verdict": "right",
+  "got": [
+   "1983"
+  ],
+  "quotes": [
+   "By the time Roland discontinued it in 1983, it had become common on the used market"
+  ],
+  "rejected": [],
+  "cost": 0.006986,
+  "ms": 1374
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 1,
+  "question": "theremin patented_in_year",
+  "verdict": "right",
+  "got": [
+   "1928"
+  ],
+  "quotes": [
+   "It is named after its inventor, Leon Theremin, who patented the device in 1928."
+  ],
+  "rejected": [],
+  "cost": 0.007486,
+  "ms": 1178
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 1,
+  "question": "nintendo founded_by",
+  "verdict": "right",
+  "got": [
+   "Fusajiro Yamauchi"
+  ],
+  "quotes": [
+   "Nintendo was founded as Nintendo Koppai on 23 September 1889 by craftsman Fusajiro Yamauchi"
+  ],
+  "rejected": [],
+  "cost": 0.013066,
+  "ms": 1264
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 1,
+  "question": "penicillin discovered_by",
+  "verdict": "right",
+  "got": [
+   "Alexander Fleming"
+  ],
+  "quotes": [
+   "Penicillin was discovered in 1928 by the Scottish physician Alexander Fleming as a crude extract of P. rubens."
+  ],
+  "rejected": [],
+  "cost": 0.010866,
+  "ms": 2467
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 1,
+  "question": "casablanca catering_by",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.004756,
+  "ms": 724
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 1,
+  "question": "radiohead previously_named",
+  "verdict": "right",
+  "got": [
+   "On a Friday"
+  ],
+  "quotes": [
+   "On 21 December, On a Friday signed a six-album recording contract with EMI. At EMI's request, they changed their name; \"Radiohead\" was taken from the song \"Radio Head\""
+  ],
+  "rejected": [],
+  "cost": 0.011624,
+  "ms": 1264
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 1,
+  "question": "abbey road cover_photographed_by",
+  "verdict": "right",
+  "got": [
+   "Iain Macmillan"
+  ],
+  "quotes": [
+   "photographer Iain Macmillan was given ten minutes to take the photo"
+  ],
+  "rejected": [],
+  "cost": 0.011768,
+  "ms": 1187
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 1,
+  "question": "radiohead tour_bus_made_by",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.011694,
+  "ms": 1082
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 1,
+  "question": "minimoog assembled_in_building_designed_by",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.00543,
+  "ms": 1201
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 1,
+  "question": "kraftwerk own_studio_called",
+  "verdict": "right",
+  "got": [
+   "Kling Klang Studio"
+  ],
+  "quotes": [
+   "The group has always perceived its Kling Klang Studio as a complex music instrument, as well as a sound laboratory"
+  ],
+  "rejected": [],
+  "cost": 0.012414,
+  "ms": 1303
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 1,
+  "question": "mount everest named_after",
+  "verdict": "right",
+  "got": [
+   "Sir George Everest"
+  ],
+  "quotes": [
+   "he therefore decided that Peak XV should be named after British surveyor Sir George Everest, his predecessor as Surveyor General of India."
+  ],
+  "rejected": [],
+  "cost": 0.014552,
+  "ms": 1476
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 1,
+  "question": "abbey road vinyl_pressed_in_city",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.006586,
+  "ms": 927
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 1,
+  "question": "theremin national_instrument_of",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.011594,
+  "ms": 965
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 1,
+  "question": "roland tr-808 user_manual_written_by",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.006674,
+  "ms": 852
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 1,
+  "question": "kraftwerk record_sleeves_printed_by",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.01166,
+  "ms": 1097
+ },
+ {
+  "run": "claude-sonnet-5-6 parts",
+  "n": 1,
+  "question": "golden gate bridge twinned_with_bridge",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.012496,
+  "ms": 1387
+ },
+ {
+  "run": "claude-opus-5-6 parts",
+  "n": 0,
+  "question": "minimoog made_by",
+  "verdict": "right",
+  "got": [
+   "Moog Music"
+  ],
+  "quotes": [
+   "Manufacturer Moog Music"
+  ],
+  "rejected": [],
+  "cost": 0.010496,
+  "ms": 1150
+ },
+ {
+  "run": "claude-opus-5-6 parts",
+  "n": 0,
+  "question": "tim berners-lee knighted_in_year",
+  "verdict": "right",
+  "got": [
+   "2004"
+  ],
+  "quotes": [
+   "In 2004, Berners-Lee was knighted by Queen Elizabeth II for his pioneering work."
+  ],
+  "rejected": [],
+  "cost": 0.015892,
+  "ms": 1202
+ },
+ {
+  "run": "claude-opus-5-6 parts",
+  "n": 0,
+  "question": "sydney opera house formally_opened_by",
+  "verdict": "right",
+  "got": [
+   "Queen Elizabeth II"
+  ],
+  "quotes": [
+   "The Sydney Opera House was formally opened by Queen Elizabeth II, on 20 October 1973."
+  ],
+  "rejected": [],
+  "cost": 0.01982,
+  "ms": 1261
+ },
+ {
+  "run": "claude-opus-5-6 parts",
+  "n": 0,
+  "question": "casablanca music_composed_by",
+  "verdict": "right",
+  "got": [
+   "Max Steiner"
+  ],
+  "quotes": [
+   "The music was written by Max Steiner."
+  ],
+  "rejected": [],
+  "cost": 0.016184,
+  "ms": 1123
+ },
+ {
+  "run": "claude-opus-5-6 parts",
+  "n": 0,
+  "question": "genesis formed_at_school",
+  "verdict": "right",
+  "got": [
+   "Charterhouse School"
+  ],
+  "quotes": [
+   "Genesis were an English rock band formed in 1967 at Charterhouse School in Godalming, Surrey."
+  ],
+  "rejected": [],
+  "cost": 0.022888,
+  "ms": 1781
+ },
+ {
+  "run": "claude-opus-5-6 parts",
+  "n": 0,
+  "question": "python named_after",
+  "verdict": "right",
+  "got": [
+   "Monty Python's Flying Circus",
+   "Monty Python"
+  ],
+  "quotes": [
+   "The name Python derives from the British comedy series Monty Python's Flying Circus.",
+   "Python's name is inspired by the British comedy group Monty Python"
+  ],
+  "rejected": [],
+  "cost": 0.020604,
+  "ms": 1485
+ },
+ {
+  "run": "claude-opus-5-6 parts",
+  "n": 0,
+  "question": "penicillin discovered_by",
+  "verdict": "right",
+  "got": [
+   "Alexander Fleming"
+  ],
+  "quotes": [
+   "Penicillin was discovered in 1928 by the Scottish physician Alexander Fleming as a crude extract of P. rubens."
+  ],
+  "rejected": [],
+  "cost": 0.020332,
+  "ms": 1915
+ },
+ {
+  "run": "claude-opus-5-6 parts",
+  "n": 0,
+  "question": "titanic built_by_shipyard",
+  "verdict": "right",
+  "got": [
+   "Harland and Wolff"
+  ],
+  "quotes": [
+   "The ship was built by the Harland and Wolff shipbuilding company in Belfast"
+  ],
+  "rejected": [],
+  "cost": 0.0231,
+  "ms": 1855
+ },
+ {
+  "run": "claude-opus-5-6 parts",
+  "n": 0,
+  "question": "roland tr-808 discontinued_in_year",
+  "verdict": "right",
+  "got": [
+   "1983"
+  ],
+  "quotes": [
+   "By the time Roland discontinued it in 1983, it had become common on the used market"
+  ],
+  "rejected": [],
+  "cost": 0.013132,
+  "ms": 1411
+ },
+ {
+  "run": "claude-opus-5-6 parts",
+  "n": 0,
+  "question": "golden gate bridge chief_engineer",
+  "verdict": "right",
+  "got": [
+   "Joseph Strauss"
+  ],
+  "quotes": [
+   "Joseph Strauss served as chief engineer for the project"
+  ],
+  "rejected": [],
+  "cost": 0.024756,
+  "ms": 1553
+ },
+ {
+  "run": "claude-opus-5-6 parts",
+  "n": 0,
+  "question": "radiohead previously_named",
+  "verdict": "right",
+  "got": [
+   "On a Friday"
+  ],
+  "quotes": [
+   "In 1985, the group formed On a Friday, the name referring to their usual rehearsal day in the school's music room."
+  ],
+  "rejected": [],
+  "cost": 0.022588,
+  "ms": 1288
+ },
+ {
+  "run": "claude-opus-5-6 parts",
+  "n": 0,
+  "question": "nintendo founded_by",
+  "verdict": "right",
+  "got": [
+   "Fusajiro Yamauchi"
+  ],
+  "quotes": [
+   "Nintendo was founded as Nintendo Koppai on 23 September 1889 by craftsman Fusajiro Yamauchi"
+  ],
+  "rejected": [],
+  "cost": 0.025532,
+  "ms": 1351
+ },
+ {
+  "run": "claude-opus-5-6 parts",
+  "n": 0,
+  "question": "theremin patented_in_year",
+  "verdict": "right",
+  "got": [
+   "1928"
+  ],
+  "quotes": [
+   "It is named after its inventor, Leon Theremin, who patented the device in 1928."
+  ],
+  "rejected": [],
+  "cost": 0.014672,
+  "ms": 1736
+ },
+ {
+  "run": "claude-opus-5-6 parts",
+  "n": 0,
+  "question": "abbey road cover_photographed_by",
+  "verdict": "right",
+  "got": [
+   "Iain Macmillan"
+  ],
+  "quotes": [
+   "photographer Iain Macmillan was given ten minutes to take the photo while he stood on a step-ladder"
+  ],
+  "rejected": [],
+  "cost": 0.023216,
+  "ms": 1224
+ },
+ {
+  "run": "claude-opus-5-6 parts",
+  "n": 0,
+  "question": "kraftwerk own_studio_called",
+  "verdict": "right",
+  "got": [
+   "Kling Klang Studio"
+  ],
+  "quotes": [
+   "The group has always perceived its Kling Klang Studio as a complex music instrument, as well as a sound laboratory"
+  ],
+  "rejected": [],
+  "cost": 0.024588,
+  "ms": 1287
+ },
+ {
+  "run": "claude-opus-5-6 parts",
+  "n": 0,
+  "question": "mount everest named_after",
+  "verdict": "right",
+  "got": [
+   "Sir George Everest"
+  ],
+  "quotes": [
+   "he therefore decided that Peak XV should be named after British surveyor Sir George Everest, his predecessor as Surveyor General of India"
+  ],
+  "rejected": [],
+  "cost": 0.028824,
+  "ms": 1100
+ },
+ {
+  "run": "claude-opus-5-6 parts",
+  "n": 0,
+  "question": "minimoog assembled_in_building_designed_by",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.01018,
+  "ms": 1062
+ },
+ {
+  "run": "claude-opus-5-6 parts",
+  "n": 0,
+  "question": "casablanca catering_by",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.009592,
+  "ms": 1109
+ },
+ {
+  "run": "claude-opus-5-6 parts",
+  "n": 0,
+  "question": "radiohead tour_bus_made_by",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.022968,
+  "ms": 1278
+ },
+ {
+  "run": "claude-opus-5-6 parts",
+  "n": 0,
+  "question": "theremin national_instrument_of",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.022528,
+  "ms": 916
+ },
+ {
+  "run": "claude-opus-5-6 parts",
+  "n": 0,
+  "question": "kraftwerk record_sleeves_printed_by",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.0227,
+  "ms": 768
+ },
+ {
+  "run": "claude-opus-5-6 parts",
+  "n": 0,
+  "question": "abbey road vinyl_pressed_in_city",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.012572,
+  "ms": 1134
+ },
+ {
+  "run": "claude-opus-5-6 parts",
+  "n": 0,
+  "question": "roland tr-808 user_manual_written_by",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.012968,
+  "ms": 830
+ },
+ {
+  "run": "claude-opus-5-6 parts",
+  "n": 0,
+  "question": "golden gate bridge twinned_with_bridge",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.023812,
+  "ms": 1260
+ },
+ {
+  "run": "claude-opus-5-5 parts",
+  "n": 0,
+  "question": "minimoog made_by",
+  "verdict": "right",
+  "got": [
+   "Moog Music"
+  ],
+  "quotes": [
+   "The Minimoog is an analog synthesizer introduced by Moog Music in 1970."
+  ],
+  "rejected": [],
+  "cost": 0.010476,
+  "ms": 1166
+ },
+ {
+  "run": "claude-opus-5-5 parts",
+  "n": 0,
+  "question": "tim berners-lee knighted_in_year",
+  "verdict": "right",
+  "got": [
+   "2004"
+  ],
+  "quotes": [
+   "In 2004, Berners-Lee was knighted by Queen Elizabeth II for his pioneering work."
+  ],
+  "rejected": [],
+  "cost": 0.015632,
+  "ms": 1002
+ },
+ {
+  "run": "claude-opus-5-5 parts",
+  "n": 0,
+  "question": "roland tr-808 discontinued_in_year",
+  "verdict": "right",
+  "got": [
+   "1983"
+  ],
+  "quotes": [
+   "By the time Roland discontinued it in 1983"
+  ],
+  "rejected": [],
+  "cost": 0.012692,
+  "ms": 902
+ },
+ {
+  "run": "claude-opus-5-5 parts",
+  "n": 0,
+  "question": "sydney opera house formally_opened_by",
+  "verdict": "right",
+  "got": [
+   "Queen Elizabeth II"
+  ],
+  "quotes": [
+   "The Sydney Opera House was formally opened by Queen Elizabeth II, on 20 October 1973."
+  ],
+  "rejected": [],
+  "cost": 0.01948,
+  "ms": 1484
+ },
+ {
+  "run": "claude-opus-5-5 parts",
+  "n": 0,
+  "question": "casablanca music_composed_by",
+  "verdict": "right",
+  "got": [
+   "Max Steiner"
+  ],
+  "quotes": [
+   "The music was written by Max Steiner."
+  ],
+  "rejected": [],
+  "cost": 0.015924,
+  "ms": 1180
+ },
+ {
+  "run": "claude-opus-5-5 parts",
+  "n": 0,
+  "question": "penicillin discovered_by",
+  "verdict": "right",
+  "got": [
+   "Alexander Fleming"
+  ],
+  "quotes": [
+   "Penicillin was discovered in 1928 by the Scottish physician Alexander Fleming as a crude extract of P. rubens."
+  ],
+  "rejected": [],
+  "cost": 0.020032,
+  "ms": 1391
+ },
+ {
+  "run": "claude-opus-5-5 parts",
+  "n": 0,
+  "question": "titanic built_by_shipyard",
+  "verdict": "right",
+  "got": [
+   "Harland & Wolff",
+   "Harland and Wolff"
+  ],
+  "quotes": [
+   "Builder Harland & Wolff, Belfast",
+   "The ship was built by the Harland and Wolff shipbuilding company in Belfast"
+  ],
+  "rejected": [],
+  "cost": 0.02384,
+  "ms": 1490
+ },
+ {
+  "run": "claude-opus-5-5 parts",
+  "n": 0,
+  "question": "genesis formed_at_school",
+  "verdict": "right",
+  "got": [
+   "Charterhouse School"
+  ],
+  "quotes": [
+   "Genesis were an English rock band formed in 1967 at Charterhouse School in Godalming, Surrey."
+  ],
+  "rejected": [],
+  "cost": 0.022628,
+  "ms": 2071
+ },
+ {
+  "run": "claude-opus-5-5 parts",
+  "n": 0,
+  "question": "python named_after",
+  "verdict": "right",
+  "got": [
+   "Monty Python's Flying Circus",
+   "Monty Python"
+  ],
+  "quotes": [
+   "The name Python derives from the British comedy series Monty Python's Flying Circus.",
+   "Python's name is inspired by the British comedy group Monty Python"
+  ],
+  "rejected": [],
+  "cost": 0.020224,
+  "ms": 1569
+ },
+ {
+  "run": "claude-opus-5-5 parts",
+  "n": 0,
+  "question": "golden gate bridge chief_engineer",
+  "verdict": "right",
+  "got": [
+   "Joseph Strauss",
+   "Joseph B. Strauss"
+  ],
+  "quotes": [
+   "Joseph Strauss served as chief engineer for the project",
+   "Chief engineer – Joseph B. Strauss"
+  ],
+  "rejected": [],
+  "cost": 0.025576,
+  "ms": 1335
+ },
+ {
+  "run": "claude-opus-5-5 parts",
+  "n": 0,
+  "question": "theremin patented_in_year",
+  "verdict": "right",
+  "got": [
+   "1928"
+  ],
+  "quotes": [
+   "Developed 1920; patented in 1928"
+  ],
+  "rejected": [],
+  "cost": 0.014132,
+  "ms": 1431
+ },
+ {
+  "run": "claude-opus-5-5 parts",
+  "n": 0,
+  "question": "minimoog assembled_in_building_designed_by",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.00978,
+  "ms": 719
+ },
+ {
+  "run": "claude-opus-5-5 parts",
+  "n": 0,
+  "question": "radiohead tour_bus_made_by",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.022388,
+  "ms": 571
+ },
+ {
+  "run": "claude-opus-5-5 parts",
+  "n": 0,
+  "question": "casablanca catering_by",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.009332,
+  "ms": 596
+ },
+ {
+  "run": "claude-opus-5-5 parts",
+  "n": 0,
+  "question": "mount everest named_after",
+  "verdict": "right",
+  "got": [
+   "Sir George Everest"
+  ],
+  "quotes": [
+   "he therefore decided that Peak XV should be named after British surveyor Sir George Everest"
+  ],
+  "rejected": [],
+  "cost": 0.028104,
+  "ms": 946
+ },
+ {
+  "run": "claude-opus-5-5 parts",
+  "n": 0,
+  "question": "abbey road vinyl_pressed_in_city",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.012312,
+  "ms": 665
+ },
+ {
+  "run": "claude-opus-5-5 parts",
+  "n": 0,
+  "question": "kraftwerk own_studio_called",
+  "verdict": "right",
+  "got": [
+   "Kling Klang Studio"
+  ],
+  "quotes": [
+   "After further investment in new equipment, the Kling Klang Studio became a fully working recording studio."
+  ],
+  "rejected": [],
+  "cost": 0.024208,
+  "ms": 1145
+ },
+ {
+  "run": "claude-opus-5-5 parts",
+  "n": 0,
+  "question": "nintendo founded_by",
+  "verdict": "right",
+  "got": [
+   "Fusajiro Yamauchi"
+  ],
+  "quotes": [
+   "Founder Fusajiro Yamauchi"
+  ],
+  "rejected": [],
+  "cost": 0.024692,
+  "ms": 2586
+ },
+ {
+  "run": "claude-opus-5-5 whole page",
+  "n": 0,
+  "question": "sydney opera house formally_opened_by",
+  "verdict": "right",
+  "got": [
+   "Queen Elizabeth II"
+  ],
+  "quotes": [
+   "The Sydney Opera House was formally opened by Queen Elizabeth II, on 20 October 1973."
+  ],
+  "rejected": [],
+  "cost": 0.095284,
+  "ms": 1222
+ },
+ {
+  "run": "claude-opus-5-5 whole page",
+  "n": 0,
+  "question": "tim berners-lee knighted_in_year",
+  "verdict": "right",
+  "got": [
+   "2004"
+  ],
+  "quotes": [
+   "In 2004, Berners-Lee was knighted by Queen Elizabeth II for his pioneering work."
+  ],
+  "rejected": [],
+  "cost": 0.095408,
+  "ms": 1053
+ },
+ {
+  "run": "claude-opus-5-5 whole page",
+  "n": 0,
+  "question": "titanic built_by_shipyard",
+  "skipped": true
+ },
+ {
+  "run": "claude-opus-5-5 whole page",
+  "n": 0,
+  "question": "python named_after",
+  "skipped": true
+ },
+ {
+  "run": "claude-opus-5-5 whole page",
+  "n": 0,
+  "question": "casablanca music_composed_by",
+  "skipped": true
+ },
+ {
+  "run": "claude-opus-5-5 parts",
+  "n": 0,
+  "question": "radiohead previously_named",
+  "verdict": "right",
+  "got": [
+   "On a Friday"
+  ],
+  "quotes": [
+   "In 1985, the group formed On a Friday, the name referring to their usual rehearsal day in the school's music room."
+  ],
+  "rejected": [],
+  "cost": 0.022328,
+  "ms": 3864
+ },
+ {
+  "run": "claude-opus-5-5 whole page",
+  "n": 0,
+  "question": "golden gate bridge chief_engineer",
+  "skipped": true
+ },
+ {
+  "run": "claude-opus-5-5 whole page",
+  "n": 0,
+  "question": "theremin patented_in_year",
+  "skipped": true
+ },
+ {
+  "run": "claude-opus-5-5 whole page",
+  "n": 0,
+  "question": "nintendo founded_by",
+  "skipped": true
+ },
+ {
+  "run": "claude-opus-5-5 whole page",
+  "n": 0,
+  "question": "radiohead previously_named",
+  "skipped": true
+ },
+ {
+  "run": "claude-opus-5-5 whole page",
+  "n": 0,
+  "question": "kraftwerk own_studio_called",
+  "skipped": true
+ },
+ {
+  "run": "claude-opus-5-5 whole page",
+  "n": 0,
+  "question": "abbey road cover_photographed_by",
+  "skipped": true
+ },
+ {
+  "run": "claude-opus-5-5 whole page",
+  "n": 0,
+  "question": "mount everest named_after",
+  "skipped": true
+ },
+ {
+  "run": "claude-opus-5-5 whole page",
+  "n": 0,
+  "question": "minimoog assembled_in_building_designed_by",
+  "skipped": true
+ },
+ {
+  "run": "claude-opus-5-5 whole page",
+  "n": 0,
+  "question": "radiohead tour_bus_made_by",
+  "skipped": true
+ },
+ {
+  "run": "claude-opus-5-5 whole page",
+  "n": 0,
+  "question": "casablanca catering_by",
+  "skipped": true
+ },
+ {
+  "run": "claude-opus-5-5 whole page",
+  "n": 0,
+  "question": "abbey road vinyl_pressed_in_city",
+  "skipped": true
+ },
+ {
+  "run": "claude-opus-5-5 whole page",
+  "n": 0,
+  "question": "theremin national_instrument_of",
+  "skipped": true
+ },
+ {
+  "run": "claude-opus-5-5 whole page",
+  "n": 0,
+  "question": "golden gate bridge twinned_with_bridge",
+  "skipped": true
+ },
+ {
+  "run": "claude-opus-5-5 whole page",
+  "n": 0,
+  "question": "kraftwerk record_sleeves_printed_by",
+  "skipped": true
+ },
+ {
+  "run": "claude-opus-5-5 whole page",
+  "n": 0,
+  "question": "roland tr-808 user_manual_written_by",
+  "skipped": true
+ },
+ {
+  "run": "claude-opus-5-5 parts",
+  "n": 0,
+  "question": "kraftwerk record_sleeves_printed_by",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.02244,
+  "ms": 3085
+ },
+ {
+  "run": "claude-opus-5-5 whole page",
+  "n": 0,
+  "question": "roland tr-808 discontinued_in_year",
+  "verdict": "right",
+  "got": [
+   "1983"
+  ],
+  "quotes": [
+   "Roland ended production in 1983 after semiconductor improvements made it impossible to restock the faulty transistors essential to its design."
+  ],
+  "rejected": [],
+  "cost": 0.047328,
+  "ms": 1334
+ },
+ {
+  "run": "claude-opus-5-5 parts",
+  "n": 0,
+  "question": "theremin national_instrument_of",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.022268,
+  "ms": 4152
+ },
+ {
+  "run": "claude-opus-5-5 parts",
+  "n": 0,
+  "question": "abbey road cover_photographed_by",
+  "verdict": "right",
+  "got": [
+   "Iain Macmillan"
+  ],
+  "quotes": [
+   "photographer Iain Macmillan was given ten minutes to take the photo"
+  ],
+  "rejected": [],
+  "cost": 0.022676,
+  "ms": 5129
+ },
+ {
+  "run": "claude-opus-5-5 parts",
+  "n": 0,
+  "question": "golden gate bridge twinned_with_bridge",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.023592,
+  "ms": 4348
+ },
+ {
+  "run": "claude-opus-5-5 parts",
+  "n": 0,
+  "question": "roland tr-808 user_manual_written_by",
+  "verdict": "right",
+  "got": [],
+  "quotes": [],
+  "rejected": [],
+  "cost": 0.012708,
+  "ms": 4306
+ },
+ {
+  "run": "claude-opus-5-5 whole page",
+  "n": 0,
+  "question": "genesis formed_at_school",
+  "verdict": "right",
+  "got": [
+   "Charterhouse School"
+  ],
+  "quotes": [
+   "Genesis were an English rock band formed in 1967 at Charterhouse School in Godalming, Surrey."
+  ],
+  "rejected": [],
+  "cost": 0.088328,
+  "ms": 4523
+ },
+ {
+  "run": "claude-opus-5-5 whole page",
+  "n": 0,
+  "question": "minimoog made_by",
+  "verdict": "right",
+  "got": [
+   "Moog Music"
+  ],
+  "quotes": [
+   "Manufacturer Moog Music"
+  ],
+  "rejected": [],
+  "cost": 0.025748,
+  "ms": 4702
+ },
+ {
+  "run": "claude-opus-5-5 whole page",
+  "n": 0,
+  "question": "penicillin discovered_by",
+  "verdict": "right",
+  "got": [
+   "Alexander Fleming"
+  ],
+  "quotes": [
+   "Penicillin was discovered in 1928 by the Scottish physician Alexander Fleming as a crude extract of P. rubens."
+  ],
+  "rejected": [],
+  "cost": 0.099656,
+  "ms": 4172
+ }
+]

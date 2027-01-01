@@ -12,12 +12,28 @@
  * Database path: MODUS_DB env var, default ./modus.db
  */
 
-import { readFileSync } from "node:fs";
+import "./env.js";
+import { readFileSync, writeFileSync } from "node:fs";
 import { Store } from "./db.js";
 import { Chainer, renderProof } from "./reason/chainer.js";
-import { extractDocument } from "./extract.js";
+import { extractDocument, loadSchema, storeTriples, TripleFileSchema } from "./extract.js";
 import { parseGoal } from "./goal.js";
-import type { DomainConfig, Rule } from "./types.js";
+import { literalText, validateRule } from "./reason/literal.js";
+import { parseRules, type RuleDraft } from "./reason/rulefile.js";
+import type { DomainConfig, Rule, Split } from "./types.js";
+
+function parseSplit(value: string | undefined): Split {
+  if (value !== "train" && value !== "test") {
+    throw new Error(`split must be "train" or "test", got ${JSON.stringify(value)}`);
+  }
+  return value;
+}
+
+/** Value of `--name value`, or undefined if the flag is absent. */
+function flag(args: string[], name: string): string | undefined {
+  const i = args.indexOf(name);
+  return i < 0 ? undefined : (args[i + 1] ?? "");
+}
 
 const DB_PATH = process.env.MODUS_DB ?? "modus.db";
 
@@ -33,6 +49,7 @@ async function main(): Promise<void> {
           throw new Error("usage: modus ingest <domain.json> <doc> [...docs]");
         }
         const domain = JSON.parse(readFileSync(domainPath, "utf8")) as DomainConfig;
+        loadSchema(store, domain);
         for (const doc of docs) {
           const text = readFileSync(doc, "utf8");
           process.stdout.write(`Extracting ${doc} ... `);
@@ -45,12 +62,59 @@ async function main(): Promise<void> {
         break;
       }
 
+      case "import-triples": {
+        const [domainPath, triplesPath] = args;
+        if (!domainPath || !triplesPath) {
+          throw new Error("usage: modus import-triples <domain.json> <triples.json>");
+        }
+        const domain = JSON.parse(readFileSync(domainPath, "utf8")) as DomainConfig;
+        const file = TripleFileSchema.parse(JSON.parse(readFileSync(triplesPath, "utf8")));
+        loadSchema(store, domain);
+        let accepted = 0;
+        let rejected = 0;
+        for (const [doc, triples] of Object.entries(file.docs)) {
+          const text = readFileSync(doc, "utf8");
+          const result = storeTriples(store, domain, doc, text, triples, file.extractor);
+          accepted += result.accepted;
+          rejected += result.rejected.length;
+          for (const x of result.rejected) console.log(`  ✗ ${doc}: ${x.triple} — ${x.reason}`);
+        }
+        console.log(`${accepted} accepted, ${rejected} rejected`);
+        break;
+      }
+
+      case "sense": {
+        const [path] = args;
+        if (!path) throw new Error("usage: modus sense <file.ifc | .csv | .md>");
+        const { senseFile } = await import("./senses/index.js");
+        const { stored, gaps } = senseFile(store, path);
+        console.log(`${stored} facts from ${path}`);
+        if (gaps.length > 0) {
+          console.log(`It leaves ${gaps.length} thing(s) open, so nothing is assumed complete:`);
+          for (const g of gaps.slice(0, 12)) console.log(`  ? ${g}`);
+          if (gaps.length > 12) console.log(`  …and ${gaps.length - 12} more`);
+        }
+        break;
+      }
+
+      case "load-schema": {
+        const [domainPath] = args;
+        if (!domainPath) throw new Error("usage: modus load-schema <domain.json>");
+        const domain = JSON.parse(readFileSync(domainPath, "utf8")) as DomainConfig;
+        loadSchema(store, domain);
+        console.log(`Loaded types for ${domain.relations.length} relations.`);
+        break;
+      }
+
       case "load-rules": {
         const [rulesPath] = args;
         if (!rulesPath) throw new Error("usage: modus load-rules <rules.json>");
-        const raw = JSON.parse(readFileSync(rulesPath, "utf8")) as Array<
-          Pick<Rule, "name" | "head" | "body" | "confidence">
-        >;
+        const text = readFileSync(rulesPath, "utf8");
+        const { rules: raw, complete } = rulesPath.endsWith(".json")
+          ? { rules: JSON.parse(text) as RuleDraft[], complete: [] }
+          : parseRules(text);
+        raw.forEach(validateRule);
+        for (const relation of complete) store.setComplete(relation);
         for (const r of raw) {
           store.insertRule({
             name: r.name,
@@ -62,6 +126,7 @@ async function main(): Promise<void> {
           });
         }
         console.log(`Loaded ${raw.length} rules.`);
+        for (const p of new Chainer(store).problems) console.log(`  ✗ ${p}`);
         break;
       }
 
@@ -76,8 +141,16 @@ async function main(): Promise<void> {
         const goal = parseGoal(rest.join(" "));
         const chainer = new Chainer(store);
         const answers = chainer.query(goal, { at });
+        if (chainer.truncated) {
+          console.log("Warning: the search hit its limit, so answers may be missing.");
+        }
         if (answers.length === 0) {
           console.log(`No proof found${at ? ` as of ${at}` : ""}. (modus doesn't guess.)`);
+          for (const relation of chainer.unknown) {
+            console.log(
+              `  It depends on something being absent from "${relation}", and those records aren't known to be complete.`,
+            );
+          }
           const missing = chainer.abduce(goal, { at });
           for (const m of missing) {
             console.log(
@@ -93,7 +166,7 @@ async function main(): Promise<void> {
             .map(([v, val]) => `${v} = ${val}`)
             .join(", ");
           const corroborated =
-            answer.proofCount > 1 ? `, ${answer.proofCount} independent proofs` : "";
+            answer.proofCount > 1 ? `, ${answer.proofCount} proofs` : "";
           console.log(
             `\nAnswer${bound ? `: ${bound}` : ""}  (confidence ${answer.confidence.toFixed(2)}${corroborated})`,
           );
@@ -104,8 +177,25 @@ async function main(): Promise<void> {
 
       case "check": {
         const { sweep } = await import("./reason/consistency.js");
-        const contradictions = sweep(store);
+        const { contradictions, incomplete } = sweep(store);
+        const { TypeSystem } = await import("./reason/types.js");
+        for (const clash of TypeSystem.of(store).clashes) {
+          console.log(`TYPE CLASH: "${clash.entity}" is used as two different kinds of thing:`);
+          for (const f of clash.facts) {
+            console.log(`  (${f.subject}, ${f.relation}, ${f.object}) ← ${f.sourceDoc ?? f.extractor}`);
+          }
+          process.exitCode = 1;
+        }
+        if (incomplete.length > 0) {
+          console.log(
+            `INCOMPLETE: the search hit its limit in ${incomplete.length} place(s), so contradictions may be missing:`,
+          );
+          for (const i of incomplete.slice(0, 10)) console.log(`  ${i.subject} ${i.relation} ?`);
+          if (incomplete.length > 10) console.log(`  …and ${incomplete.length - 10} more`);
+          process.exitCode = 1;
+        }
         if (contradictions.length === 0) {
+          if (incomplete.length > 0) break;
           console.log(
             `No contradictions across ${store.constraints().length} constraints. The graph is consistent with itself.`,
           );
@@ -116,8 +206,154 @@ async function main(): Promise<void> {
             `CONTRADICTION: ${c.subject} ${c.relation} → {${c.objects.join(", ")}} at overlapping times`,
           );
           for (const p of c.proofs) console.log(renderProof(p, 1));
+          for (const [a, b] of c.sources) console.log(`  sources: ${a.join(" + ")}  vs  ${b.join(" + ")}`);
         }
         process.exitCode = 1;
+        break;
+      }
+
+      case "retract": {
+        const reason = flag(args, "--reason") ?? null;
+        const reasonAt = args.indexOf("--reason");
+        const docs = args.filter((_, i) => reasonAt < 0 || (i !== reasonAt && i !== reasonAt + 1));
+        if (docs.length === 0) throw new Error("usage: modus retract <doc> [...docs] [--reason <text>]");
+        const unknown = docs.filter((d) => !store.hasSource(d));
+        if (unknown.length > 0) throw new Error(`No facts come from: ${unknown.join(", ")}`);
+        const { impactOf } = await import("./reason/impact.js");
+        const { lost, weakened, incomplete } = impactOf(store, () => {
+          for (const d of docs) {
+            console.log(`Retracted ${d} (${store.retractSource(d, reason)} facts)`);
+          }
+        });
+        const show = (c: { subject: string; relation: string; object: string }) =>
+          `${c.subject} ${c.relation} ${c.object}`;
+        for (const c of lost) console.log(`  no longer provable: ${show(c)}`);
+        for (const c of weakened) {
+          console.log(`  less certain: ${show(c)}  (${c.before.toFixed(2)} → ${c.after.toFixed(2)})`);
+        }
+        console.log(`${lost.length} conclusions lost, ${weakened.length} weakened.`);
+        if (incomplete) console.log("Warning: a search hit its limit, so this list may be missing some.");
+        break;
+      }
+
+      case "concept": {
+        const ignore = (flag(args, "--ignore") ?? "").split(",").filter(Boolean);
+        const [path, relation, object = "yes"] = args.filter((a, i) => a !== "--ignore" && args[i - 1] !== "--ignore");
+        if (!path || !relation) throw new Error("usage: modus concept <examples.json> <relation> [object] [--ignore <relation,...>]");
+        const { positive, negative } = JSON.parse(readFileSync(path, "utf8")) as { positive: string[]; negative: string[] };
+        const { describe, learnConcept } = await import("./evolve/concept.js");
+        const examples = [
+          ...positive.map((name) => ({ name, positive: true })),
+          ...negative.map((name) => ({ name, positive: false })),
+        ];
+        const learned = learnConcept(store, { relation, object }, examples, ignore);
+        for (const r of learned) {
+          const id = store.insertRule({ name: r.name, head: r.head, body: r.body, confidence: r.confidence, origin: "mined", status: "active" });
+          store.recordLineage(id, "activated", { shape: "concept", examples: examples.length, right: r.right, wrong: r.wrong });
+          console.log(`  learned: ${describe(r)}  [${r.confidence}]  (${r.right} right, ${r.wrong} wrong)`);
+        }
+        if (learned.length === 0) console.log("Found no rule that tells these examples apart.");
+        break;
+      }
+
+      case "learn": {
+        const pins = new Map<string, string>();
+        const rest: string[] = [];
+        const pages: string[] = [];
+        let web = false;
+        for (let i = 0; i < args.length; i++) {
+          if (args[i] === "--is") {
+            const m = /^(.+?)=(Q\d+|https?:\/\/\S+)$/.exec(args[++i] ?? "");
+            if (!m) throw new Error('--is takes "name=Q123" or "name=<page url>"');
+            pins.set(m[1]!.toLowerCase(), m[2]!);
+          } else if (args[i] === "--map") i++;
+          else if (args[i] === "--page") pages.push(args[++i] ?? "");
+          else if (args[i] === "--web") web = true;
+          else rest.push(args[i]!);
+        }
+        if (rest.length === 0) throw new Error('usage: modus learn "<s> <r> <o>" [--web] [--page <url>] [--is "name=Q123"] [--map <relations.json>]');
+        const goal = parseGoal(rest.join(" "));
+        const map = JSON.parse(readFileSync(flag(args, "--map") ?? "corpus/world/relations.json", "utf8")) as Record<string, string>;
+        const { Wikidata } = await import("./learn/wikidata.js");
+        const { learn } = await import("./learn/learn.js");
+        const wikidata = new Wikidata(undefined, pins);
+        const { LiveWorld, Web } = await import("./learn/web.js");
+        const world = new LiveWorld();
+        const reader = web || pages.length > 0 ? new Web(world, pages, pins) : null;
+        const concluded = new Set(store.activeRules().map((r) => r.head.relation));
+        // The database first; a page only for what it doesn't have.
+        const { answers, steps, unfinished } = await learn(
+          store,
+          goal,
+          (r) => map[r] !== undefined || (reader !== null && !concluded.has(r)),
+          async (name, relation) => {
+            const page = pins.get(name.toLowerCase())?.startsWith("http");
+            if (page && !reader) throw new Error(`"${name}" is tied to a web page, so add --web to read it`);
+            const known = map[relation] && pages.length === 0 && !page ? await wikidata.lookUp(name, map[relation]) : null;
+            return known && (known.kind !== "nothing" || !reader) ? known : reader!.lookUp(name, relation);
+          },
+        );
+        for (const { need, result } of steps) {
+          const asked = `${need.subject} ${need.relation}?`;
+          if (result.kind === "found") console.log(`  looked up: ${asked}  →  ${result.facts.map((f) => f.object).join(", ")}   (${new URL(result.facts[0]!.source).host}${result.facts[0]!.extractor === "wikidata" ? "" : `, which describes it as: ${result.entity}`})`);
+          else if (result.kind === "nothing") console.log(`  looked up: ${asked}  →  ${result.why}`);
+          else {
+            console.log(`  "${need.subject}" could mean several things, so nothing was stored. Say which with --is:`);
+            for (const c of result.choices) console.log(`    --is "${need.subject}=${c.id}"   ${c.description}`);
+          }
+        }
+        if (wikidata.asked.length > 0) console.log(`  (names sent to Wikidata: ${wikidata.asked.join(", ")})`);
+        for (const r of reader?.rejected ?? []) console.log(`  ✗ thrown out: ${r}`);
+        if (reader && reader.asked.length > 0) console.log(`  (searched Wikipedia for: ${reader.asked.join("; ")})`);
+        if (world.usage.pages > 0) {
+          console.log(`  (sent ${world.usage.pages} page(s) and the questions to Claude to read: ${world.usage.input} tokens in, ${world.usage.output} out)`);
+        }
+        if (answers.length === 0) console.log(steps.length === 0 ? "Nothing to look up would help answer that." : "Still no proof.");
+        if (unfinished) console.log("Stopped at the lookup limit; run it again to go further.");
+        for (const a of answers) {
+          const bound = Object.entries(a.bindings).map(([v, x]) => `${v} = ${x}`).join(", ");
+          console.log(`\nAnswer${bound ? `: ${bound}` : ""}  (confidence ${a.confidence.toFixed(2)})`);
+          console.log(renderProof(a.proof, 1));
+        }
+        break;
+      }
+
+      case "what-if": {
+        const goals = (name: string) =>
+          args.flatMap((a, i) => (args[i - 1] === name ? [parseGoal(a)] : []));
+        const [remove, add] = [goals("--remove"), goals("--add")];
+        if (remove.length + add.length === 0) {
+          throw new Error('usage: modus what-if [--remove "<s> <r> <o>"] [--add "<s> <r> <o>"] [--show <relation,...>]');
+        }
+        const { whatIf } = await import("./reason/impact.js");
+        const result = whatIf(store, { remove, add }, flag(args, "--show")?.split(","));
+        const line = (c: { subject: string; relation: string; object: string }) => `${c.subject} ${c.relation} ${c.object}`;
+        for (const c of result.gained) console.log(`  + ${line(c)}`);
+        for (const c of result.lost) console.log(`  − ${line(c)}`);
+        console.log(`Imagined only: ${result.gained.length} would become true, ${result.lost.length} would stop being true.`);
+        if (result.incomplete) console.log("Warning: a search hit its limit, so this list may be missing some.");
+        break;
+      }
+
+      case "complete": {
+        if (args.length === 0) throw new Error("usage: modus complete <relation> [...relations]");
+        for (const r of args) store.setComplete(r);
+        console.log(`Treating as complete: ${args.join(", ")}. If one of these has no record, the answer is now "no".`);
+        break;
+      }
+
+      case "restore": {
+        if (args.length === 0) throw new Error("usage: modus restore <doc> [...docs]");
+        for (const d of args) {
+          console.log(store.restoreSource(d) ? `Restored ${d}` : `${d} was not retracted`);
+        }
+        break;
+      }
+
+      case "retractions": {
+        for (const r of store.retractions()) {
+          console.log(`${r.sourceDoc}  ${r.createdAt}${r.reason ? `  ${r.reason}` : ""}`);
+        }
         break;
       }
 
@@ -153,22 +389,42 @@ async function main(): Promise<void> {
         if (!evalsPath) throw new Error("usage: modus load-evals <evals.json>");
         const raw = JSON.parse(readFileSync(evalsPath, "utf8")) as Array<{
           goal: string;
-          expected: Record<string, string>[];
+          question?: string;
+          at?: string;
+          split?: string;
+          expected: (Record<string, string> & { aliases?: string[] })[];
+          acceptable?: string[];
         }>;
         store.clearEvalQuestions();
         for (const q of raw) {
-          const expected = q.expected.map((b) =>
-            Object.fromEntries(Object.entries(b).map(([k, v]) => [k, v.replaceAll("_", " ")])),
-          );
-          store.insertEvalQuestion(parseGoal(q.goal), expected);
+          const aliases: Record<string, string> = {};
+          const expected = q.expected.map(({ aliases: names = [], ...bindings }) => {
+            const clean = Object.fromEntries(
+              Object.entries(bindings).map(([k, v]) => [k, String(v).replaceAll("_", " ")]),
+            );
+            const [name] = Object.values(clean);
+            if (name !== undefined) for (const alias of names) aliases[alias] = name;
+            return clean;
+          });
+          store.insertEvalQuestion(parseGoal(q.goal), expected, {
+            split: parseSplit(q.split ?? "train"),
+            question: q.question ?? null,
+            at: q.at ?? null,
+            aliases,
+            acceptable: q.acceptable ?? [],
+          });
         }
-        console.log(`Loaded ${raw.length} eval questions.`);
+        const test = store.evalQuestions("test").length;
+        console.log(`Loaded ${raw.length} eval questions (${raw.length - test} train, ${test} test).`);
         break;
       }
 
       case "eval": {
         const { benchmark } = await import("./evolve/benchmark.js");
-        const questions = store.evalQuestions();
+        const splitArg = flag(args, "--split");
+        const questions = store.evalQuestions(
+          splitArg === undefined ? undefined : parseSplit(splitArg),
+        );
         const result = benchmark(store, questions, store.activeRules());
         console.log(
           `correct ${result.correct}/${result.expectedTotal} · spurious ${result.spurious} · rules ${store.activeRules().length}`,
@@ -193,7 +449,11 @@ async function main(): Promise<void> {
           console.log(`LLM proposed ${proposals.length} candidate rules.`);
           proposer = () => proposals;
         }
-        const report = evolve(store, { proposer });
+        const gate = flag(args, "--gate") ?? "strict";
+        if (gate !== "strict" && gate !== "balanced") {
+          throw new Error(`gate must be "strict" or "balanced", got "${gate}"`);
+        }
+        const report = evolve(store, { proposer, gate });
         for (const g of report.generations) {
           const acc = g.accepted
             ? `accepted ${g.accepted.name} (${g.accepted.shape}) → ${g.afterAccept?.correct}/${g.afterAccept?.expectedTotal} correct`
@@ -206,8 +466,41 @@ async function main(): Promise<void> {
           }
         }
         console.log(
-          `evolution: ${report.before.correct}/${report.before.expectedTotal} → ${report.after.correct}/${report.after.expectedTotal} correct, ${report.after.spurious} spurious`,
+          `evolution (train): ${report.before.correct}/${report.before.expectedTotal} → ${report.after.correct}/${report.after.expectedTotal} correct, ${report.after.spurious} spurious`,
         );
+        if (store.evalQuestions("test").length > 0) {
+          console.log("Held-out questions were not used. Score them with: eval --split test");
+        } else {
+          console.log("No held-out questions, so this only shows the rules fit what they were chosen on.");
+        }
+        break;
+      }
+
+      case "baseline": {
+        const { runBaseline } = await import("./baseline.js");
+        const mode = args[0];
+        const out = flag(args, "--out");
+        if ((mode !== "closed" && mode !== "open") || !out) {
+          throw new Error("usage: modus baseline closed|open --out <answers.json> [--split test]");
+        }
+        const questions = store.evalQuestions(parseSplit(flag(args, "--split") ?? "test"));
+        const docs = [...new Set(store.allFacts().flatMap((f) => f.sourceDoc ?? []))].sort();
+        const result = await runBaseline(
+          mode,
+          questions,
+          docs.map((path) => ({ path, text: readFileSync(path, "utf8") })),
+        );
+        writeFileSync(out, JSON.stringify(result, null, 1) + "\n");
+        console.log(`Wrote ${result.answers.length} answers to ${out}.`);
+        break;
+      }
+
+      case "compare": {
+        const { compare } = await import("./baseline.js");
+        const split = parseSplit(flag(args, "--split") ?? "test");
+        const splitAt = args.indexOf("--split");
+        const files = args.filter((_, i) => splitAt < 0 || (i !== splitAt && i !== splitAt + 1));
+        console.log(compare(store, store.evalQuestions(split), files));
         break;
       }
 
@@ -216,7 +509,7 @@ async function main(): Promise<void> {
         const events = store.lineage();
         for (const r of rules) {
           const bodyStr = r.body
-            .map((a) => `${a.subject} ${a.relation} ${a.object}`)
+            .map(literalText)
             .join(" ∧ ");
           console.log(
             `${r.status === "active" ? "●" : "○"} ${r.name} [${r.status}, ${r.origin}] ${r.head.subject} ${r.head.relation} ${r.head.object} :- ${bodyStr}`,
@@ -247,16 +540,28 @@ async function main(): Promise<void> {
             "modus — facts trace to sources, rules trace to evidence",
             "",
             "  ingest <domain.json> <doc> [...docs]",
-            "  load-rules <rules.json>",
+            "  import-triples <domain.json> <triples.json>  (verify and store triples extracted elsewhere)",
+            "  sense <file.ifc | .csv | .md>   (read a building model or tables; no LLM)",
+            "  load-schema <domain.json>   (what kinds of entity each relation connects)",
+            "  load-rules <file.rules | rules.json>",
             '  ask "<s> <r> <o>" [--at YYYY-MM-DD]   (?terms are variables; --at = as of a date)',
             "  check            (contradiction sweep over functional constraints)",
             "  load-constraints <constraints.json>",
+            "  retract <doc> [...docs] [--reason <text>]   (stop trusting a source; lists what falls with it)",
+            "  restore <doc> [...docs]",
+            "  concept <examples.json> <relation> [object] [--ignore <relation,...>]   (learn what examples have in common)",
+            "  learn <goal> [--web] [--page <url>] [--is name=Q123]   (look up just the missing facts: Wikidata, then with --web, pages read by an LLM)",
+            "  what-if [--remove <goal>] [--add <goal>] [--show <relation,...>]   (imagine a change; nothing is saved)",
+            "  complete <relation> [...relations]   (nothing is missing from these, so silence means no)",
+            "  retractions",
             "  facts",
             "  alias <name> <canonical>",
             "  seed-demo        (offline demo facts, no API needed)",
             "  load-evals <evals.json>",
-            "  eval             (score active rules against the eval set)",
-            "  evolve [--llm]   (propose rules, keep what provably helps)",
+            "  eval [--split train|test]   (score active rules)",
+            "  baseline closed|open --out <answers.json>   (ask an LLM the same questions)",
+            "  compare [answers.json ...] [--split test]   (score modus and baselines side by side)",
+            "  evolve [--llm] [--gate strict|balanced]   (propose rules, keep what helps; balanced suits incomplete answer keys)",
             "  lineage          (every rule's history: proposed/validated/activated/rejected)",
             "  stats",
           ].join("\n"),
@@ -266,6 +571,12 @@ async function main(): Promise<void> {
     store.close();
   }
 }
+
+// `modus … | head` closes the pipe early, which isn't an error.
+process.stdout.on("error", (err: NodeJS.ErrnoException) => {
+  if (err.code === "EPIPE") process.exit(0);
+  throw err;
+});
 
 main().catch((err: unknown) => {
   console.error(err instanceof Error ? err.message : err);

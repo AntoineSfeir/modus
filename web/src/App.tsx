@@ -143,10 +143,14 @@ export default function App() {
   const [theme, setTheme] = useState<string>(() => storedTheme());
   const [themeOpen, setThemeOpen] = useState(false);
   const [issues, setIssues] = useState<number | null>(null);
+  const [checkIncomplete, setCheckIncomplete] = useState(false);
 
   useEffect(() => {
     fetchCheck()
-      .then((d) => setIssues(d.contradictions.length))
+      .then((d) => {
+        setIssues(d.contradictions.length);
+        setCheckIncomplete(d.incomplete.length > 0);
+      })
       .catch(() => setIssues(null));
   }, []);
 
@@ -255,10 +259,18 @@ export default function App() {
               }`}
               title="Consistency: functional constraints swept against everything the graph can derive"
             >
-              <span className={issues > 0 ? "text-danger" : "text-proof"}>
-                {issues > 0 ? "✕" : "✓"}
+              <span
+                className={
+                  issues > 0 ? "text-danger" : checkIncomplete ? "text-focus" : "text-proof"
+                }
+              >
+                {issues > 0 ? "✕" : checkIncomplete ? "?" : "✓"}
               </span>
-              {issues > 0 ? `${issues} contradiction${issues === 1 ? "" : "s"}` : "consistent"}
+              {issues > 0
+                ? `${issues} contradiction${issues === 1 ? "" : "s"}`
+                : checkIncomplete
+                  ? "check incomplete"
+                  : "consistent"}
             </button>
           )}
           <button

@@ -8,8 +8,8 @@ export interface ProofHighlight {
 /** Collect every fact id and entity a proof tree touches, for graph highlighting. */
 export function collectHighlight(node: ProofNode, acc?: ProofHighlight): ProofHighlight {
   const out = acc ?? { factIds: new Set<number>(), entities: new Set<string>() };
-  out.entities.add(node.goal.subject);
-  out.entities.add(node.goal.object);
+  // A calculation's operands are numbers and variables, not places on the graph.
+  if (!node.computed) out.entities.add(node.goal.subject).add(node.goal.object);
   if (node.fact) out.factIds.add(node.fact.id);
   for (const child of node.children ?? []) collectHighlight(child, out);
   return out;

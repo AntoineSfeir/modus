@@ -1,0 +1,33 @@
+# Getting out of a building. Works on any model the IFC sense can read.
+
+# How rooms connect.
+by_door:    ?a leads_to ?b :- ?d joins ?a, ?d joins ?b, ?a != ?b
+open_plan:  ?a leads_to ?b :- ?a open_to ?b
+open_plan2: ?a leads_to ?b :- ?b open_to ?a
+upstairs:   ?a leads_to ?b :- ?s starts_in ?a, ?s ends_in ?b
+downstairs: ?a leads_to ?b :- ?s ends_in ?a, ?s starts_in ?b
+
+# A way out is a door to the outside at ground level: a roof door isn't one.
+way_out:    ?d exit yes :- ?d leads outside, ?d on_storey ?s, ?s elevation_m ?z, ?z < 1, ?z > -1
+exit_here:  ?r escapes_by ?d :- ?d exit yes, ?d joins ?r
+exit_via:   ?r escapes_by ?d :- ?r leads_to ?next, ?next escapes_by ?d
+
+ways_out:   ?r ways_out ?n :- ?r type room, count(?r escapes_by ?d) = ?n
+
+# No known way out is only "trapped" if nowhere it can get to is a loose end: an
+# open edge, or a stair, that the model doesn't say the other side of.
+reach_here: ?r reaches ?x :- ?r leads_to ?x
+reach_via:  ?r reaches ?x :- ?r reaches ?y, ?y leads_to ?x
+loose_edge: ?r loose_end ?r :- ?r type room, ?r open_edge ?what
+loose_stair1: ?r loose_end ?s :- ?s starts_in ?r, ?s open_ended ?what
+loose_stair2: ?r loose_end ?s :- ?s ends_in ?r, ?s open_ended ?what
+unsure1:    ?r loose_end ?e :- ?r reaches ?x, ?x loose_end ?e
+trapped:    ?r trapped yes :- ?r type room, not ?r escapes_by ?any, not ?r loose_end ?e
+cant_tell:  ?r escape_unknown yes :- ?r type room, not ?r escapes_by ?any, ?r loose_end ?e
+
+# Doors by width and by count, and floor space.
+narrow:     ?d narrow yes :- ?d type door, ?d width_m ?w, ?w < 0.8
+has_door:   ?r has_door ?d :- ?d joins ?r
+room_doors: ?r doors ?n :- ?r type room, count(?r has_door ?d) = ?n
+has_room:   ?s has_room ?r :- ?r on_storey ?s, ?r type room
+storey_m2:  ?s floor_area ?a :- ?s type storey, sum(?s has_room ?r, area_m2) = ?a

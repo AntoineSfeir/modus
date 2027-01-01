@@ -1,0 +1,1109 @@
+[
+ {
+  "goal": "harrow_instruments company_province ?a",
+  "at": "2022-07-09",
+  "question": "In which province was the head office of Harrow Instruments on 9 July 2022?",
+  "split": "train",
+  "expected": [
+   {
+    "?a": "Upper Thessaly Vale"
+   }
+  ]
+ },
+ {
+  "goal": "quillon_textiles company_province ?a",
+  "at": "2023-05-06",
+  "question": "In which province was the head office of Quillon Textiles on 6 May 2023?",
+  "split": "train",
+  "expected": [
+   {
+    "?a": "Lower Venn"
+   }
+  ]
+ },
+ {
+  "goal": "pell_glassworks company_province ?a",
+  "at": "2014-03-23",
+  "question": "In which province was the head office of Pell Glassworks on 23 March 2014?",
+  "split": "train",
+  "expected": [
+   {
+    "?a": "Lower Venn"
+   }
+  ]
+ },
+ {
+  "goal": "blackmere_mills company_province ?a",
+  "at": "2016-02-13",
+  "question": "In which province was the head office of Blackmere Mills on 13 February 2016?",
+  "split": "train",
+  "expected": [
+   {
+    "?a": "Ostrava Reach"
+   }
+  ]
+ },
+ {
+  "goal": "tamsin_textiles company_province ?a",
+  "at": "2022-08-21",
+  "question": "In which province was the head office of Tamsin Textiles on 21 August 2022?",
+  "split": "train",
+  "expected": [
+   {
+    "?a": "Lower Venn"
+   }
+  ]
+ },
+ {
+  "goal": "varden_glassworks company_province ?a",
+  "at": "2017-03-16",
+  "question": "In which province was the head office of Varden Glassworks on 16 March 2017?",
+  "split": "train",
+  "expected": [
+   {
+    "?a": "The Saltings"
+   }
+  ]
+ },
+ {
+  "goal": "orrery_glassworks company_province ?a",
+  "at": "2015-06-28",
+  "question": "In which province was the head office of Orrery Glassworks on 28 June 2015?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Carrowmark"
+   }
+  ]
+ },
+ {
+  "goal": "lowell_shipping company_province ?a",
+  "at": "2021-05-24",
+  "question": "In which province was the head office of Lowell Shipping on 24 May 2021?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "The Saltings"
+   }
+  ]
+ },
+ {
+  "goal": "varden_textiles company_province ?a",
+  "at": "2019-05-13",
+  "question": "In which province was the head office of Varden Textiles on 13 May 2019?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Lower Venn"
+   }
+  ]
+ },
+ {
+  "goal": "blackmere_glassworks company_province ?a",
+  "at": "2017-02-08",
+  "question": "In which province was the head office of Blackmere Glassworks on 8 February 2017?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Carrowmark"
+   }
+  ]
+ },
+ {
+  "goal": "varden_instruments company_province ?a",
+  "at": "2016-08-30",
+  "question": "In which province was the head office of Varden Instruments on 30 August 2016?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Carrowmark"
+   }
+  ]
+ },
+ {
+  "goal": "harrow_mills company_province ?a",
+  "at": "2024-02-03",
+  "question": "In which province was the head office of Harrow Mills on 3 February 2024?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Brannock"
+   }
+  ]
+ },
+ {
+  "goal": "cinder_foundry company_province ?a",
+  "at": "2023-02-23",
+  "question": "In which province was the head office of Cinder Foundry on 23 February 2023?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Brannock"
+   }
+  ]
+ },
+ {
+  "goal": "sorrel_mills company_province ?a",
+  "at": "2019-07-22",
+  "question": "In which province was the head office of Sorrel Mills on 22 July 2019?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Lower Venn"
+   }
+  ]
+ },
+ {
+  "goal": "sorrel_instruments company_province ?a",
+  "at": "2016-05-01",
+  "question": "In which province was the head office of Sorrel Instruments on 1 May 2016?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Ostrava Reach"
+   }
+  ]
+ },
+ {
+  "goal": "varden_foundry owner_province ?a",
+  "at": "2019-01-10",
+  "question": "On 10 January 2019, in which province was the head office of the company that owned Varden Foundry?",
+  "split": "train",
+  "expected": []
+ },
+ {
+  "goal": "pell_mills owner_province ?a",
+  "at": "2019-06-20",
+  "question": "On 20 June 2019, in which province was the head office of the company that owned Pell Mills?",
+  "split": "train",
+  "expected": [
+   {
+    "?a": "Carrowmark"
+   }
+  ]
+ },
+ {
+  "goal": "harrow_instruments owner_province ?a",
+  "at": "2016-09-17",
+  "question": "On 17 September 2016, in which province was the head office of the company that owned Harrow Instruments?",
+  "split": "train",
+  "expected": [
+   {
+    "?a": "Upper Thessaly Vale"
+   }
+  ]
+ },
+ {
+  "goal": "varden_shipping owner_province ?a",
+  "at": "2023-07-19",
+  "question": "On 19 July 2023, in which province was the head office of the company that owned Varden Shipping?",
+  "split": "train",
+  "expected": [
+   {
+    "?a": "Ostrava Reach"
+   }
+  ]
+ },
+ {
+  "goal": "harrow_shipping owner_province ?a",
+  "at": "2012-07-04",
+  "question": "On 4 July 2012, in which province was the head office of the company that owned Harrow Shipping?",
+  "split": "train",
+  "expected": [
+   {
+    "?a": "Brannock"
+   }
+  ]
+ },
+ {
+  "goal": "blackmere_instruments owner_province ?a",
+  "at": "2018-03-28",
+  "question": "On 28 March 2018, in which province was the head office of the company that owned Blackmere Instruments?",
+  "split": "train",
+  "expected": [
+   {
+    "?a": "Upper Thessaly Vale"
+   }
+  ]
+ },
+ {
+  "goal": "quillon_glassworks owner_province ?a",
+  "at": "2017-03-30",
+  "question": "On 30 March 2017, in which province was the head office of the company that owned Quillon Glassworks?",
+  "split": "test",
+  "expected": []
+ },
+ {
+  "goal": "varden_textiles owner_province ?a",
+  "at": "2019-03-30",
+  "question": "On 30 March 2019, in which province was the head office of the company that owned Varden Textiles?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "The Saltings"
+   }
+  ]
+ },
+ {
+  "goal": "cinder_textiles owner_province ?a",
+  "at": "2022-08-01",
+  "question": "On 1 August 2022, in which province was the head office of the company that owned Cinder Textiles?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Upper Thessaly Vale"
+   }
+  ]
+ },
+ {
+  "goal": "varden_mills owner_province ?a",
+  "at": "2012-09-26",
+  "question": "On 26 September 2012, in which province was the head office of the company that owned Varden Mills?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Carrowmark"
+   }
+  ]
+ },
+ {
+  "goal": "blackmere_foundry owner_province ?a",
+  "at": "2017-08-27",
+  "question": "On 27 August 2017, in which province was the head office of the company that owned Blackmere Foundry?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Lower Venn"
+   }
+  ]
+ },
+ {
+  "goal": "tamsin_instruments owner_province ?a",
+  "at": "2023-08-31",
+  "question": "On 31 August 2023, in which province was the head office of the company that owned Tamsin Instruments?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Brannock"
+   }
+  ]
+ },
+ {
+  "goal": "tamsin_mills owner_province ?a",
+  "at": "2013-11-06",
+  "question": "On 6 November 2013, in which province was the head office of the company that owned Tamsin Mills?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Ostrava Reach"
+   }
+  ]
+ },
+ {
+  "goal": "sorrel_mills owner_province ?a",
+  "at": "2021-11-07",
+  "question": "On 7 November 2021, in which province was the head office of the company that owned Sorrel Mills?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Brannock"
+   }
+  ]
+ },
+ {
+  "goal": "blackmere_shipping owner_province ?a",
+  "at": "2022-01-29",
+  "question": "On 29 January 2022, in which province was the head office of the company that owned Blackmere Shipping?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Brannock"
+   }
+  ]
+ },
+ {
+  "goal": "rufus_dimas employer_owner ?a",
+  "at": "2022-06-12",
+  "question": "Which company owned the employer of Rufus Dimas on 12 June 2022?",
+  "split": "train",
+  "expected": []
+ },
+ {
+  "goal": "rufus_farrow employer_owner ?a",
+  "at": "2020-08-17",
+  "question": "Which company owned the employer of Rufus Farrow on 17 August 2020?",
+  "split": "train",
+  "expected": [
+   {
+    "?a": "Blackmere Instruments"
+   }
+  ]
+ },
+ {
+  "goal": "ines_lindqvist employer_owner ?a",
+  "at": "2015-01-11",
+  "question": "Which company owned the employer of Ines Lindqvist on 11 January 2015?",
+  "split": "train",
+  "expected": [
+   {
+    "?a": "Pell Mills"
+   }
+  ]
+ },
+ {
+  "goal": "maren_hallam employer_owner ?a",
+  "at": "2013-10-31",
+  "question": "Which company owned the employer of Maren Hallam on 31 October 2013?",
+  "split": "train",
+  "expected": [
+   {
+    "?a": "Lowell Mills"
+   }
+  ]
+ },
+ {
+  "goal": "callum_okereke employer_owner ?a",
+  "at": "2022-10-05",
+  "question": "Which company owned the employer of Callum Okereke on 5 October 2022?",
+  "split": "train",
+  "expected": [
+   {
+    "?a": "Tamsin Shipping"
+   }
+  ]
+ },
+ {
+  "goal": "leopold_farrow employer_owner ?a",
+  "at": "2019-03-18",
+  "question": "Which company owned the employer of Leopold Farrow on 18 March 2019?",
+  "split": "train",
+  "expected": [
+   {
+    "?a": "Pell Mills"
+   }
+  ]
+ },
+ {
+  "goal": "tobias_karim employer_owner ?a",
+  "at": "2012-08-03",
+  "question": "Which company owned the employer of Tobias Karim on 3 August 2012?",
+  "split": "test",
+  "expected": []
+ },
+ {
+  "goal": "brigid_farrow employer_owner ?a",
+  "at": "2013-05-05",
+  "question": "Which company owned the employer of Brigid Farrow on 5 May 2013?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Lowell Instruments"
+   }
+  ]
+ },
+ {
+  "goal": "sanna_moss employer_owner ?a",
+  "at": "2015-09-08",
+  "question": "Which company owned the employer of Sanna Moss on 8 September 2015?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Sorrel Foundry"
+   }
+  ]
+ },
+ {
+  "goal": "sanna_farrow employer_owner ?a",
+  "at": "2013-01-14",
+  "question": "Which company owned the employer of Sanna Farrow on 14 January 2013?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Varden Foundry"
+   }
+  ]
+ },
+ {
+  "goal": "tobias_lindqvist employer_owner ?a",
+  "at": "2015-11-29",
+  "question": "Which company owned the employer of Tobias Lindqvist on 29 November 2015?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Varden Foundry"
+   }
+  ]
+ },
+ {
+  "goal": "leopold_dimas employer_owner ?a",
+  "at": "2013-09-26",
+  "question": "Which company owned the employer of Leopold Dimas on 26 September 2013?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Quillon Glassworks"
+   }
+  ]
+ },
+ {
+  "goal": "brigid_okereke employer_owner ?a",
+  "at": "2022-02-11",
+  "question": "Which company owned the employer of Brigid Okereke on 11 February 2022?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Pell Mills"
+   }
+  ]
+ },
+ {
+  "goal": "maren_achterberg employer_owner ?a",
+  "at": "2017-12-02",
+  "question": "Which company owned the employer of Maren Achterberg on 2 December 2017?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Sorrel Foundry"
+   }
+  ]
+ },
+ {
+  "goal": "piet_farrow employer_owner ?a",
+  "at": "2013-09-06",
+  "question": "Which company owned the employer of Piet Farrow on 6 September 2013?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Pell Instruments"
+   }
+  ]
+ },
+ {
+  "goal": "callum_thorne employer_province ?a",
+  "at": "2014-10-08",
+  "question": "In which province was the head office of Callum Thorne's employer on 8 October 2014?",
+  "split": "train",
+  "expected": []
+ },
+ {
+  "goal": "piet_lindqvist employer_province ?a",
+  "at": "2020-12-05",
+  "question": "In which province was the head office of Piet Lindqvist's employer on 5 December 2020?",
+  "split": "train",
+  "expected": [
+   {
+    "?a": "Ostrava Reach"
+   }
+  ]
+ },
+ {
+  "goal": "rufus_dimas employer_province ?a",
+  "at": "2019-01-04",
+  "question": "In which province was the head office of Rufus Dimas's employer on 4 January 2019?",
+  "split": "train",
+  "expected": [
+   {
+    "?a": "The Saltings"
+   }
+  ]
+ },
+ {
+  "goal": "leopold_achterberg employer_province ?a",
+  "at": "2017-12-22",
+  "question": "In which province was the head office of Leopold Achterberg's employer on 22 December 2017?",
+  "split": "train",
+  "expected": [
+   {
+    "?a": "Brannock"
+   }
+  ]
+ },
+ {
+  "goal": "anselm_lindqvist employer_province ?a",
+  "at": "2017-08-23",
+  "question": "In which province was the head office of Anselm Lindqvist's employer on 23 August 2017?",
+  "split": "train",
+  "expected": [
+   {
+    "?a": "Carrowmark"
+   }
+  ]
+ },
+ {
+  "goal": "odette_lindqvist employer_province ?a",
+  "at": "2013-05-27",
+  "question": "In which province was the head office of Odette Lindqvist's employer on 27 May 2013?",
+  "split": "train",
+  "expected": [
+   {
+    "?a": "Upper Thessaly Vale"
+   }
+  ]
+ },
+ {
+  "goal": "callum_moss employer_province ?a",
+  "at": "2015-07-01",
+  "question": "In which province was the head office of Callum Moss's employer on 1 July 2015?",
+  "split": "test",
+  "expected": []
+ },
+ {
+  "goal": "leopold_thorne employer_province ?a",
+  "at": "2018-12-27",
+  "question": "In which province was the head office of Leopold Thorne's employer on 27 December 2018?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Brannock"
+   }
+  ]
+ },
+ {
+  "goal": "leopold_okereke employer_province ?a",
+  "at": "2023-07-24",
+  "question": "In which province was the head office of Leopold Okereke's employer on 24 July 2023?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Upper Thessaly Vale"
+   }
+  ]
+ },
+ {
+  "goal": "ines_hallam employer_province ?a",
+  "at": "2013-09-01",
+  "question": "In which province was the head office of Ines Hallam's employer on 1 September 2013?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Upper Thessaly Vale"
+   }
+  ]
+ },
+ {
+  "goal": "sanna_thorne employer_province ?a",
+  "at": "2023-08-16",
+  "question": "In which province was the head office of Sanna Thorne's employer on 16 August 2023?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "The Saltings"
+   }
+  ]
+ },
+ {
+  "goal": "tobias_okereke employer_province ?a",
+  "at": "2018-05-05",
+  "question": "In which province was the head office of Tobias Okereke's employer on 5 May 2018?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Upper Thessaly Vale"
+   }
+  ]
+ },
+ {
+  "goal": "odette_moss employer_province ?a",
+  "at": "2021-01-16",
+  "question": "In which province was the head office of Odette Moss's employer on 16 January 2021?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Upper Thessaly Vale"
+   }
+  ]
+ },
+ {
+  "goal": "maren_thorne employer_province ?a",
+  "at": "2014-08-19",
+  "question": "In which province was the head office of Maren Thorne's employer on 19 August 2014?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "The Saltings"
+   }
+  ]
+ },
+ {
+  "goal": "sanna_karim employer_province ?a",
+  "at": "2022-12-27",
+  "question": "In which province was the head office of Sanna Karim's employer on 27 December 2022?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Brannock"
+   }
+  ]
+ },
+ {
+  "goal": "odette_lindqvist employer_owner_province ?a",
+  "at": "2016-10-24",
+  "question": "On 24 October 2016, in which province was the head office of the company that owned Odette Lindqvist's employer?",
+  "split": "train",
+  "expected": []
+ },
+ {
+  "goal": "callum_thorne employer_owner_province ?a",
+  "at": "2023-08-14",
+  "question": "On 14 August 2023, in which province was the head office of the company that owned Callum Thorne's employer?",
+  "split": "train",
+  "expected": [
+   {
+    "?a": "Carrowmark"
+   }
+  ]
+ },
+ {
+  "goal": "brigid_vasko employer_owner_province ?a",
+  "at": "2019-12-04",
+  "question": "On 4 December 2019, in which province was the head office of the company that owned Brigid Vasko's employer?",
+  "split": "train",
+  "expected": [
+   {
+    "?a": "Brannock"
+   }
+  ]
+ },
+ {
+  "goal": "callum_okereke employer_owner_province ?a",
+  "at": "2023-11-18",
+  "question": "On 18 November 2023, in which province was the head office of the company that owned Callum Okereke's employer?",
+  "split": "train",
+  "expected": [
+   {
+    "?a": "The Saltings"
+   }
+  ]
+ },
+ {
+  "goal": "rufus_farrow employer_owner_province ?a",
+  "at": "2022-01-11",
+  "question": "On 11 January 2022, in which province was the head office of the company that owned Rufus Farrow's employer?",
+  "split": "train",
+  "expected": [
+   {
+    "?a": "Ostrava Reach"
+   }
+  ]
+ },
+ {
+  "goal": "odette_farrow employer_owner_province ?a",
+  "at": "2024-02-09",
+  "question": "On 9 February 2024, in which province was the head office of the company that owned Odette Farrow's employer?",
+  "split": "train",
+  "expected": [
+   {
+    "?a": "The Saltings"
+   }
+  ]
+ },
+ {
+  "goal": "rufus_achterberg employer_owner_province ?a",
+  "at": "2020-06-10",
+  "question": "On 10 June 2020, in which province was the head office of the company that owned Rufus Achterberg's employer?",
+  "split": "test",
+  "expected": []
+ },
+ {
+  "goal": "rufus_okereke employer_owner_province ?a",
+  "at": "2022-12-26",
+  "question": "On 26 December 2022, in which province was the head office of the company that owned Rufus Okereke's employer?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Brannock"
+   }
+  ]
+ },
+ {
+  "goal": "dora_karim employer_owner_province ?a",
+  "at": "2018-03-26",
+  "question": "On 26 March 2018, in which province was the head office of the company that owned Dora Karim's employer?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "The Saltings"
+   }
+  ]
+ },
+ {
+  "goal": "odette_karim employer_owner_province ?a",
+  "at": "2015-03-15",
+  "question": "On 15 March 2015, in which province was the head office of the company that owned Odette Karim's employer?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Lower Venn"
+   }
+  ]
+ },
+ {
+  "goal": "maren_achterberg employer_owner_province ?a",
+  "at": "2015-10-31",
+  "question": "On 31 October 2015, in which province was the head office of the company that owned Maren Achterberg's employer?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Upper Thessaly Vale"
+   }
+  ]
+ },
+ {
+  "goal": "piet_thorne employer_owner_province ?a",
+  "at": "2022-07-28",
+  "question": "On 28 July 2022, in which province was the head office of the company that owned Piet Thorne's employer?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Lower Venn"
+   }
+  ]
+ },
+ {
+  "goal": "dora_farrow employer_owner_province ?a",
+  "at": "2023-05-06",
+  "question": "On 6 May 2023, in which province was the head office of the company that owned Dora Farrow's employer?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Brannock"
+   }
+  ]
+ },
+ {
+  "goal": "tobias_okereke employer_owner_province ?a",
+  "at": "2014-11-17",
+  "question": "On 17 November 2014, in which province was the head office of the company that owned Tobias Okereke's employer?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Upper Thessaly Vale"
+   }
+  ]
+ },
+ {
+  "goal": "dora_thorne employer_owner_province ?a",
+  "at": "2019-06-26",
+  "question": "On 26 June 2019, in which province was the head office of the company that owned Dora Thorne's employer?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Brannock"
+   }
+  ]
+ },
+ {
+  "goal": "dora_lindqvist mentor_employer ?a",
+  "at": "2022-11-26",
+  "question": "Which company did Dora Lindqvist's mentor work for on 26 November 2022?",
+  "split": "train",
+  "expected": []
+ },
+ {
+  "goal": "odette_farrow mentor_employer ?a",
+  "at": "2013-07-11",
+  "question": "Which company did Odette Farrow's mentor work for on 11 July 2013?",
+  "split": "train",
+  "expected": [
+   {
+    "?a": "Quillon Textiles"
+   }
+  ]
+ },
+ {
+  "goal": "callum_dimas mentor_employer ?a",
+  "at": "2020-10-25",
+  "question": "Which company did Callum Dimas's mentor work for on 25 October 2020?",
+  "split": "train",
+  "expected": [
+   {
+    "?a": "Pell Foundry"
+   }
+  ]
+ },
+ {
+  "goal": "rufus_farrow mentor_employer ?a",
+  "at": "2013-12-24",
+  "question": "Which company did Rufus Farrow's mentor work for on 24 December 2013?",
+  "split": "train",
+  "expected": [
+   {
+    "?a": "Lowell Mills"
+   }
+  ]
+ },
+ {
+  "goal": "brigid_thorne mentor_employer ?a",
+  "at": "2019-05-03",
+  "question": "Which company did Brigid Thorne's mentor work for on 3 May 2019?",
+  "split": "train",
+  "expected": [
+   {
+    "?a": "Lowell Foundry"
+   }
+  ]
+ },
+ {
+  "goal": "sanna_dimas mentor_employer ?a",
+  "at": "2023-04-17",
+  "question": "Which company did Sanna Dimas's mentor work for on 17 April 2023?",
+  "split": "train",
+  "expected": [
+   {
+    "?a": "Varden Mills"
+   }
+  ]
+ },
+ {
+  "goal": "leopold_vasko mentor_employer ?a",
+  "at": "2015-05-24",
+  "question": "Which company did Leopold Vasko's mentor work for on 24 May 2015?",
+  "split": "test",
+  "expected": []
+ },
+ {
+  "goal": "sanna_okereke mentor_employer ?a",
+  "at": "2013-05-01",
+  "question": "Which company did Sanna Okereke's mentor work for on 1 May 2013?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Quillon Shipping"
+   }
+  ]
+ },
+ {
+  "goal": "sanna_lindqvist mentor_employer ?a",
+  "at": "2015-01-28",
+  "question": "Which company did Sanna Lindqvist's mentor work for on 28 January 2015?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Pell Glassworks"
+   }
+  ]
+ },
+ {
+  "goal": "dora_thorne mentor_employer ?a",
+  "at": "2017-07-10",
+  "question": "Which company did Dora Thorne's mentor work for on 10 July 2017?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Lowell Instruments"
+   }
+  ]
+ },
+ {
+  "goal": "brigid_lindqvist mentor_employer ?a",
+  "at": "2021-10-10",
+  "question": "Which company did Brigid Lindqvist's mentor work for on 10 October 2021?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Orrery Shipping"
+   }
+  ]
+ },
+ {
+  "goal": "anselm_moss mentor_employer ?a",
+  "at": "2022-04-20",
+  "question": "Which company did Anselm Moss's mentor work for on 20 April 2022?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Tamsin Instruments"
+   }
+  ]
+ },
+ {
+  "goal": "tobias_okereke mentor_employer ?a",
+  "at": "2015-01-17",
+  "question": "Which company did Tobias Okereke's mentor work for on 17 January 2015?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Cinder Instruments"
+   }
+  ]
+ },
+ {
+  "goal": "piet_hallam mentor_employer ?a",
+  "at": "2020-10-04",
+  "question": "Which company did Piet Hallam's mentor work for on 4 October 2020?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Lowell Glassworks"
+   }
+  ]
+ },
+ {
+  "goal": "rufus_achterberg mentor_employer ?a",
+  "at": "2014-11-06",
+  "question": "Which company did Rufus Achterberg's mentor work for on 6 November 2014?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Blackmere Glassworks"
+   }
+  ]
+ },
+ {
+  "goal": "odette_farrow mentor_province ?a",
+  "at": "2017-08-31",
+  "question": "On 31 August 2017, in which province was the head office of the company Odette Farrow's mentor worked for?",
+  "split": "train",
+  "expected": []
+ },
+ {
+  "goal": "piet_lindqvist mentor_province ?a",
+  "at": "2013-10-13",
+  "question": "On 13 October 2013, in which province was the head office of the company Piet Lindqvist's mentor worked for?",
+  "split": "train",
+  "expected": [
+   {
+    "?a": "Brannock"
+   }
+  ]
+ },
+ {
+  "goal": "maren_hallam mentor_province ?a",
+  "at": "2016-01-12",
+  "question": "On 12 January 2016, in which province was the head office of the company Maren Hallam's mentor worked for?",
+  "split": "train",
+  "expected": [
+   {
+    "?a": "Upper Thessaly Vale"
+   }
+  ]
+ },
+ {
+  "goal": "dora_dimas mentor_province ?a",
+  "at": "2020-07-28",
+  "question": "On 28 July 2020, in which province was the head office of the company Dora Dimas's mentor worked for?",
+  "split": "train",
+  "expected": [
+   {
+    "?a": "Lower Venn"
+   }
+  ]
+ },
+ {
+  "goal": "rufus_thorne mentor_province ?a",
+  "at": "2021-10-23",
+  "question": "On 23 October 2021, in which province was the head office of the company Rufus Thorne's mentor worked for?",
+  "split": "train",
+  "expected": [
+   {
+    "?a": "Upper Thessaly Vale"
+   }
+  ]
+ },
+ {
+  "goal": "brigid_thorne mentor_province ?a",
+  "at": "2017-08-02",
+  "question": "On 2 August 2017, in which province was the head office of the company Brigid Thorne's mentor worked for?",
+  "split": "train",
+  "expected": [
+   {
+    "?a": "Lower Venn"
+   }
+  ]
+ },
+ {
+  "goal": "dora_thorne mentor_province ?a",
+  "at": "2015-03-31",
+  "question": "On 31 March 2015, in which province was the head office of the company Dora Thorne's mentor worked for?",
+  "split": "test",
+  "expected": []
+ },
+ {
+  "goal": "anselm_thorne mentor_province ?a",
+  "at": "2018-11-01",
+  "question": "On 1 November 2018, in which province was the head office of the company Anselm Thorne's mentor worked for?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "The Saltings"
+   }
+  ]
+ },
+ {
+  "goal": "anselm_dimas mentor_province ?a",
+  "at": "2013-10-11",
+  "question": "On 11 October 2013, in which province was the head office of the company Anselm Dimas's mentor worked for?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Brannock"
+   }
+  ]
+ },
+ {
+  "goal": "rufus_lindqvist mentor_province ?a",
+  "at": "2019-05-02",
+  "question": "On 2 May 2019, in which province was the head office of the company Rufus Lindqvist's mentor worked for?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Lower Venn"
+   }
+  ]
+ },
+ {
+  "goal": "rufus_achterberg mentor_province ?a",
+  "at": "2018-03-31",
+  "question": "On 31 March 2018, in which province was the head office of the company Rufus Achterberg's mentor worked for?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Carrowmark"
+   }
+  ]
+ },
+ {
+  "goal": "odette_achterberg mentor_province ?a",
+  "at": "2020-06-21",
+  "question": "On 21 June 2020, in which province was the head office of the company Odette Achterberg's mentor worked for?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Upper Thessaly Vale"
+   }
+  ]
+ },
+ {
+  "goal": "maren_achterberg mentor_province ?a",
+  "at": "2022-11-03",
+  "question": "On 3 November 2022, in which province was the head office of the company Maren Achterberg's mentor worked for?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Ostrava Reach"
+   }
+  ]
+ },
+ {
+  "goal": "dora_farrow mentor_province ?a",
+  "at": "2016-02-13",
+  "question": "On 13 February 2016, in which province was the head office of the company Dora Farrow's mentor worked for?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Upper Thessaly Vale"
+   }
+  ]
+ },
+ {
+  "goal": "dora_okereke mentor_province ?a",
+  "at": "2020-03-19",
+  "question": "On 19 March 2020, in which province was the head office of the company Dora Okereke's mentor worked for?",
+  "split": "test",
+  "expected": [
+   {
+    "?a": "Brannock"
+   }
+  ]
+ }
+]

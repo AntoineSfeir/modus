@@ -75,6 +75,7 @@ export default function AskPanel({ onAnswers, onSelect, answers, selected }: Pro
   const [asked, setAsked] = useState(false);
   const [lastQuestion, setLastQuestion] = useState<string | null>(null);
   const [missing, setMissing] = useState<MissingPremises[]>([]);
+  const [truncated, setTruncated] = useState(false);
   const [error, setError] = useState<string | null>(null);
   /** Optional as-of date: restrict proofs to facts valid on this day. */
   const [at, setAt] = useState<string>("");
@@ -110,6 +111,7 @@ export default function AskPanel({ onAnswers, onSelect, answers, selected }: Pro
       const res = await ask(g.trim(), at || null);
       onAnswers(res.answers);
       setMissing(res.missing);
+      setTruncated(res.truncated);
       setAsked(true);
       setExamplesOpen(false); // make room for the answers
       setLastQuestion(label ?? null);
@@ -118,6 +120,7 @@ export default function AskPanel({ onAnswers, onSelect, answers, selected }: Pro
       setError(e instanceof Error ? e.message : String(e));
       onAnswers([]);
       setMissing([]);
+      setTruncated(false);
       setAsked(true);
     } finally {
       setBusy(false);
@@ -314,6 +317,11 @@ export default function AskPanel({ onAnswers, onSelect, answers, selected }: Pro
             clickable chain of evidence behind it
           </div>
         )}
+        {asked && truncated && !busy && (
+          <div className="mb-2 rounded-lg border border-focus/40 bg-focus/10 px-2.5 py-1 font-sans text-[11px] text-muted">
+            the search hit its limit, so answers may be missing
+          </div>
+        )}
         {asked && lastQuestion && answers.length > 0 && (
           <div className="mb-2 text-[11px] text-dim">
             {lastQuestion}
@@ -381,7 +389,7 @@ export default function AskPanel({ onAnswers, onSelect, answers, selected }: Pro
                   {a.proofCount > 1 && (
                     <span
                       className="rounded-full border border-proof/40 bg-proof/10 px-1.5 py-px text-[9.5px] text-proof"
-                      title="independently corroborated: multiple distinct proof chains reach this answer"
+                      title="distinct proof chains that reach this answer; evidence they share is counted once"
                     >
                       ×{a.proofCount} proofs
                     </span>
@@ -396,7 +404,7 @@ export default function AskPanel({ onAnswers, onSelect, answers, selected }: Pro
                   )}
                   <span
                     className="text-[11px] tabular-nums text-dim"
-                    title="confidence: how directly the evidence supports this chain; independent proofs raise it"
+                    title="confidence: how directly the evidence supports this chain; separate evidence raises it"
                   >
                     {Math.round(conf * 100)}% sure
                   </span>

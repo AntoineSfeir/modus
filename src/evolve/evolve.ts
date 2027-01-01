@@ -4,9 +4,10 @@
  *
  *   1. Candidates are PROPOSED (statistical miner here, LLM proposer in
  *      propose.ts) — proposers have no authority over truth.
- *   2. Each candidate is SCORED empirically on the held-out eval set.
- *   3. A candidate is ACCEPTED only if it strictly increases correct answers
- *      without adding spurious ones; the single best candidate is activated
+ *   2. Each candidate is SCORED empirically on the training questions. Test
+ *      questions are never read here, not even their goals.
+ *   3. A candidate is ACCEPTED only if it passes the gate (benchmark.ts): by
+ *      default, more correct answers and no spurious ones. The single best candidate is activated
  *      per generation, then everything is rescored against the new baseline.
  *   4. Every decision is RECORDED in rule lineage: scores, generation, shape.
  *
@@ -16,7 +17,8 @@
 import { Chainer } from "../reason/chainer.js";
 import type { Store } from "../db.js";
 import type { EvalQuestion, Rule } from "../types.js";
-import { benchmark, improves, type BenchmarkResult } from "./benchmark.js";
+import { beats, benchmark, improves, type BenchmarkResult, type Gate } from "./benchmark.js";
+import { TypeSystem } from "../reason/types.js";
 import { mineCandidates, signature, type CandidateRule, type GroundAtoms } from "./mine.js";
 
 export interface GenerationReport {
@@ -64,14 +66,28 @@ function deductiveClosure(store: Store, active: Rule[], relations: string[]): Gr
   return { byRelation };
 }
 
+/**
+ * Rules are stored by name, and a proposer may reuse the name of a different
+ * rule. Suffix it rather than overwrite that rule and inherit its lineage.
+ */
+function unusedName(store: Store, name: string): string {
+  const taken = new Set(store.allRules().map((r) => r.name));
+  if (!taken.has(name)) return name;
+  let n = 2;
+  while (taken.has(`${name}#${n}`)) n++;
+  return `${name}#${n}`;
+}
+
 export function evolve(
   store: Store,
-  opts: { maxGenerations?: number; proposer?: (known: Set<string>) => CandidateRule[] } = {},
+  opts: { maxGenerations?: number; gate?: Gate; proposer?: (known: Set<string>) => CandidateRule[] } = {},
 ): EvolveReport {
   const maxGenerations = opts.maxGenerations ?? 10;
-  const questions: EvalQuestion[] = store.evalQuestions();
+  const gate = opts.gate ?? "strict";
+  const questions: EvalQuestion[] = store.evalQuestions("train");
+  const types = TypeSystem.of(store);
   if (questions.length === 0) {
-    throw new Error("No eval questions loaded. Run load-evals first — evolution needs a fitness function.");
+    throw new Error("No training questions loaded. Run load-evals first — evolution needs a fitness function.");
   }
 
   const generations: GenerationReport[] = [];
@@ -88,8 +104,10 @@ export function evolve(
     const targets = [...new Set(questions.map((q) => q.goal.relation))];
     const vocab = relationVocabulary(store, active);
     const candidates = opts.proposer
-      ? opts.proposer(known)
-      : mineCandidates(vocab, targets, known, deductiveClosure(store, active, vocab));
+      ? opts.proposer(known).filter(
+            (c) => !known.has(signature(c.head, c.body)) && types.ruleFits(c),
+          )
+      : mineCandidates(vocab, targets, known, deductiveClosure(store, active, vocab), types);
 
     let best: { candidate: CandidateRule; result: BenchmarkResult } | null = null;
     const nearMisses: { candidate: CandidateRule; result: BenchmarkResult }[] = [];
@@ -101,17 +119,13 @@ export function evolve(
         head: candidate.head,
         body: candidate.body,
         confidence: candidate.confidence,
-        origin: "mined",
+        origin: candidate.origin,
         status: "active",
         createdAt: "",
       };
       const result = benchmark(store, questions, [...active, trial]);
-      if (improves(result, baseline)) {
-        if (
-          best === null ||
-          result.correct > best.result.correct ||
-          (result.correct === best.result.correct && result.spurious < best.result.spurious)
-        ) {
+      if (improves(result, baseline, gate)) {
+        if (best === null || beats(result, best.result, gate)) {
           best = { candidate, result };
         }
       } else if (result.correct > baseline.correct) {
@@ -122,11 +136,11 @@ export function evolve(
     // Archive interesting failures (gained coverage but paid in wrong answers).
     for (const miss of nearMisses.slice(0, 5)) {
       const id = store.insertRule({
-        name: miss.candidate.name,
+        name: unusedName(store, miss.candidate.name),
         head: miss.candidate.head,
         body: miss.candidate.body,
         confidence: miss.candidate.confidence,
-        origin: "mined",
+        origin: miss.candidate.origin,
         status: "rejected",
       });
       store.recordLineage(id, "proposed", { generation: gen, shape: miss.candidate.shape });
@@ -136,23 +150,25 @@ export function evolve(
         spurious: miss.result.spurious,
         baselineCorrect: baseline.correct,
         baselineSpurious: baseline.spurious,
-        reason: "added spurious answers",
+        gate,
+        reason: gate === "strict" ? "added spurious answers" : "too many spurious answers for what it gained",
       });
     }
 
     let afterAccept: BenchmarkResult | null = null;
     if (best) {
       const id = store.insertRule({
-        name: best.candidate.name,
+        name: unusedName(store, best.candidate.name),
         head: best.candidate.head,
         body: best.candidate.body,
         confidence: best.candidate.confidence,
-        origin: "mined",
+        origin: best.candidate.origin,
         status: "active",
       });
       store.recordLineage(id, "proposed", { generation: gen, shape: best.candidate.shape });
       store.recordLineage(id, "validated", {
         generation: gen,
+        gate,
         correct: best.result.correct,
         spurious: best.result.spurious,
         baselineCorrect: baseline.correct,

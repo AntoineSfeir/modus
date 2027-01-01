@@ -1,0 +1,18 @@
+{
+  "name": "gazette",
+  "description": "local news items about companies, the people who work for them, and the towns they are run from",
+  "relations": [
+    { "name": "works_for", "subject": ["person"], "object": ["company"], "description": "a person is or was employed by a company, with the dates" },
+    { "name": "owned_by", "subject": ["company"], "object": ["company"], "description": "a company is or was owned by another company, with the dates" },
+    { "name": "based_in", "subject": ["company"], "object": ["town"], "description": "a company has or had its head office in a town, with the dates" },
+    { "name": "in_province", "subject": ["town"], "object": ["province"], "description": "a town is in a province" },
+    { "name": "mentored_by", "subject": ["person"], "object": ["person"], "description": "a person (subject) was taught or mentored by another person (object)" },
+    { "name": "company_province", "subject": ["company"], "object": ["province"], "description": "the province of a company's head office", "derived": true },
+    { "name": "owner_province", "subject": ["company"], "object": ["province"], "description": "the province of a company's owner", "derived": true },
+    { "name": "employer_owner", "subject": ["person"], "object": ["company"], "description": "the owner of a person's employer", "derived": true },
+    { "name": "employer_province", "subject": ["person"], "object": ["province"], "description": "the province of a person's employer", "derived": true },
+    { "name": "employer_owner_province", "subject": ["person"], "object": ["province"], "description": "the province of the owner of a person's employer", "derived": true },
+    { "name": "mentor_employer", "subject": ["person"], "object": ["company"], "description": "the employer of a person's mentor", "derived": true },
+    { "name": "mentor_province", "subject": ["person"], "object": ["province"], "description": "the province of a mentor's employer", "derived": true }
+  ]
+}

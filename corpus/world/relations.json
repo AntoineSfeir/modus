@@ -1,0 +1,18 @@
+{
+  "formed_in": "P740",
+  "born_in": "P19",
+  "citizen_of": "P27",
+  "country": "P17",
+  "capital": "P36",
+  "continent": "P30",
+  "currency": "P38",
+  "founded_by": "P112",
+  "headquarters_in": "P159",
+  "owned_by": "P127",
+  "record_label": "P264",
+  "occupation": "P106",
+  "architect": "P84",
+  "located_in": "P131",
+  "author": "P50",
+  "population": "P1082"
+}

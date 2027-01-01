@@ -1,0 +1,5794 @@
+{
+ "extractor": "claude-opus-5-6",
+ "docs": {
+  "corpus/invented/docs/item-001.md": [
+   {
+    "subject": "Pell Shipping",
+    "relation": "owned_by",
+    "object": "Harrow Foundry",
+    "evidence_quote": "Harrow Foundry completed its purchase of Pell Shipping on 2 April 2011 and has owned it since.",
+    "confidence": 1.0,
+    "valid_from": "2011-04-02",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-003.md": [
+   {
+    "subject": "Odette Lindqvist",
+    "relation": "works_for",
+    "object": "Lowell Mills",
+    "evidence_quote": "Odette Lindqvist joined Lowell Mills on 7 November 2008 and left on 8 May 2014.",
+    "confidence": 1.0,
+    "valid_from": "2008-11-07",
+    "valid_to": "2014-05-08"
+   },
+   {
+    "subject": "Pell Glassworks",
+    "relation": "based_in",
+    "object": "Halmouth",
+    "evidence_quote": "On 11 January 2008 Pell Glassworks opened its present headquarters in Halmouth.",
+    "confidence": 1.0,
+    "valid_from": "2008-01-11",
+    "valid_to": null
+   },
+   {
+    "subject": "Maren Dimas",
+    "relation": "works_for",
+    "object": "Cinder Instruments",
+    "evidence_quote": "Maren Dimas joined Cinder Instruments on 14 December 2024 and is still there.",
+    "confidence": 1.0,
+    "valid_from": "2024-12-14",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-004.md": [
+   {
+    "subject": "Callum Farrow",
+    "relation": "works_for",
+    "object": "Varden Textiles",
+    "evidence_quote": "Callum Farrow has worked for Varden Textiles since 14 January 2022.",
+    "confidence": 1.0,
+    "valid_from": "2022-01-14",
+    "valid_to": null
+   },
+   {
+    "subject": "Dora Moss",
+    "relation": "works_for",
+    "object": "Orrery Mills",
+    "evidence_quote": "Dora Moss joined Orrery Mills on 29 August 2013 and is still there.",
+    "confidence": 1.0,
+    "valid_from": "2013-08-29",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-005.md": [
+   {
+    "subject": "Dora Thorne",
+    "relation": "mentored_by",
+    "object": "Brigid Thorne",
+    "evidence_quote": "Brigid Thorne took on Dora Thorne as a protégé years ago",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Anselm Karim",
+    "relation": "works_for",
+    "object": "Harrow Glassworks",
+    "evidence_quote": "Harrow Glassworks hired Anselm Karim on 6 August 2013, and Anselm has stayed ever since.",
+    "confidence": 1.0,
+    "valid_from": "2013-08-06",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-006.md": [
+   {
+    "subject": "Dora Vasko",
+    "relation": "works_for",
+    "object": "Blackmere Glassworks",
+    "evidence_quote": "Dora Vasko joined Blackmere Glassworks on 17 November 2008 and is still there.",
+    "confidence": 1.0,
+    "valid_from": "2008-11-17",
+    "valid_to": null
+   },
+   {
+    "subject": "Callum Hallam",
+    "relation": "works_for",
+    "object": "Orrery Instruments",
+    "evidence_quote": "Callum Hallam was on the staff of Orrery Instruments. Hallam started there on 19 March 2017 and handed in the keys on 12 April 2023.",
+    "confidence": 1.0,
+    "valid_from": "2017-03-19",
+    "valid_to": "2023-04-12"
+   },
+   {
+    "subject": "Tobias Moss",
+    "relation": "mentored_by",
+    "object": "Callum Thorne",
+    "evidence_quote": "Tobias Moss was mentored by Callum Thorne.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-007.md": [
+   {
+    "subject": "Odette Lindqvist",
+    "relation": "mentored_by",
+    "object": "Piet Okereke",
+    "evidence_quote": "Odette Lindqvist was mentored by Piet Okereke.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Kelstow",
+    "relation": "in_province",
+    "object": "Ostrava Reach",
+    "evidence_quote": "Kelstow lies in Ostrava Reach",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-008.md": [
+   {
+    "subject": "Blackmere Shipping",
+    "relation": "based_in",
+    "object": "Ashholt",
+    "evidence_quote": "On 16 January 2015 Blackmere Shipping opened its present headquarters in Ashholt.",
+    "confidence": 1.0,
+    "valid_from": "2015-01-16",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-011.md": [
+   {
+    "subject": "Sanna Moss",
+    "relation": "works_for",
+    "object": "Harrow Instruments",
+    "evidence_quote": "Sanna Moss has worked for Harrow Instruments since 18 December 2010.",
+    "confidence": 1.0,
+    "valid_from": "2010-12-18",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-012.md": [
+   {
+    "subject": "Varden Textiles",
+    "relation": "owned_by",
+    "object": "Sorrel Foundry",
+    "evidence_quote": "Varden Textiles has been a wholly owned subsidiary of Sorrel Foundry since 23 May 2009.",
+    "confidence": 1.0,
+    "valid_from": "2009-05-23",
+    "valid_to": null
+   },
+   {
+    "subject": "Callum Farrow",
+    "relation": "mentored_by",
+    "object": "Anselm Okereke",
+    "evidence_quote": "Asked who taught them the trade, Callum Farrow named Anselm Okereke without hesitating.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-013.md": [
+   {
+    "subject": "Leopold Thorne",
+    "relation": "works_for",
+    "object": "Sorrel Shipping",
+    "evidence_quote": "Leopold Thorne was on the staff of Sorrel Shipping. Thorne started there on 5 October 2011 and handed in the keys on 18 July 2018.",
+    "confidence": 1.0,
+    "valid_from": "2011-10-05",
+    "valid_to": "2018-07-18"
+   },
+   {
+    "subject": "Brigid Dimas",
+    "relation": "mentored_by",
+    "object": "Maren Moss",
+    "evidence_quote": "Brigid Dimas was mentored by Maren Moss.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-015.md": [
+   {
+    "subject": "Callum Thorne",
+    "relation": "mentored_by",
+    "object": "Odette Okereke",
+    "evidence_quote": "Odette Okereke took on Callum Thorne as a protégé years ago",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-016.md": [
+   {
+    "subject": "Brigid Thorne",
+    "relation": "mentored_by",
+    "object": "Tobias Achterberg",
+    "evidence_quote": "Brigid Thorne was mentored by Tobias Achterberg.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Piet Karim",
+    "relation": "works_for",
+    "object": "Varden Shipping",
+    "evidence_quote": "Piet Karim joined Varden Shipping on 8 September 2023 and is still there.",
+    "confidence": 1.0,
+    "valid_from": "2023-09-08",
+    "valid_to": null
+   },
+   {
+    "subject": "Sanna Vasko",
+    "relation": "works_for",
+    "object": "Orrery Glassworks",
+    "evidence_quote": "Sanna Vasko joined Orrery Glassworks on 23 April 2009 and is still there.",
+    "confidence": 1.0,
+    "valid_from": "2009-04-23",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-017.md": [
+   {
+    "subject": "Brigid Lindqvist",
+    "relation": "mentored_by",
+    "object": "Sanna Okereke",
+    "evidence_quote": "Brigid Lindqvist was mentored by Sanna Okereke.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Blackmere Instruments",
+    "relation": "owned_by",
+    "object": "Sorrel Foundry",
+    "evidence_quote": "Blackmere Instruments belonged to Sorrel Foundry from 27 November 2008 to 1 October 2011.",
+    "confidence": 1.0,
+    "valid_from": "2008-11-27",
+    "valid_to": "2011-10-01"
+   },
+   {
+    "subject": "Leopold Karim",
+    "relation": "works_for",
+    "object": "Quillon Mills",
+    "evidence_quote": "Leopold Karim joined Quillon Mills on 7 June 2017 and left on 28 April 2022.",
+    "confidence": 1.0,
+    "valid_from": "2017-06-07",
+    "valid_to": "2022-04-28"
+   }
+  ],
+  "corpus/invented/docs/item-018.md": [
+   {
+    "subject": "Anselm Moss",
+    "relation": "mentored_by",
+    "object": "Maren Thorne",
+    "evidence_quote": "Anselm Moss credits an early apprenticeship under Maren Thorne for a lifelong eye for detail.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Tamsin Textiles",
+    "relation": "based_in",
+    "object": "Marstow",
+    "evidence_quote": "Old letterheads show Tamsin Textiles headquartered in Marstow; the lease ran from 30 May 2009 to 27 June 2012.",
+    "confidence": 1.0,
+    "valid_from": "2009-05-30",
+    "valid_to": "2012-06-27"
+   }
+  ],
+  "corpus/invented/docs/item-020.md": [
+   {
+    "subject": "Callum Lindqvist",
+    "relation": "works_for",
+    "object": "Tamsin Mills",
+    "evidence_quote": "Callum Lindqvist worked for Tamsin Mills from 23 February 2011 to 25 September 2015.",
+    "confidence": 1.0,
+    "valid_from": "2011-02-23",
+    "valid_to": "2015-09-25"
+   },
+   {
+    "subject": "Ines Vasko",
+    "relation": "works_for",
+    "object": "Lowell Textiles",
+    "evidence_quote": "Ines Vasko worked for Lowell Textiles from 16 April 2016 to 17 July 2022.",
+    "confidence": 1.0,
+    "valid_from": "2016-04-16",
+    "valid_to": "2022-07-17"
+   },
+   {
+    "subject": "Odette Dimas",
+    "relation": "works_for",
+    "object": "Cinder Instruments",
+    "evidence_quote": "Cinder Instruments hired Odette Dimas on 1 March 2024, and Odette has stayed ever since.",
+    "confidence": 1.0,
+    "valid_from": "2024-03-01",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-021.md": [
+   {
+    "subject": "Ines Thorne",
+    "relation": "works_for",
+    "object": "Cinder Textiles",
+    "evidence_quote": "Cinder Textiles hired Ines Thorne on 18 May 2022, and Ines has stayed ever since.",
+    "confidence": 1.0,
+    "valid_from": "2022-05-18",
+    "valid_to": null
+   },
+   {
+    "subject": "Varden Shipping",
+    "relation": "based_in",
+    "object": "Torbridge",
+    "evidence_quote": "On 16 September 2008 Varden Shipping opened its present headquarters in Torbridge.",
+    "confidence": 1.0,
+    "valid_from": "2008-09-16",
+    "valid_to": null
+   },
+   {
+    "subject": "Dora Thorne",
+    "relation": "works_for",
+    "object": "Varden Shipping",
+    "evidence_quote": "Dora Thorne joined Varden Shipping on 23 July 2017 and is still there.",
+    "confidence": 1.0,
+    "valid_from": "2017-07-23",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-022.md": [
+   {
+    "subject": "Piet Vasko",
+    "relation": "mentored_by",
+    "object": "Odette Achterberg",
+    "evidence_quote": "Asked who taught them the trade, Piet Vasko named Odette Achterberg without hesitating.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-023.md": [
+   {
+    "subject": "Pell Shipping",
+    "relation": "based_in",
+    "object": "Torholt",
+    "evidence_quote": "On 3 August 2014 Pell Shipping opened its present headquarters in Torholt.",
+    "confidence": 1.0,
+    "valid_from": "2014-08-03",
+    "valid_to": null
+   },
+   {
+    "subject": "Brigid Dimas",
+    "relation": "works_for",
+    "object": "Varden Foundry",
+    "evidence_quote": "Brigid Dimas joined Varden Foundry on 12 June 2008 and is still there.",
+    "confidence": 1.0,
+    "valid_from": "2008-06-12",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-026.md": [
+   {
+    "subject": "Ines Moss",
+    "relation": "mentored_by",
+    "object": "Rufus Lindqvist",
+    "evidence_quote": "Rufus Lindqvist took on Ines Moss as a protégé years ago",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Varden Mills",
+    "relation": "owned_by",
+    "object": "Quillon Mills",
+    "evidence_quote": "Varden Mills belonged to Quillon Mills from 29 October 2010 to 1 December 2015.",
+    "confidence": 1.0,
+    "valid_from": "2010-10-29",
+    "valid_to": "2015-12-01"
+   }
+  ],
+  "corpus/invented/docs/item-029.md": [
+   {
+    "subject": "Quillon Foundry",
+    "relation": "owned_by",
+    "object": "Blackmere Instruments",
+    "evidence_quote": "Quillon Foundry has been a wholly owned subsidiary of Blackmere Instruments since 6 June 2009.",
+    "confidence": 1.0,
+    "valid_from": "2009-06-06",
+    "valid_to": null
+   },
+   {
+    "subject": "Marholt",
+    "relation": "in_province",
+    "object": "Lower Venn",
+    "evidence_quote": "Marholt, in Lower Venn, recorded its wettest spring in a decade.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Blackmere Instruments",
+    "relation": "based_in",
+    "object": "Kelstow",
+    "evidence_quote": "Blackmere Instruments kept its head office in Kelstow from 24 March 2019 until 24 March 2023.",
+    "confidence": 1.0,
+    "valid_from": "2019-03-24",
+    "valid_to": "2023-03-24"
+   }
+  ],
+  "corpus/invented/docs/item-030.md": [
+   {
+    "subject": "Blackmere Mills",
+    "relation": "based_in",
+    "object": "Penwick",
+    "evidence_quote": "On 3 May 2010 Blackmere Mills opened its present headquarters in Penwick.",
+    "confidence": 1.0,
+    "valid_from": "2010-05-03",
+    "valid_to": null
+   },
+   {
+    "subject": "Dora Dimas",
+    "relation": "works_for",
+    "object": "Orrery Textiles",
+    "evidence_quote": "Orrery Textiles hired Dora Dimas on 4 February 2022, and Dora has stayed ever since.",
+    "confidence": 1.0,
+    "valid_from": "2022-02-04",
+    "valid_to": null
+   },
+   {
+    "subject": "Leopold Okereke",
+    "relation": "works_for",
+    "object": "Pell Foundry",
+    "evidence_quote": "Leopold Okereke joined Pell Foundry on 30 November 2010 and is still there.",
+    "confidence": 1.0,
+    "valid_from": "2010-11-30",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-031.md": [
+   {
+    "subject": "Odette Karim",
+    "relation": "works_for",
+    "object": "Lowell Textiles",
+    "evidence_quote": "Lowell Textiles hired Odette Karim on 19 December 2008, and Odette has stayed ever since.",
+    "confidence": 1.0,
+    "valid_from": "2008-12-19",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-032.md": [
+   {
+    "subject": "Maren Hallam",
+    "relation": "works_for",
+    "object": "Blackmere Shipping",
+    "evidence_quote": "Maren Hallam has worked for Blackmere Shipping since 10 August 2023.",
+    "confidence": 1.0,
+    "valid_from": "2023-08-10",
+    "valid_to": null
+   },
+   {
+    "subject": "Dunbridge",
+    "relation": "in_province",
+    "object": "Lower Venn",
+    "evidence_quote": "Dunbridge, in Lower Venn, recorded its wettest spring in a decade.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-033.md": [
+   {
+    "subject": "Tobias Hallam",
+    "relation": "mentored_by",
+    "object": "Callum Vasko",
+    "evidence_quote": "Tobias Hallam was mentored by Callum Vasko.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-034.md": [
+   {
+    "subject": "Tamsin Foundry",
+    "relation": "based_in",
+    "object": "Kelholt",
+    "evidence_quote": "On 4 July 2013 Tamsin Foundry opened its present headquarters in Kelholt.",
+    "confidence": 1.0,
+    "valid_from": "2013-07-04",
+    "valid_to": null
+   },
+   {
+    "subject": "Tobias Okereke",
+    "relation": "mentored_by",
+    "object": "Rufus Vasko",
+    "evidence_quote": "Asked who taught them the trade, Tobias Okereke named Rufus Vasko without hesitating.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-035.md": [
+   {
+    "subject": "Sorrel Foundry",
+    "relation": "based_in",
+    "object": "Ashstow",
+    "evidence_quote": "Old letterheads show Sorrel Foundry headquartered in Ashstow; the lease ran from 21 August 2017 to 19 November 2021.",
+    "confidence": 1.0,
+    "valid_from": "2017-08-21",
+    "valid_to": "2021-11-19"
+   }
+  ],
+  "corpus/invented/docs/item-036.md": [
+   {
+    "subject": "Sanna Lindqvist",
+    "relation": "works_for",
+    "object": "Harrow Shipping",
+    "evidence_quote": "Sanna Lindqvist joined Harrow Shipping on 14 August 2010 and left on 12 August 2017.",
+    "confidence": 1.0,
+    "valid_from": "2010-08-14",
+    "valid_to": "2017-08-12"
+   },
+   {
+    "subject": "Rufus Moss",
+    "relation": "mentored_by",
+    "object": "Leopold Okereke",
+    "evidence_quote": "Asked who taught them the trade, Rufus Moss named Leopold Okereke without hesitating.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Dora Moss",
+    "relation": "works_for",
+    "object": "Sorrel Mills",
+    "evidence_quote": "Payroll records place Dora Moss at Sorrel Mills between 6 January 2009 and 28 August 2013.",
+    "confidence": 1.0,
+    "valid_from": "2009-01-06",
+    "valid_to": "2013-08-28"
+   }
+  ],
+  "corpus/invented/docs/item-038.md": [
+   {
+    "subject": "Rufus Karim",
+    "relation": "mentored_by",
+    "object": "Maren Achterberg",
+    "evidence_quote": "Maren Achterberg took on Rufus Karim as a protégé years ago",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-039.md": [
+   {
+    "subject": "Maren Moss",
+    "relation": "works_for",
+    "object": "Orrery Glassworks",
+    "evidence_quote": "Maren Moss joined Orrery Glassworks on 3 December 2021 and is still there.",
+    "confidence": 1.0,
+    "valid_from": "2021-12-03",
+    "valid_to": null
+   },
+   {
+    "subject": "Dora Karim",
+    "relation": "mentored_by",
+    "object": "Rufus Vasko",
+    "evidence_quote": "Asked who taught them the trade, Dora Karim named Rufus Vasko without hesitating.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Leopold Achterberg",
+    "relation": "works_for",
+    "object": "Pell Instruments",
+    "evidence_quote": "Payroll records place Leopold Achterberg at Pell Instruments between 30 January 2011 and 6 February 2015.",
+    "confidence": 1.0,
+    "valid_from": "2011-01-30",
+    "valid_to": "2015-02-06"
+   }
+  ],
+  "corpus/invented/docs/item-040.md": [
+   {
+    "subject": "Ines Achterberg",
+    "relation": "works_for",
+    "object": "Cinder Mills",
+    "evidence_quote": "Ines Achterberg joined Cinder Mills on 30 May 2010 and left on 12 December 2014.",
+    "confidence": 1.0,
+    "valid_from": "2010-05-30",
+    "valid_to": "2014-12-12"
+   }
+  ],
+  "corpus/invented/docs/item-041.md": [
+   {
+    "subject": "Maren Dimas",
+    "relation": "mentored_by",
+    "object": "Tobias Karim",
+    "evidence_quote": "Maren Dimas was mentored by Tobias Karim.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-043.md": [
+   {
+    "subject": "Tobias Lindqvist",
+    "relation": "works_for",
+    "object": "Cinder Instruments",
+    "evidence_quote": "Payroll records place Tobias Lindqvist at Cinder Instruments between 7 December 2011 and 9 October 2014.",
+    "confidence": 1.0,
+    "valid_from": "2011-12-07",
+    "valid_to": "2014-10-09"
+   }
+  ],
+  "corpus/invented/docs/item-045.md": [
+   {
+    "subject": "Tamsin Instruments",
+    "relation": "owned_by",
+    "object": "Varden Glassworks",
+    "evidence_quote": "Since 24 May 2014, Tamsin Instruments has belonged to Varden Glassworks.",
+    "confidence": 1.0,
+    "valid_from": "2014-05-24",
+    "valid_to": null
+   },
+   {
+    "subject": "Sanna Lindqvist",
+    "relation": "works_for",
+    "object": "Orrery Mills",
+    "evidence_quote": "Sanna Lindqvist has worked for Orrery Mills since 26 November 2022.",
+    "confidence": 1.0,
+    "valid_from": "2022-11-26",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-047.md": [
+   {
+    "subject": "Tobias Achterberg",
+    "relation": "works_for",
+    "object": "Lowell Foundry",
+    "evidence_quote": "Lowell Foundry hired Tobias Achterberg on 14 April 2015, and Tobias has stayed ever since.",
+    "confidence": 1.0,
+    "valid_from": "2015-04-14",
+    "valid_to": null
+   },
+   {
+    "subject": "Brigid Hallam",
+    "relation": "works_for",
+    "object": "Sorrel Glassworks",
+    "evidence_quote": "Brigid Hallam joined Sorrel Glassworks on 10 March 2016 and is still there.",
+    "confidence": 1.0,
+    "valid_from": "2016-03-10",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-049.md": [
+   {
+    "subject": "Maren Hallam",
+    "relation": "mentored_by",
+    "object": "Piet Karim",
+    "evidence_quote": "Maren Hallam credits an early apprenticeship under Piet Karim for a lifelong eye for detail.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Ines Dimas",
+    "relation": "works_for",
+    "object": "Orrery Glassworks",
+    "evidence_quote": "Ines Dimas joined Orrery Glassworks on 8 July 2019 and is still there.",
+    "confidence": 1.0,
+    "valid_from": "2019-07-08",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-052.md": [
+   {
+    "subject": "Varden Textiles",
+    "relation": "based_in",
+    "object": "Dunbridge",
+    "evidence_quote": "Varden Textiles has had its head office in Dunbridge since 19 December 2010.",
+    "confidence": 1.0,
+    "valid_from": "2010-12-19",
+    "valid_to": null
+   },
+   {
+    "subject": "Odette Farrow",
+    "relation": "works_for",
+    "object": "Orrery Mills",
+    "evidence_quote": "Odette Farrow worked for Orrery Mills from 13 January 2008 to 23 December 2012.",
+    "confidence": 1.0,
+    "valid_from": "2008-01-13",
+    "valid_to": "2012-12-23"
+   }
+  ],
+  "corpus/invented/docs/item-053.md": [
+   {
+    "subject": "Tobias Achterberg",
+    "relation": "works_for",
+    "object": "Cinder Foundry",
+    "evidence_quote": "Payroll records place Tobias Achterberg at Cinder Foundry between 18 November 2011 and 13 April 2015.",
+    "confidence": 1.0,
+    "valid_from": "2011-11-18",
+    "valid_to": "2015-04-13"
+   }
+  ],
+  "corpus/invented/docs/item-054.md": [
+   {
+    "subject": "Sorrel Glassworks",
+    "relation": "based_in",
+    "object": "Marwick",
+    "evidence_quote": "On 3 July 2008 Sorrel Glassworks opened its present headquarters in Marwick.",
+    "confidence": 1.0,
+    "valid_from": "2008-07-03",
+    "valid_to": null
+   },
+   {
+    "subject": "Lowell Foundry",
+    "relation": "based_in",
+    "object": "Kelholt",
+    "evidence_quote": "Lowell Foundry kept its head office in Kelholt from 25 September 2015 until 2 May 2022.",
+    "confidence": 1.0,
+    "valid_from": "2015-09-25",
+    "valid_to": "2022-05-02"
+   }
+  ],
+  "corpus/invented/docs/item-055.md": [
+   {
+    "subject": "Varden Glassworks",
+    "relation": "based_in",
+    "object": "Dunwick",
+    "evidence_quote": "Between 11 September 2010 and 18 July 2017, Varden Glassworks was run from Dunwick.",
+    "confidence": 1.0,
+    "valid_from": "2010-09-11",
+    "valid_to": "2017-07-18"
+   },
+   {
+    "subject": "Blackmere Instruments",
+    "relation": "based_in",
+    "object": "Kelholt",
+    "evidence_quote": "Old letterheads show Blackmere Instruments headquartered in Kelholt; the lease ran from 18 May 2014 to 23 March 2019.",
+    "confidence": 1.0,
+    "valid_from": "2014-05-18",
+    "valid_to": "2019-03-23"
+   },
+   {
+    "subject": "Rufus Thorne",
+    "relation": "works_for",
+    "object": "Lowell Shipping",
+    "evidence_quote": "Payroll records place Rufus Thorne at Lowell Shipping between 6 July 2019 and 7 April 2023.",
+    "confidence": 1.0,
+    "valid_from": "2019-07-06",
+    "valid_to": "2023-04-07"
+   }
+  ],
+  "corpus/invented/docs/item-058.md": [
+   {
+    "subject": "Harrow Glassworks",
+    "relation": "owned_by",
+    "object": "Orrery Mills",
+    "evidence_quote": "Orrery Mills completed its purchase of Harrow Glassworks on 6 June 2016 and has owned it since.",
+    "confidence": 1.0,
+    "valid_from": "2016-06-06",
+    "valid_to": null
+   },
+   {
+    "subject": "Tobias Vasko",
+    "relation": "works_for",
+    "object": "Orrery Shipping",
+    "evidence_quote": "Tobias Vasko joined Orrery Shipping on 24 May 2008 and left on 17 July 2010.",
+    "confidence": 1.0,
+    "valid_from": "2008-05-24",
+    "valid_to": "2010-07-17"
+   },
+   {
+    "subject": "Cinder Mills",
+    "relation": "owned_by",
+    "object": "Sorrel Foundry",
+    "evidence_quote": "Cinder Mills belonged to Sorrel Foundry from 26 September 2014 to 12 November 2019.",
+    "confidence": 1.0,
+    "valid_from": "2014-09-26",
+    "valid_to": "2019-11-12"
+   }
+  ],
+  "corpus/invented/docs/item-059.md": [
+   {
+    "subject": "Callum Moss",
+    "relation": "works_for",
+    "object": "Tamsin Foundry",
+    "evidence_quote": "Callum Moss joined Tamsin Foundry on 17 May 2010 and left on 14 January 2015.",
+    "confidence": 1.0,
+    "valid_from": "2010-05-17",
+    "valid_to": "2015-01-14"
+   },
+   {
+    "subject": "Rufus Karim",
+    "relation": "works_for",
+    "object": "Harrow Shipping",
+    "evidence_quote": "Rufus Karim was on the staff of Harrow Shipping. Karim started there on 15 July 2008 and handed in the keys on 5 March 2014.",
+    "confidence": 1.0,
+    "valid_from": "2008-07-15",
+    "valid_to": "2014-03-05"
+   }
+  ],
+  "corpus/invented/docs/item-060.md": [
+   {
+    "subject": "Dora Karim",
+    "relation": "works_for",
+    "object": "Blackmere Textiles",
+    "evidence_quote": "Dora Karim has worked for Blackmere Textiles since 17 June 2021.",
+    "confidence": 1.0,
+    "valid_from": "2021-06-17",
+    "valid_to": null
+   },
+   {
+    "subject": "Varden Shipping",
+    "relation": "owned_by",
+    "object": "Tamsin Mills",
+    "evidence_quote": "For a spell, 27 July 2014 to 22 February 2021, Varden Shipping was a subsidiary of Tamsin Mills.",
+    "confidence": 1.0,
+    "valid_from": "2014-07-27",
+    "valid_to": "2021-02-22"
+   },
+   {
+    "subject": "Tobias Hallam",
+    "relation": "works_for",
+    "object": "Pell Glassworks",
+    "evidence_quote": "Pell Glassworks hired Tobias Hallam on 21 February 2010, and Tobias has stayed ever since.",
+    "confidence": 1.0,
+    "valid_from": "2010-02-21",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-061.md": [
+   {
+    "subject": "Brigid Vasko",
+    "relation": "works_for",
+    "object": "Tamsin Instruments",
+    "evidence_quote": "Tamsin Instruments hired Brigid Vasko on 18 November 2013, and Brigid has stayed ever since.",
+    "confidence": 1.0,
+    "valid_from": "2013-11-18",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-062.md": [
+   {
+    "subject": "Anselm Achterberg",
+    "relation": "works_for",
+    "object": "Blackmere Textiles",
+    "evidence_quote": "Anselm Achterberg has worked for Blackmere Textiles since 7 July 2015.",
+    "confidence": 1.0,
+    "valid_from": "2015-07-07",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-063.md": [
+   {
+    "subject": "Sanna Hallam",
+    "relation": "works_for",
+    "object": "Cinder Glassworks",
+    "evidence_quote": "Sanna Hallam worked for Cinder Glassworks from 21 November 2019 to 4 January 2023.",
+    "confidence": 1.0,
+    "valid_from": "2019-11-21",
+    "valid_to": "2023-01-04"
+   }
+  ],
+  "corpus/invented/docs/item-064.md": [
+   {
+    "subject": "Piet Lindqvist",
+    "relation": "works_for",
+    "object": "Orrery Textiles",
+    "evidence_quote": "Piet Lindqvist has worked for Orrery Textiles since 31 March 2008.",
+    "confidence": 1.0,
+    "valid_from": "2008-03-31",
+    "valid_to": null
+   },
+   {
+    "subject": "Piet Okereke",
+    "relation": "mentored_by",
+    "object": "Leopold Okereke",
+    "evidence_quote": "Leopold Okereke took on Piet Okereke as a protégé years ago",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-066.md": [
+   {
+    "subject": "Dunmouth",
+    "relation": "in_province",
+    "object": "Carrowmark",
+    "evidence_quote": "Dunmouth, in Carrowmark, recorded its wettest spring in a decade.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Sanna Hallam",
+    "relation": "works_for",
+    "object": "Cinder Foundry",
+    "evidence_quote": "Sanna Hallam joined Cinder Foundry on 12 December 2011 and left on 10 April 2014.",
+    "confidence": 1.0,
+    "valid_from": "2011-12-12",
+    "valid_to": "2014-04-10"
+   }
+  ],
+  "corpus/invented/docs/item-067.md": [
+   {
+    "subject": "Wexmouth",
+    "relation": "in_province",
+    "object": "Brannock",
+    "evidence_quote": "The provincial council of Brannock confirmed new lighting for the market square in Wexmouth, one of its towns.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Varden Mills",
+    "relation": "owned_by",
+    "object": "Blackmere Glassworks",
+    "evidence_quote": "Varden Mills belonged to Blackmere Glassworks from 2 December 2015 to 31 August 2019.",
+    "confidence": 1.0,
+    "valid_from": "2015-12-02",
+    "valid_to": "2019-08-31"
+   }
+  ],
+  "corpus/invented/docs/item-068.md": [
+   {
+    "subject": "Dora Karim",
+    "relation": "works_for",
+    "object": "Harrow Foundry",
+    "evidence_quote": "Dora Karim was on the staff of Harrow Foundry. Karim started there on 26 September 2009 and handed in the keys on 29 September 2013.",
+    "confidence": 1.0,
+    "valid_from": "2009-09-26",
+    "valid_to": "2013-09-29"
+   },
+   {
+    "subject": "Marwick",
+    "relation": "in_province",
+    "object": "Upper Thessaly Vale",
+    "evidence_quote": "Marwick lies in Upper Thessaly Vale",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Callum Dimas",
+    "relation": "mentored_by",
+    "object": "Leopold Okereke",
+    "evidence_quote": "Asked who taught them the trade, Callum Dimas named Leopold Okereke without hesitating.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-071.md": [
+   {
+    "subject": "Orrery Mills",
+    "relation": "based_in",
+    "object": "Marwick",
+    "evidence_quote": "Between 10 December 2013 and 25 January 2020, Orrery Mills was run from Marwick.",
+    "confidence": 1.0,
+    "valid_from": "2013-12-10",
+    "valid_to": "2020-01-25"
+   }
+  ],
+  "corpus/invented/docs/item-072.md": [
+   {
+    "subject": "Sorrel Mills",
+    "relation": "owned_by",
+    "object": "Pell Instruments",
+    "evidence_quote": "Since 29 November 2011, Sorrel Mills has belonged to Pell Instruments.",
+    "confidence": 1.0,
+    "valid_from": "2011-11-29",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-073.md": [
+   {
+    "subject": "Tobias Farrow",
+    "relation": "works_for",
+    "object": "Pell Instruments",
+    "evidence_quote": "Payroll records place Tobias Farrow at Pell Instruments between 21 November 2008 and 21 June 2011.",
+    "confidence": 1.0,
+    "valid_from": "2008-11-21",
+    "valid_to": "2011-06-21"
+   }
+  ],
+  "corpus/invented/docs/item-074.md": [
+   {
+    "subject": "Callum Moss",
+    "relation": "works_for",
+    "object": "Harrow Shipping",
+    "evidence_quote": "Harrow Shipping hired Callum Moss on 7 August 2023, and Callum has stayed ever since.",
+    "confidence": 1.0,
+    "valid_from": "2023-08-07",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-075.md": [
+   {
+    "subject": "Piet Lindqvist",
+    "relation": "mentored_by",
+    "object": "Callum Okereke",
+    "evidence_quote": "Piet Lindqvist was mentored by Callum Okereke.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-077.md": [
+   {
+    "subject": "Harrow Shipping",
+    "relation": "based_in",
+    "object": "Ashstow",
+    "evidence_quote": "Harrow Shipping kept its head office in Ashstow from 8 December 2008 until 19 November 2013.",
+    "confidence": 1.0,
+    "valid_from": "2008-12-08",
+    "valid_to": "2013-11-19"
+   }
+  ],
+  "corpus/invented/docs/item-078.md": [
+   {
+    "subject": "Rufus Dimas",
+    "relation": "works_for",
+    "object": "Sorrel Foundry",
+    "evidence_quote": "Sorrel Foundry hired Rufus Dimas on 11 November 2008, and Rufus has stayed ever since.",
+    "confidence": 1.0,
+    "valid_from": "2008-11-11",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-080.md": [
+   {
+    "subject": "Orrery Textiles",
+    "relation": "based_in",
+    "object": "Penwick",
+    "evidence_quote": "Orrery Textiles has been run from Penwick ever since 25 April 2018.",
+    "confidence": 1.0,
+    "valid_from": "2018-04-25",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-081.md": [
+   {
+    "subject": "Dora Karim",
+    "relation": "works_for",
+    "object": "Varden Textiles",
+    "evidence_quote": "Dora Karim was on the staff of Varden Textiles. Karim started there on 4 June 2017 and handed in the keys on 4 July 2020.",
+    "confidence": 1.0,
+    "valid_from": "2017-06-04",
+    "valid_to": "2020-07-04"
+   }
+  ],
+  "corpus/invented/docs/item-082.md": [
+   {
+    "subject": "Tamsin Shipping",
+    "relation": "based_in",
+    "object": "Torholt",
+    "evidence_quote": "Tamsin Shipping has had its head office in Torholt since 9 September 2021.",
+    "confidence": 1.0,
+    "valid_from": "2021-09-09",
+    "valid_to": null
+   },
+   {
+    "subject": "Halstow",
+    "relation": "in_province",
+    "object": "Ostrava Reach",
+    "evidence_quote": "Halstow lies in Ostrava Reach",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-083.md": [
+   {
+    "subject": "Dunstow",
+    "relation": "in_province",
+    "object": "The Saltings",
+    "evidence_quote": "Dunstow, in The Saltings, recorded its wettest spring in a decade.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Dora Okereke",
+    "relation": "works_for",
+    "object": "Varden Glassworks",
+    "evidence_quote": "Varden Glassworks hired Dora Okereke on 14 May 2017, and Dora has stayed ever since.",
+    "confidence": 1.0,
+    "valid_from": "2017-05-14",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-084.md": [
+   {
+    "subject": "Halbridge",
+    "relation": "in_province",
+    "object": "Carrowmark",
+    "evidence_quote": "Halbridge, in Carrowmark, recorded its wettest spring in a decade.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Odette Dimas",
+    "relation": "works_for",
+    "object": "Blackmere Textiles",
+    "evidence_quote": "Payroll records place Odette Dimas at Blackmere Textiles between 20 August 2016 and 17 July 2019.",
+    "confidence": 1.0,
+    "valid_from": "2016-08-20",
+    "valid_to": "2019-07-17"
+   },
+   {
+    "subject": "Pell Glassworks",
+    "relation": "owned_by",
+    "object": "Cinder Textiles",
+    "evidence_quote": "Cinder Textiles completed its purchase of Pell Glassworks on 23 February 2009 and has owned it since.",
+    "confidence": 1.0,
+    "valid_from": "2009-02-23",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-085.md": [
+   {
+    "subject": "Piet Farrow",
+    "relation": "works_for",
+    "object": "Tamsin Textiles",
+    "evidence_quote": "Piet Farrow was on the staff of Tamsin Textiles. Farrow started there on 16 October 2010 and handed in the keys on 26 September 2015.",
+    "confidence": 1.0,
+    "valid_from": "2010-10-16",
+    "valid_to": "2015-09-26"
+   }
+  ],
+  "corpus/invented/docs/item-086.md": [
+   {
+    "subject": "Leopold Karim",
+    "relation": "works_for",
+    "object": "Varden Mills",
+    "evidence_quote": "Leopold Karim joined Varden Mills on 29 April 2022 and is still there.",
+    "confidence": 1.0,
+    "valid_from": "2022-04-29",
+    "valid_to": null
+   },
+   {
+    "subject": "Maren Achterberg",
+    "relation": "works_for",
+    "object": "Cinder Mills",
+    "evidence_quote": "Maren Achterberg was on the staff of Cinder Mills. Achterberg started there on 28 October 2011 and handed in the keys on 3 December 2018.",
+    "confidence": 1.0,
+    "valid_from": "2011-10-28",
+    "valid_to": "2018-12-03"
+   }
+  ],
+  "corpus/invented/docs/item-088.md": [
+   {
+    "subject": "Callum Thorne",
+    "relation": "works_for",
+    "object": "Orrery Foundry",
+    "evidence_quote": "Callum Thorne worked for Orrery Foundry from 29 October 2011 to 25 July 2014.",
+    "confidence": 1.0,
+    "valid_from": "2011-10-29",
+    "valid_to": "2014-07-25"
+   }
+  ],
+  "corpus/invented/docs/item-090.md": [
+   {
+    "subject": "Odette Achterberg",
+    "relation": "works_for",
+    "object": "Orrery Glassworks",
+    "evidence_quote": "Odette Achterberg joined Orrery Glassworks on 13 July 2016 and left on 27 December 2018.",
+    "confidence": 1.0,
+    "valid_from": "2016-07-13",
+    "valid_to": "2018-12-27"
+   }
+  ],
+  "corpus/invented/docs/item-092.md": [
+   {
+    "subject": "Ines Achterberg",
+    "relation": "works_for",
+    "object": "Harrow Glassworks",
+    "evidence_quote": "Ines Achterberg has worked for Harrow Glassworks since 22 October 2021.",
+    "confidence": 1.0,
+    "valid_from": "2021-10-22",
+    "valid_to": null
+   },
+   {
+    "subject": "Dora Okereke",
+    "relation": "works_for",
+    "object": "Sorrel Mills",
+    "evidence_quote": "Payroll records place Dora Okereke at Sorrel Mills between 21 August 2011 and 14 July 2016.",
+    "confidence": 1.0,
+    "valid_from": "2011-08-21",
+    "valid_to": "2016-07-14"
+   }
+  ],
+  "corpus/invented/docs/item-093.md": [
+   {
+    "subject": "Orrery Textiles",
+    "relation": "owned_by",
+    "object": "Varden Foundry",
+    "evidence_quote": "Varden Foundry completed its purchase of Orrery Textiles on 11 August 2011 and has owned it since.",
+    "confidence": 1.0,
+    "valid_from": "2011-08-11",
+    "valid_to": null
+   },
+   {
+    "subject": "Rufus Thorne",
+    "relation": "mentored_by",
+    "object": "Leopold Dimas",
+    "evidence_quote": "Asked who taught them the trade, Rufus Thorne named Leopold Dimas without hesitating.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Marstow",
+    "relation": "in_province",
+    "object": "Ostrava Reach",
+    "evidence_quote": "The provincial council of Ostrava Reach confirmed new lighting for the market square in Marstow, one of its towns.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-094.md": [
+   {
+    "subject": "Tamsin Foundry",
+    "relation": "based_in",
+    "object": "Wexbridge",
+    "evidence_quote": "Old letterheads show Tamsin Foundry headquartered in Wexbridge; the lease ran from 6 June 2010 to 3 July 2013.",
+    "confidence": 1.0,
+    "valid_from": "2010-06-06",
+    "valid_to": "2013-07-03"
+   },
+   {
+    "subject": "Ines Thorne",
+    "relation": "works_for",
+    "object": "Orrery Mills",
+    "evidence_quote": "Ines Thorne was on the staff of Orrery Mills. Thorne started there on 1 April 2016 and handed in the keys on 17 May 2022.",
+    "confidence": 1.0,
+    "valid_from": "2016-04-01",
+    "valid_to": "2022-05-17"
+   }
+  ],
+  "corpus/invented/docs/item-096.md": [
+   {
+    "subject": "Anselm Farrow",
+    "relation": "works_for",
+    "object": "Sorrel Mills",
+    "evidence_quote": "Anselm Farrow joined Sorrel Mills on 15 January 2012 and is still there.",
+    "confidence": 1.0,
+    "valid_from": "2012-01-15",
+    "valid_to": null
+   },
+   {
+    "subject": "Ashmouth",
+    "relation": "in_province",
+    "object": "The Saltings",
+    "evidence_quote": "The provincial council of The Saltings confirmed new lighting for the market square in Ashmouth, one of its towns.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Rufus Hallam",
+    "relation": "mentored_by",
+    "object": "Brigid Lindqvist",
+    "evidence_quote": "Asked who taught them the trade, Rufus Hallam named Brigid Lindqvist without hesitating.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-097.md": [
+   {
+    "subject": "Brigid Moss",
+    "relation": "mentored_by",
+    "object": "Sanna Okereke",
+    "evidence_quote": "Asked who taught them the trade, Brigid Moss named Sanna Okereke without hesitating.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Odette Achterberg",
+    "relation": "mentored_by",
+    "object": "Leopold Moss",
+    "evidence_quote": "Asked who taught them the trade, Odette Achterberg named Leopold Moss without hesitating.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-098.md": [
+   {
+    "subject": "Rufus Karim",
+    "relation": "works_for",
+    "object": "Harrow Mills",
+    "evidence_quote": "Payroll records place Rufus Karim at Harrow Mills between 11 July 2020 and 15 March 2023.",
+    "confidence": 1.0,
+    "valid_from": "2020-07-11",
+    "valid_to": "2023-03-15"
+   },
+   {
+    "subject": "Ines Dimas",
+    "relation": "works_for",
+    "object": "Pell Mills",
+    "evidence_quote": "Payroll records place Ines Dimas at Pell Mills between 27 March 2013 and 7 July 2019.",
+    "confidence": 1.0,
+    "valid_from": "2013-03-27",
+    "valid_to": "2019-07-07"
+   }
+  ],
+  "corpus/invented/docs/item-099.md": [
+   {
+    "subject": "Piet Moss",
+    "relation": "works_for",
+    "object": "Cinder Glassworks",
+    "evidence_quote": "Piet Moss has worked for Cinder Glassworks since 20 August 2011.",
+    "confidence": 1.0,
+    "valid_from": "2011-08-20",
+    "valid_to": null
+   },
+   {
+    "subject": "Leopold Hallam",
+    "relation": "works_for",
+    "object": "Pell Textiles",
+    "evidence_quote": "Leopold Hallam joined Pell Textiles on 13 October 2009 and left on 2 October 2014.",
+    "confidence": 1.0,
+    "valid_from": "2009-10-13",
+    "valid_to": "2014-10-02"
+   }
+  ],
+  "corpus/invented/docs/item-100.md": [
+   {
+    "subject": "Sanna Farrow",
+    "relation": "works_for",
+    "object": "Orrery Textiles",
+    "evidence_quote": "Sanna Farrow worked for Orrery Textiles from 13 March 2011 to 6 October 2016.",
+    "confidence": 1.0,
+    "valid_from": "2011-03-13",
+    "valid_to": "2016-10-06"
+   }
+  ],
+  "corpus/invented/docs/item-101.md": [
+   {
+    "subject": "Leopold Vasko",
+    "relation": "mentored_by",
+    "object": "Tobias Vasko",
+    "evidence_quote": "Asked who taught them the trade, Leopold Vasko named Tobias Vasko without hesitating.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Lowell Foundry",
+    "relation": "based_in",
+    "object": "Penmouth",
+    "evidence_quote": "Lowell Foundry kept its head office in Penmouth from 5 June 2011 until 24 September 2015.",
+    "confidence": 1.0,
+    "valid_from": "2011-06-05",
+    "valid_to": "2015-09-24"
+   }
+  ],
+  "corpus/invented/docs/item-102.md": [
+   {
+    "subject": "Ines Achterberg",
+    "relation": "mentored_by",
+    "object": "Sanna Moss",
+    "evidence_quote": "Asked who taught them the trade, Ines Achterberg named Sanna Moss without hesitating.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-103.md": [
+   {
+    "subject": "Odette Vasko",
+    "relation": "works_for",
+    "object": "Lowell Glassworks",
+    "evidence_quote": "Odette Vasko joined Lowell Glassworks on 18 August 2008 and left on 30 June 2011.",
+    "confidence": 1.0,
+    "valid_from": "2008-08-18",
+    "valid_to": "2011-06-30"
+   },
+   {
+    "subject": "Maren Vasko",
+    "relation": "works_for",
+    "object": "Sorrel Mills",
+    "evidence_quote": "Maren Vasko was on the staff of Sorrel Mills. Vasko started there on 12 April 2017 and handed in the keys on 4 May 2022.",
+    "confidence": 1.0,
+    "valid_from": "2017-04-12",
+    "valid_to": "2022-05-04"
+   }
+  ],
+  "corpus/invented/docs/item-106.md": [
+   {
+    "subject": "Orrery Shipping",
+    "relation": "owned_by",
+    "object": "Cinder Mills",
+    "evidence_quote": "Orrery Shipping belonged to Cinder Mills from 4 January 2008 to 26 April 2010.",
+    "confidence": 1.0,
+    "valid_from": "2008-01-04",
+    "valid_to": "2010-04-26"
+   },
+   {
+    "subject": "Rufus Hallam",
+    "relation": "works_for",
+    "object": "Blackmere Shipping",
+    "evidence_quote": "Payroll records place Rufus Hallam at Blackmere Shipping between 22 July 2011 and 19 June 2015.",
+    "confidence": 1.0,
+    "valid_from": "2011-07-22",
+    "valid_to": "2015-06-19"
+   }
+  ],
+  "corpus/invented/docs/item-107.md": [
+   {
+    "subject": "Tamsin Shipping",
+    "relation": "owned_by",
+    "object": "Pell Mills",
+    "evidence_quote": "Tamsin Shipping has been a wholly owned subsidiary of Pell Mills since 1 November 2010.",
+    "confidence": 1.0,
+    "valid_from": "2010-11-01",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-109.md": [
+   {
+    "subject": "Cinder Mills",
+    "relation": "owned_by",
+    "object": "Lowell Instruments",
+    "evidence_quote": "Cinder Mills belonged to Lowell Instruments from 25 January 2008 to 25 September 2014.",
+    "confidence": 1.0,
+    "valid_from": "2008-01-25",
+    "valid_to": "2014-09-25"
+   }
+  ],
+  "corpus/invented/docs/item-110.md": [
+   {
+    "subject": "Tamsin Foundry",
+    "relation": "owned_by",
+    "object": "Tamsin Mills",
+    "evidence_quote": "For a spell, 21 April 2008 to 22 April 2011, Tamsin Foundry was a subsidiary of Tamsin Mills.",
+    "confidence": 1.0,
+    "valid_from": "2008-04-21",
+    "valid_to": "2011-04-22"
+   },
+   {
+    "subject": "Lowell Foundry",
+    "relation": "owned_by",
+    "object": "Tamsin Mills",
+    "evidence_quote": "Lowell Foundry has been a wholly owned subsidiary of Tamsin Mills since 19 May 2010.",
+    "confidence": 1.0,
+    "valid_from": "2010-05-19",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-112.md": [
+   {
+    "subject": "Ines Hallam",
+    "relation": "works_for",
+    "object": "Blackmere Textiles",
+    "evidence_quote": "Ines Hallam has worked for Blackmere Textiles since 11 May 2013.",
+    "confidence": 1.0,
+    "valid_from": "2013-05-11",
+    "valid_to": null
+   },
+   {
+    "subject": "Rufus Hallam",
+    "relation": "works_for",
+    "object": "Cinder Shipping",
+    "evidence_quote": "Rufus Hallam joined Cinder Shipping on 8 July 2019 and left on 30 April 2023.",
+    "confidence": 1.0,
+    "valid_from": "2019-07-08",
+    "valid_to": "2023-04-30"
+   },
+   {
+    "subject": "Piet Hallam",
+    "relation": "mentored_by",
+    "object": "Leopold Thorne",
+    "evidence_quote": "Piet Hallam credits an early apprenticeship under Leopold Thorne for a lifelong eye for detail.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-113.md": [
+   {
+    "subject": "Anselm Hallam",
+    "relation": "works_for",
+    "object": "Cinder Shipping",
+    "evidence_quote": "Anselm Hallam joined Cinder Shipping on 1 July 2021 and is still there.",
+    "confidence": 1.0,
+    "valid_from": "2021-07-01",
+    "valid_to": null
+   },
+   {
+    "subject": "Orrery Shipping",
+    "relation": "owned_by",
+    "object": "Quillon Foundry",
+    "evidence_quote": "Orrery Shipping has been a wholly owned subsidiary of Quillon Foundry since 27 April 2010.",
+    "confidence": 1.0,
+    "valid_from": "2010-04-27",
+    "valid_to": null
+   },
+   {
+    "subject": "Cinder Textiles",
+    "relation": "based_in",
+    "object": "Marwick",
+    "evidence_quote": "On 4 July 2011 Cinder Textiles opened its present headquarters in Marwick.",
+    "confidence": 1.0,
+    "valid_from": "2011-07-04",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-114.md": [
+   {
+    "subject": "Tamsin Mills",
+    "relation": "based_in",
+    "object": "Ashmouth",
+    "evidence_quote": "Tamsin Mills has been run from Ashmouth ever since 16 October 2019.",
+    "confidence": 1.0,
+    "valid_from": "2019-10-16",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-115.md": [
+   {
+    "subject": "Rufus Vasko",
+    "relation": "works_for",
+    "object": "Varden Glassworks",
+    "evidence_quote": "Payroll records place Rufus Vasko at Varden Glassworks between 25 December 2015 and 3 May 2018.",
+    "confidence": 1.0,
+    "valid_from": "2015-12-25",
+    "valid_to": "2018-05-03"
+   },
+   {
+    "subject": "Harrow Glassworks",
+    "relation": "based_in",
+    "object": "Dunmouth",
+    "evidence_quote": "Harrow Glassworks has been run from Dunmouth ever since 22 December 2013.",
+    "confidence": 1.0,
+    "valid_from": "2013-12-22",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-116.md": [
+   {
+    "subject": "Sanna Thorne",
+    "relation": "works_for",
+    "object": "Orrery Mills",
+    "evidence_quote": "Sanna Thorne joined Orrery Mills on 1 February 2010 and is still there.",
+    "confidence": 1.0,
+    "valid_from": "2010-02-01",
+    "valid_to": null
+   },
+   {
+    "subject": "Odette Farrow",
+    "relation": "works_for",
+    "object": "Quillon Glassworks",
+    "evidence_quote": "Payroll records place Odette Farrow at Quillon Glassworks between 24 December 2012 and 22 August 2018.",
+    "confidence": 1.0,
+    "valid_from": "2012-12-24",
+    "valid_to": "2018-08-22"
+   },
+   {
+    "subject": "Pell Textiles",
+    "relation": "based_in",
+    "object": "Ashstow",
+    "evidence_quote": "Pell Textiles kept its head office in Ashstow from 18 December 2011 until 9 December 2018.",
+    "confidence": 1.0,
+    "valid_from": "2011-12-18",
+    "valid_to": "2018-12-09"
+   }
+  ],
+  "corpus/invented/docs/item-117.md": [
+   {
+    "subject": "Cinder Glassworks",
+    "relation": "based_in",
+    "object": "Marstow",
+    "evidence_quote": "On 11 January 2010 Cinder Glassworks opened its present headquarters in Marstow.",
+    "confidence": 1.0,
+    "valid_from": "2010-01-11",
+    "valid_to": null
+   },
+   {
+    "subject": "Pell Foundry",
+    "relation": "based_in",
+    "object": "Halwick",
+    "evidence_quote": "Pell Foundry has been run from Halwick ever since 25 December 2010.",
+    "confidence": 1.0,
+    "valid_from": "2010-12-25",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-119.md": [
+   {
+    "subject": "Sorrel Mills",
+    "relation": "based_in",
+    "object": "Torbridge",
+    "evidence_quote": "Between 26 April 2012 and 10 March 2018, Sorrel Mills was run from Torbridge.",
+    "confidence": 1.0,
+    "valid_from": "2012-04-26",
+    "valid_to": "2018-03-10"
+   }
+  ],
+  "corpus/invented/docs/item-120.md": [
+   {
+    "subject": "Piet Dimas",
+    "relation": "works_for",
+    "object": "Blackmere Textiles",
+    "evidence_quote": "Piet Dimas was on the staff of Blackmere Textiles. Dimas started there on 1 January 2015 and handed in the keys on 21 March 2021.",
+    "confidence": 1.0,
+    "valid_from": "2015-01-01",
+    "valid_to": "2021-03-21"
+   },
+   {
+    "subject": "Blackmere Instruments",
+    "relation": "owned_by",
+    "object": "Cinder Glassworks",
+    "evidence_quote": "For a spell, 2 October 2011 to 14 August 2016, Blackmere Instruments was a subsidiary of Cinder Glassworks.",
+    "confidence": 1.0,
+    "valid_from": "2011-10-02",
+    "valid_to": "2016-08-14"
+   }
+  ],
+  "corpus/invented/docs/item-121.md": [
+   {
+    "subject": "Dora Farrow",
+    "relation": "works_for",
+    "object": "Harrow Instruments",
+    "evidence_quote": "Harrow Instruments hired Dora Farrow on 21 January 2009, and Dora has stayed ever since.",
+    "confidence": 1.0,
+    "valid_from": "2009-01-21",
+    "valid_to": null
+   },
+   {
+    "subject": "Ines Okereke",
+    "relation": "works_for",
+    "object": "Sorrel Textiles",
+    "evidence_quote": "Ines Okereke has worked for Sorrel Textiles since 16 May 2014.",
+    "confidence": 1.0,
+    "valid_from": "2014-05-16",
+    "valid_to": null
+   },
+   {
+    "subject": "Leopold Vasko",
+    "relation": "works_for",
+    "object": "Harrow Mills",
+    "evidence_quote": "Payroll records place Leopold Vasko at Harrow Mills between 22 January 2016 and 30 April 2019.",
+    "confidence": 1.0,
+    "valid_from": "2016-01-22",
+    "valid_to": "2019-04-30"
+   }
+  ],
+  "corpus/invented/docs/item-122.md": [
+   {
+    "subject": "Varden Instruments",
+    "relation": "owned_by",
+    "object": "Sorrel Foundry",
+    "evidence_quote": "Varden Instruments has been a wholly owned subsidiary of Sorrel Foundry since 15 December 2008.",
+    "confidence": 1.0,
+    "valid_from": "2008-12-15",
+    "valid_to": null
+   },
+   {
+    "subject": "Penbridge",
+    "relation": "in_province",
+    "object": "Ostrava Reach",
+    "evidence_quote": "The provincial council of Ostrava Reach confirmed new lighting for the market square in Penbridge, one of its towns.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-123.md": [
+   {
+    "subject": "Pell Mills",
+    "relation": "owned_by",
+    "object": "Quillon Mills",
+    "evidence_quote": "Since 20 February 2011, Pell Mills has belonged to Quillon Mills.",
+    "confidence": 1.0,
+    "valid_from": "2011-02-20",
+    "valid_to": null
+   },
+   {
+    "subject": "Marbridge",
+    "relation": "in_province",
+    "object": "Lower Venn",
+    "evidence_quote": "Marbridge, in Lower Venn, recorded its wettest spring in a decade.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Anselm Karim",
+    "relation": "works_for",
+    "object": "Blackmere Shipping",
+    "evidence_quote": "Anselm Karim joined Blackmere Shipping on 22 April 2008 and left on 5 August 2013.",
+    "confidence": 1.0,
+    "valid_from": "2008-04-22",
+    "valid_to": "2013-08-05"
+   }
+  ],
+  "corpus/invented/docs/item-128.md": [
+   {
+    "subject": "Orrery Glassworks",
+    "relation": "owned_by",
+    "object": "Pell Mills",
+    "evidence_quote": "Since 31 May 2010, Orrery Glassworks has belonged to Pell Mills.",
+    "confidence": 1.0,
+    "valid_from": "2010-05-31",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-129.md": [
+   {
+    "subject": "Cinder Mills",
+    "relation": "owned_by",
+    "object": "Orrery Foundry",
+    "evidence_quote": "Orrery Foundry completed its purchase of Cinder Mills on 12 January 2023 and has owned it since.",
+    "confidence": 1.0,
+    "valid_from": "2023-01-12",
+    "valid_to": null
+   },
+   {
+    "subject": "Piet Achterberg",
+    "relation": "mentored_by",
+    "object": "Brigid Lindqvist",
+    "evidence_quote": "Asked who taught them the trade, Piet Achterberg named Brigid Lindqvist without hesitating.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-131.md": [
+   {
+    "subject": "Sanna Hallam",
+    "relation": "works_for",
+    "object": "Tamsin Mills",
+    "evidence_quote": "Sanna Hallam joined Tamsin Mills on 5 January 2023 and is still there.",
+    "confidence": 1.0,
+    "valid_from": "2023-01-05",
+    "valid_to": null
+   },
+   {
+    "subject": "Quillon Shipping",
+    "relation": "owned_by",
+    "object": "Lowell Instruments",
+    "evidence_quote": "Since 27 December 2012, Quillon Shipping has belonged to Lowell Instruments.",
+    "confidence": 1.0,
+    "valid_from": "2012-12-27",
+    "valid_to": null
+   },
+   {
+    "subject": "Anselm Vasko",
+    "relation": "works_for",
+    "object": "Orrery Textiles",
+    "evidence_quote": "Anselm Vasko has worked for Orrery Textiles since 13 July 2008.",
+    "confidence": 1.0,
+    "valid_from": "2008-07-13",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-132.md": [
+   {
+    "subject": "Dunwick",
+    "relation": "in_province",
+    "object": "The Saltings",
+    "evidence_quote": "Dunwick lies in The Saltings, a fact its residents rarely let visitors forget.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Harrow Shipping",
+    "relation": "owned_by",
+    "object": "Cinder Foundry",
+    "evidence_quote": "Since 15 July 2011, Harrow Shipping has belonged to Cinder Foundry.",
+    "confidence": 1.0,
+    "valid_from": "2011-07-15",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-133.md": [
+   {
+    "subject": "Maren Farrow",
+    "relation": "works_for",
+    "object": "Cinder Foundry",
+    "evidence_quote": "Maren Farrow joined Cinder Foundry on 11 April 2008 and is still there.",
+    "confidence": 1.0,
+    "valid_from": "2008-04-11",
+    "valid_to": null
+   },
+   {
+    "subject": "Tobias Karim",
+    "relation": "works_for",
+    "object": "Sorrel Glassworks",
+    "evidence_quote": "Tobias Karim worked for Sorrel Glassworks from 7 May 2008 to 9 October 2012.",
+    "confidence": 1.0,
+    "valid_from": "2008-05-07",
+    "valid_to": "2012-10-09"
+   }
+  ],
+  "corpus/invented/docs/item-135.md": [
+   {
+    "subject": "Odette Okereke",
+    "relation": "works_for",
+    "object": "Harrow Shipping",
+    "evidence_quote": "Odette Okereke joined Harrow Shipping on 18 December 2009 and left on 19 July 2015.",
+    "confidence": 1.0,
+    "valid_from": "2009-12-18",
+    "valid_to": "2015-07-19"
+   },
+   {
+    "subject": "Quillon Instruments",
+    "relation": "based_in",
+    "object": "Marbridge",
+    "evidence_quote": "Between 20 April 2013 and 27 January 2018, Quillon Instruments was run from Marbridge.",
+    "confidence": 1.0,
+    "valid_from": "2013-04-20",
+    "valid_to": "2018-01-27"
+   }
+  ],
+  "corpus/invented/docs/item-136.md": [
+   {
+    "subject": "Tamsin Mills",
+    "relation": "owned_by",
+    "object": "Cinder Glassworks",
+    "evidence_quote": "Tamsin Mills has been a wholly owned subsidiary of Cinder Glassworks since 21 May 2011.",
+    "confidence": 1.0,
+    "valid_from": "2011-05-21",
+    "valid_to": null
+   },
+   {
+    "subject": "Ines Okereke",
+    "relation": "mentored_by",
+    "object": "Sanna Lindqvist",
+    "evidence_quote": "Sanna Lindqvist took on Ines Okereke as a protégé years ago, and the two still speak every week.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-138.md": [
+   {
+    "subject": "Sanna Karim",
+    "relation": "works_for",
+    "object": "Quillon Mills",
+    "evidence_quote": "Sanna Karim worked for Quillon Mills from 16 June 2014 to 15 July 2020.",
+    "confidence": 1.0,
+    "valid_from": "2014-06-16",
+    "valid_to": "2020-07-15"
+   }
+  ],
+  "corpus/invented/docs/item-140.md": [
+   {
+    "subject": "Dora Lindqvist",
+    "relation": "works_for",
+    "object": "Tamsin Textiles",
+    "evidence_quote": "Dora Lindqvist was on the staff of Tamsin Textiles. Lindqvist started there on 13 January 2009 and handed in the keys on 20 September 2011.",
+    "confidence": 1.0,
+    "valid_from": "2009-01-13",
+    "valid_to": "2011-09-20"
+   },
+   {
+    "subject": "Cinder Instruments",
+    "relation": "owned_by",
+    "object": "Lowell Instruments",
+    "evidence_quote": "Cinder Instruments belonged to Lowell Instruments from 29 November 2010 to 17 December 2016.",
+    "confidence": 1.0,
+    "valid_from": "2010-11-29",
+    "valid_to": "2016-12-17"
+   },
+   {
+    "subject": "Anselm Lindqvist",
+    "relation": "works_for",
+    "object": "Harrow Glassworks",
+    "evidence_quote": "Anselm Lindqvist joined Harrow Glassworks on 30 June 2011 and left on 9 October 2017.",
+    "confidence": 1.0,
+    "valid_from": "2011-06-30",
+    "valid_to": "2017-10-09"
+   }
+  ],
+  "corpus/invented/docs/item-141.md": [
+   {
+    "subject": "Piet Thorne",
+    "relation": "works_for",
+    "object": "Orrery Glassworks",
+    "evidence_quote": "Orrery Glassworks hired Piet Thorne on 8 February 2009, and Piet has stayed ever since.",
+    "confidence": 1.0,
+    "valid_from": "2009-02-08",
+    "valid_to": null
+   },
+   {
+    "subject": "Ines Moss",
+    "relation": "works_for",
+    "object": "Sorrel Textiles",
+    "evidence_quote": "Ines Moss worked for Sorrel Textiles from 13 August 2009 to 15 August 2014.",
+    "confidence": 1.0,
+    "valid_from": "2009-08-13",
+    "valid_to": "2014-08-15"
+   }
+  ],
+  "corpus/invented/docs/item-142.md": [
+   {
+    "subject": "Dora Hallam",
+    "relation": "works_for",
+    "object": "Pell Glassworks",
+    "evidence_quote": "Dora Hallam has worked for Pell Glassworks since 3 April 2009.",
+    "confidence": 1.0,
+    "valid_from": "2009-04-03",
+    "valid_to": null
+   },
+   {
+    "subject": "Anselm Achterberg",
+    "relation": "works_for",
+    "object": "Sorrel Shipping",
+    "evidence_quote": "Anselm Achterberg was on the staff of Sorrel Shipping. Achterberg started there on 6 December 2009 and handed in the keys on 6 July 2015.",
+    "confidence": 1.0,
+    "valid_from": "2009-12-06",
+    "valid_to": "2015-07-06"
+   },
+   {
+    "subject": "Rufus Karim",
+    "relation": "works_for",
+    "object": "Sorrel Instruments",
+    "evidence_quote": "Sorrel Instruments hired Rufus Karim on 30 November 2024, and Rufus has stayed ever since.",
+    "confidence": 1.0,
+    "valid_from": "2024-11-30",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-143.md": [
+   {
+    "subject": "Pell Mills",
+    "relation": "based_in",
+    "object": "Marbridge",
+    "evidence_quote": "Pell Mills has had its head office in Marbridge since 10 October 2017.",
+    "confidence": 1.0,
+    "valid_from": "2017-10-10",
+    "valid_to": null
+   },
+   {
+    "subject": "Ines Dimas",
+    "relation": "works_for",
+    "object": "Lowell Instruments",
+    "evidence_quote": "Ines Dimas worked for Lowell Instruments from 6 June 2009 to 20 July 2012.",
+    "confidence": 1.0,
+    "valid_from": "2009-06-06",
+    "valid_to": "2012-07-20"
+   },
+   {
+    "subject": "Piet Okereke",
+    "relation": "works_for",
+    "object": "Tamsin Mills",
+    "evidence_quote": "Piet Okereke joined Tamsin Mills on 2 October 2011 and left on 28 January 2015.",
+    "confidence": 1.0,
+    "valid_from": "2011-10-02",
+    "valid_to": "2015-01-28"
+   }
+  ],
+  "corpus/invented/docs/item-144.md": [
+   {
+    "subject": "Sorrel Mills",
+    "relation": "based_in",
+    "object": "Kelholt",
+    "evidence_quote": "Sorrel Mills has had its head office in Kelholt since 11 March 2018.",
+    "confidence": 1.0,
+    "valid_from": "2018-03-11",
+    "valid_to": null
+   },
+   {
+    "subject": "Halmouth",
+    "relation": "in_province",
+    "object": "Lower Venn",
+    "evidence_quote": "The provincial council of Lower Venn confirmed new lighting for the market square in Halmouth, one of its towns.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Odette Moss",
+    "relation": "mentored_by",
+    "object": "Maren Okereke",
+    "evidence_quote": "Odette Moss credits an early apprenticeship under Maren Okereke for a lifelong eye for detail.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-145.md": [
+   {
+    "subject": "Tamsin Mills",
+    "relation": "owned_by",
+    "object": "Cinder Foundry",
+    "evidence_quote": "For a spell, 11 June 2009 to 20 May 2011, Tamsin Mills was a subsidiary of Cinder Foundry.",
+    "confidence": 1.0,
+    "valid_from": "2009-06-11",
+    "valid_to": "2011-05-20"
+   }
+  ],
+  "corpus/invented/docs/item-146.md": [
+   {
+    "subject": "Quillon Textiles",
+    "relation": "based_in",
+    "object": "Wexwick",
+    "evidence_quote": "Quillon Textiles has had its head office in Wexwick since 16 July 2011.",
+    "confidence": 1.0,
+    "valid_from": "2011-07-16",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-150.md": [
+   {
+    "subject": "Marmouth",
+    "relation": "in_province",
+    "object": "Brannock",
+    "evidence_quote": "Marmouth, in Brannock, recorded its wettest spring in a decade.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Wexwick",
+    "relation": "in_province",
+    "object": "Lower Venn",
+    "evidence_quote": "The provincial council of Lower Venn confirmed new lighting for the market square in Wexwick, one of its towns.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Maren Okereke",
+    "relation": "mentored_by",
+    "object": "Rufus Lindqvist",
+    "evidence_quote": "Maren Okereke credits an early apprenticeship under Rufus Lindqvist for a lifelong eye for detail.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-151.md": [
+   {
+    "subject": "Harrow Glassworks",
+    "relation": "based_in",
+    "object": "Dunbridge",
+    "evidence_quote": "Harrow Glassworks kept its head office in Dunbridge from 12 June 2009 until 21 December 2013.",
+    "confidence": 1.0,
+    "valid_from": "2009-06-12",
+    "valid_to": "2013-12-21"
+   },
+   {
+    "subject": "Lowell Glassworks",
+    "relation": "based_in",
+    "object": "Torstow",
+    "evidence_quote": "On 15 July 2010 Lowell Glassworks opened its present headquarters in Torstow.",
+    "confidence": 1.0,
+    "valid_from": "2010-07-15",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-152.md": [
+   {
+    "subject": "Orrery Shipping",
+    "relation": "based_in",
+    "object": "Dunmouth",
+    "evidence_quote": "Orrery Shipping kept its head office in Dunmouth from 15 March 2009 until 25 November 2011.",
+    "confidence": 1.0,
+    "valid_from": "2009-03-15",
+    "valid_to": "2011-11-25"
+   }
+  ],
+  "corpus/invented/docs/item-153.md": [
+   {
+    "subject": "Tobias Okereke",
+    "relation": "works_for",
+    "object": "Blackmere Shipping",
+    "evidence_quote": "Tobias Okereke has worked for Blackmere Shipping since 30 June 2009.",
+    "confidence": 1.0,
+    "valid_from": "2009-06-30",
+    "valid_to": null
+   },
+   {
+    "subject": "Brigid Hallam",
+    "relation": "mentored_by",
+    "object": "Maren Farrow",
+    "evidence_quote": "Brigid Hallam credits an early apprenticeship under Maren Farrow for a lifelong eye for detail.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Leopold Vasko",
+    "relation": "works_for",
+    "object": "Blackmere Glassworks",
+    "evidence_quote": "Leopold Vasko worked for Blackmere Glassworks from 1 May 2019 to 16 August 2023.",
+    "confidence": 1.0,
+    "valid_from": "2019-05-01",
+    "valid_to": "2023-08-16"
+   }
+  ],
+  "corpus/invented/docs/item-155.md": [
+   {
+    "subject": "Orrery Foundry",
+    "relation": "based_in",
+    "object": "Penwick",
+    "evidence_quote": "On 12 March 2011 Orrery Foundry opened its present headquarters in Penwick.",
+    "confidence": 1.0,
+    "valid_from": "2011-03-12",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-157.md": [
+   {
+    "subject": "Callum Dimas",
+    "relation": "works_for",
+    "object": "Lowell Instruments",
+    "evidence_quote": "Payroll records place Callum Dimas at Lowell Instruments between 16 July 2014 and 8 May 2020.",
+    "confidence": 1.0,
+    "valid_from": "2014-07-16",
+    "valid_to": "2020-05-08"
+   }
+  ],
+  "corpus/invented/docs/item-158.md": [
+   {
+    "subject": "Piet Okereke",
+    "relation": "works_for",
+    "object": "Quillon Glassworks",
+    "evidence_quote": "Piet Okereke was on the staff of Quillon Glassworks. Okereke started there on 15 January 2016 and handed in the keys on 26 July 2020.",
+    "confidence": 1.0,
+    "valid_from": "2016-01-15",
+    "valid_to": "2020-07-26"
+   },
+   {
+    "subject": "Torholt",
+    "relation": "in_province",
+    "object": "The Saltings",
+    "evidence_quote": "The provincial council of The Saltings confirmed new lighting for the market square in Torholt, one of its towns.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Sorrel Foundry",
+    "relation": "based_in",
+    "object": "Dunholt",
+    "evidence_quote": "Sorrel Foundry kept its head office in Dunholt from 29 September 2010 until 20 August 2017.",
+    "confidence": 1.0,
+    "valid_from": "2010-09-29",
+    "valid_to": "2017-08-20"
+   }
+  ],
+  "corpus/invented/docs/item-159.md": [
+   {
+    "subject": "Wexstow",
+    "relation": "in_province",
+    "object": "The Saltings",
+    "evidence_quote": "Wexstow, in The Saltings, recorded its wettest spring in a decade.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Callum Achterberg",
+    "relation": "works_for",
+    "object": "Sorrel Textiles",
+    "evidence_quote": "Callum Achterberg joined Sorrel Textiles on 6 February 2009 and is still there.",
+    "confidence": 1.0,
+    "valid_from": "2009-02-06",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-160.md": [
+   {
+    "subject": "Anselm Dimas",
+    "relation": "works_for",
+    "object": "Harrow Foundry",
+    "evidence_quote": "Anselm Dimas joined Harrow Foundry on 16 March 2011 and left on 26 May 2013.",
+    "confidence": 1.0,
+    "valid_from": "2011-03-16",
+    "valid_to": "2013-05-26"
+   },
+   {
+    "subject": "Tobias Vasko",
+    "relation": "works_for",
+    "object": "Lowell Mills",
+    "evidence_quote": "Payroll records place Tobias Vasko at Lowell Mills between 2 July 2019 and 30 December 2021.",
+    "confidence": 1.0,
+    "valid_from": "2019-07-02",
+    "valid_to": "2021-12-30"
+   }
+  ],
+  "corpus/invented/docs/item-162.md": [
+   {
+    "subject": "Anselm Hallam",
+    "relation": "works_for",
+    "object": "Harrow Glassworks",
+    "evidence_quote": "Anselm Hallam worked for Harrow Glassworks from 26 March 2011 to 3 June 2015.",
+    "confidence": 1.0,
+    "valid_from": "2011-03-26",
+    "valid_to": "2015-06-03"
+   },
+   {
+    "subject": "Odette Dimas",
+    "relation": "mentored_by",
+    "object": "Callum Dimas",
+    "evidence_quote": "Asked who taught them the trade, Odette Dimas named Callum Dimas without hesitating.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Anselm Moss",
+    "relation": "works_for",
+    "object": "Orrery Textiles",
+    "evidence_quote": "Anselm Moss has worked for Orrery Textiles since 10 April 2008.",
+    "confidence": 1.0,
+    "valid_from": "2008-04-10",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-164.md": [
+   {
+    "subject": "Lowell Shipping",
+    "relation": "based_in",
+    "object": "Torholt",
+    "evidence_quote": "On 20 March 2011 Lowell Shipping opened its present headquarters in Torholt.",
+    "confidence": 1.0,
+    "valid_from": "2011-03-20",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-166.md": [
+   {
+    "subject": "Leopold Karim",
+    "relation": "works_for",
+    "object": "Varden Foundry",
+    "evidence_quote": "Leopold Karim was on the staff of Varden Foundry. Karim started there on 8 May 2010 and handed in the keys on 6 June 2017.",
+    "confidence": 1.0,
+    "valid_from": "2010-05-08",
+    "valid_to": "2017-06-06"
+   },
+   {
+    "subject": "Callum Thorne",
+    "relation": "works_for",
+    "object": "Sorrel Foundry",
+    "evidence_quote": "Payroll records place Callum Thorne at Sorrel Foundry between 21 March 2020 and 9 December 2022.",
+    "confidence": 1.0,
+    "valid_from": "2020-03-21",
+    "valid_to": "2022-12-09"
+   }
+  ],
+  "corpus/invented/docs/item-167.md": [
+   {
+    "subject": "Ines Farrow",
+    "relation": "works_for",
+    "object": "Cinder Foundry",
+    "evidence_quote": "Ines Farrow worked for Cinder Foundry from 23 March 2012 to 26 October 2014.",
+    "confidence": 1.0,
+    "valid_from": "2012-03-23",
+    "valid_to": "2014-10-26"
+   }
+  ],
+  "corpus/invented/docs/item-169.md": [
+   {
+    "subject": "Callum Thorne",
+    "relation": "works_for",
+    "object": "Pell Mills",
+    "evidence_quote": "Callum Thorne has worked for Pell Mills since 10 December 2022.",
+    "confidence": 1.0,
+    "valid_from": "2022-12-10",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-170.md": [
+   {
+    "subject": "Odette Hallam",
+    "relation": "works_for",
+    "object": "Lowell Glassworks",
+    "evidence_quote": "Payroll records place Odette Hallam at Lowell Glassworks between 3 July 2011 and 2 August 2015.",
+    "confidence": 1.0,
+    "valid_from": "2011-07-03",
+    "valid_to": "2015-08-02"
+   },
+   {
+    "subject": "Brigid Farrow",
+    "relation": "works_for",
+    "object": "Quillon Shipping",
+    "evidence_quote": "Payroll records place Brigid Farrow at Quillon Shipping between 17 September 2008 and 5 June 2015.",
+    "confidence": 1.0,
+    "valid_from": "2008-09-17",
+    "valid_to": "2015-06-05"
+   }
+  ],
+  "corpus/invented/docs/item-171.md": [
+   {
+    "subject": "Piet Hallam",
+    "relation": "works_for",
+    "object": "Orrery Glassworks",
+    "evidence_quote": "Piet Hallam joined Orrery Glassworks on 8 June 2016 and is still there.",
+    "confidence": 1.0,
+    "valid_from": "2016-06-08",
+    "valid_to": null
+   },
+   {
+    "subject": "Brigid Farrow",
+    "relation": "works_for",
+    "object": "Cinder Foundry",
+    "evidence_quote": "Brigid Farrow worked for Cinder Foundry from 16 July 2020 to 18 March 2023.",
+    "confidence": 1.0,
+    "valid_from": "2020-07-16",
+    "valid_to": "2023-03-18"
+   }
+  ],
+  "corpus/invented/docs/item-172.md": [
+   {
+    "subject": "Sanna Okereke",
+    "relation": "works_for",
+    "object": "Lowell Instruments",
+    "evidence_quote": "Payroll records place Sanna Okereke at Lowell Instruments between 23 December 2011 and 25 January 2015.",
+    "confidence": 1.0,
+    "valid_from": "2011-12-23",
+    "valid_to": "2015-01-25"
+   },
+   {
+    "subject": "Orrery Instruments",
+    "relation": "based_in",
+    "object": "Dunwick",
+    "evidence_quote": "On 25 October 2014 Orrery Instruments opened its present headquarters in Dunwick.",
+    "confidence": 1.0,
+    "valid_from": "2014-10-25",
+    "valid_to": null
+   },
+   {
+    "subject": "Ines Thorne",
+    "relation": "works_for",
+    "object": "Varden Shipping",
+    "evidence_quote": "Payroll records place Ines Thorne at Varden Shipping between 9 August 2011 and 22 June 2015.",
+    "confidence": 1.0,
+    "valid_from": "2011-08-09",
+    "valid_to": "2015-06-22"
+   }
+  ],
+  "corpus/invented/docs/item-174.md": [
+   {
+    "subject": "Rufus Okereke",
+    "relation": "works_for",
+    "object": "Varden Textiles",
+    "evidence_quote": "Varden Textiles hired Rufus Okereke on 27 May 2021, and Rufus has stayed ever since.",
+    "confidence": 1.0,
+    "valid_from": "2021-05-27",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-175.md": [
+   {
+    "subject": "Harrow Textiles",
+    "relation": "based_in",
+    "object": "Marwick",
+    "evidence_quote": "Harrow Textiles has been run from Marwick ever since 19 June 2008.",
+    "confidence": 1.0,
+    "valid_from": "2008-06-19",
+    "valid_to": null
+   },
+   {
+    "subject": "Torstow",
+    "relation": "in_province",
+    "object": "Brannock",
+    "evidence_quote": "Torstow lies in Brannock, a fact its residents rarely let visitors forget.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-176.md": [
+   {
+    "subject": "Leopold Moss",
+    "relation": "mentored_by",
+    "object": "Brigid Farrow",
+    "evidence_quote": "Asked who taught them the trade, Leopold Moss named Brigid Farrow without hesitating.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-177.md": [
+   {
+    "subject": "Callum Lindqvist",
+    "relation": "works_for",
+    "object": "Harrow Instruments",
+    "evidence_quote": "Callum Lindqvist joined Harrow Instruments on 13 May 2019 and is still there.",
+    "confidence": 1.0,
+    "valid_from": "2019-05-13",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-178.md": [
+   {
+    "subject": "Piet Karim",
+    "relation": "mentored_by",
+    "object": "Odette Achterberg",
+    "evidence_quote": "Odette Achterberg took on Piet Karim as a protégé years ago",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Brigid Achterberg",
+    "relation": "mentored_by",
+    "object": "Odette Okereke",
+    "evidence_quote": "Brigid Achterberg credits an early apprenticeship under Odette Okereke",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-179.md": [
+   {
+    "subject": "Orrery Instruments",
+    "relation": "based_in",
+    "object": "Torholt",
+    "evidence_quote": "Between 26 December 2008 and 24 October 2014, Orrery Instruments was run from Torholt.",
+    "confidence": 1.0,
+    "valid_from": "2008-12-26",
+    "valid_to": "2014-10-24"
+   },
+   {
+    "subject": "Tobias Dimas",
+    "relation": "works_for",
+    "object": "Sorrel Foundry",
+    "evidence_quote": "Sorrel Foundry hired Tobias Dimas on 25 September 2010, and Tobias has stayed ever since.",
+    "confidence": 1.0,
+    "valid_from": "2010-09-25",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-182.md": [
+   {
+    "subject": "Harrow Foundry",
+    "relation": "based_in",
+    "object": "Ashholt",
+    "evidence_quote": "Harrow Foundry has had its head office in Ashholt since 21 November 2013.",
+    "confidence": 1.0,
+    "valid_from": "2013-11-21",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-183.md": [
+   {
+    "subject": "Odette Thorne",
+    "relation": "mentored_by",
+    "object": "Tobias Dimas",
+    "evidence_quote": "Odette Thorne credits an early apprenticeship under Tobias Dimas",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-184.md": [
+   {
+    "subject": "Sanna Karim",
+    "relation": "works_for",
+    "object": "Sorrel Foundry",
+    "evidence_quote": "Sanna Karim has worked for Sorrel Foundry since 16 July 2020.",
+    "confidence": 1.0,
+    "valid_from": "2020-07-16",
+    "valid_to": null
+   },
+   {
+    "subject": "Blackmere Shipping",
+    "relation": "based_in",
+    "object": "Ashbridge",
+    "evidence_quote": "Between 1 December 2010 and 15 January 2015, Blackmere Shipping was run from Ashbridge.",
+    "confidence": 1.0,
+    "valid_from": "2010-12-01",
+    "valid_to": "2015-01-15"
+   }
+  ],
+  "corpus/invented/docs/item-185.md": [
+   {
+    "subject": "Pell Shipping",
+    "relation": "based_in",
+    "object": "Marstow",
+    "evidence_quote": "Between 17 July 2010 and 2 August 2014, Pell Shipping was run from Marstow.",
+    "confidence": 1.0,
+    "valid_from": "2010-07-17",
+    "valid_to": "2014-08-02"
+   }
+  ],
+  "corpus/invented/docs/item-186.md": [
+   {
+    "subject": "Piet Dimas",
+    "relation": "works_for",
+    "object": "Pell Instruments",
+    "evidence_quote": "Piet Dimas has worked for Pell Instruments since 22 March 2021.",
+    "confidence": 1.0,
+    "valid_from": "2021-03-22",
+    "valid_to": null
+   },
+   {
+    "subject": "Wexbridge",
+    "relation": "in_province",
+    "object": "The Saltings",
+    "evidence_quote": "Wexbridge, in The Saltings",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-189.md": [
+   {
+    "subject": "Tobias Thorne",
+    "relation": "works_for",
+    "object": "Harrow Glassworks",
+    "evidence_quote": "Harrow Glassworks hired Tobias Thorne on 12 November 2022, and Tobias has stayed ever since.",
+    "confidence": 1.0,
+    "valid_from": "2022-11-12",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-192.md": [
+   {
+    "subject": "Orrery Shipping",
+    "relation": "based_in",
+    "object": "Torstow",
+    "evidence_quote": "On 26 November 2011 Orrery Shipping opened its present headquarters in Torstow.",
+    "confidence": 1.0,
+    "valid_from": "2011-11-26",
+    "valid_to": null
+   },
+   {
+    "subject": "Dora Achterberg",
+    "relation": "works_for",
+    "object": "Tamsin Shipping",
+    "evidence_quote": "Payroll records place Dora Achterberg at Tamsin Shipping between 3 February 2012 and 10 July 2018.",
+    "confidence": 1.0,
+    "valid_from": "2012-02-03",
+    "valid_to": "2018-07-10"
+   },
+   {
+    "subject": "Harrow Instruments",
+    "relation": "based_in",
+    "object": "Wexwick",
+    "evidence_quote": "Between 22 February 2008 and 12 March 2012, Harrow Instruments was run from Wexwick.",
+    "confidence": 1.0,
+    "valid_from": "2008-02-22",
+    "valid_to": "2012-03-12"
+   }
+  ],
+  "corpus/invented/docs/item-193.md": [
+   {
+    "subject": "Piet Dimas",
+    "relation": "works_for",
+    "object": "Cinder Textiles",
+    "evidence_quote": "Piet Dimas was on the staff of Cinder Textiles. Dimas started there on 8 March 2010 and handed in the keys on 31 December 2014.",
+    "confidence": 1.0,
+    "valid_from": "2010-03-08",
+    "valid_to": "2014-12-31"
+   }
+  ],
+  "corpus/invented/docs/item-194.md": [
+   {
+    "subject": "Tobias Vasko",
+    "relation": "works_for",
+    "object": "Blackmere Glassworks",
+    "evidence_quote": "Tobias Vasko joined Blackmere Glassworks on 27 January 2016 and left on 1 July 2019.",
+    "confidence": 1.0,
+    "valid_from": "2016-01-27",
+    "valid_to": "2019-07-01"
+   }
+  ],
+  "corpus/invented/docs/item-195.md": [
+   {
+    "subject": "Cinder Foundry",
+    "relation": "based_in",
+    "object": "Wexmouth",
+    "evidence_quote": "Between 22 October 2009 and 12 April 2014, Cinder Foundry was run from Wexmouth.",
+    "confidence": 1.0,
+    "valid_from": "2009-10-22",
+    "valid_to": "2014-04-12"
+   },
+   {
+    "subject": "Kelwick",
+    "relation": "in_province",
+    "object": "Brannock",
+    "evidence_quote": "The provincial council of Brannock confirmed new lighting for the market square in Kelwick, one of its towns.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Halwick",
+    "relation": "in_province",
+    "object": "Upper Thessaly Vale",
+    "evidence_quote": "Halwick, in Upper Thessaly Vale",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-196.md": [
+   {
+    "subject": "Rufus Karim",
+    "relation": "works_for",
+    "object": "Cinder Foundry",
+    "evidence_quote": "Rufus Karim was on the staff of Cinder Foundry. Karim started there on 6 March 2014 and handed in the keys on 10 July 2020.",
+    "confidence": 1.0,
+    "valid_from": "2014-03-06",
+    "valid_to": "2020-07-10"
+   },
+   {
+    "subject": "Callum Moss",
+    "relation": "works_for",
+    "object": "Tamsin Instruments",
+    "evidence_quote": "Callum Moss was on the staff of Tamsin Instruments. Moss started there on 27 February 2020 and handed in the keys on 6 February 2022.",
+    "confidence": 1.0,
+    "valid_from": "2020-02-27",
+    "valid_to": "2022-02-06"
+   },
+   {
+    "subject": "Lowell Glassworks",
+    "relation": "owned_by",
+    "object": "Quillon Mills",
+    "evidence_quote": "For a spell, 6 July 2009 to 10 April 2014, Lowell Glassworks was a subsidiary of Quillon Mills.",
+    "confidence": 1.0,
+    "valid_from": "2009-07-06",
+    "valid_to": "2014-04-10"
+   }
+  ],
+  "corpus/invented/docs/item-197.md": [
+   {
+    "subject": "Brigid Moss",
+    "relation": "works_for",
+    "object": "Tamsin Textiles",
+    "evidence_quote": "Brigid Moss has worked for Tamsin Textiles since 13 May 2011.",
+    "confidence": 1.0,
+    "valid_from": "2011-05-13",
+    "valid_to": null
+   },
+   {
+    "subject": "Callum Okereke",
+    "relation": "works_for",
+    "object": "Lowell Glassworks",
+    "evidence_quote": "Lowell Glassworks hired Callum Okereke on 9 June 2011, and Callum has stayed ever since.",
+    "confidence": 1.0,
+    "valid_from": "2011-06-09",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-199.md": [
+   {
+    "subject": "Brigid Karim",
+    "relation": "works_for",
+    "object": "Tamsin Shipping",
+    "evidence_quote": "Brigid Karim joined Tamsin Shipping on 23 March 2009 and is still there.",
+    "confidence": 1.0,
+    "valid_from": "2009-03-23",
+    "valid_to": null
+   },
+   {
+    "subject": "Odette Hallam",
+    "relation": "works_for",
+    "object": "Varden Textiles",
+    "evidence_quote": "Odette Hallam has worked for Varden Textiles since 7 June 2022.",
+    "confidence": 1.0,
+    "valid_from": "2022-06-07",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-201.md": [
+   {
+    "subject": "Dora Okereke",
+    "relation": "works_for",
+    "object": "Orrery Mills",
+    "evidence_quote": "Dora Okereke was on the staff of Orrery Mills. Okereke started there on 19 September 2008 and handed in the keys on 20 August 2011.",
+    "confidence": 1.0,
+    "valid_from": "2008-09-19",
+    "valid_to": "2011-08-20"
+   },
+   {
+    "subject": "Blackmere Foundry",
+    "relation": "based_in",
+    "object": "Ashholt",
+    "evidence_quote": "On 26 April 2015 Blackmere Foundry opened its present headquarters in Ashholt.",
+    "confidence": 1.0,
+    "valid_from": "2015-04-26",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-203.md": [
+   {
+    "subject": "Harrow Instruments",
+    "relation": "based_in",
+    "object": "Dunholt",
+    "evidence_quote": "Between 13 March 2012 and 3 October 2016, Harrow Instruments was run from Dunholt.",
+    "confidence": 1.0,
+    "valid_from": "2012-03-13",
+    "valid_to": "2016-10-03"
+   }
+  ],
+  "corpus/invented/docs/item-204.md": [
+   {
+    "subject": "Anselm Dimas",
+    "relation": "mentored_by",
+    "object": "Maren Farrow",
+    "evidence_quote": "Anselm Dimas was mentored by Maren Farrow.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Maren Okereke",
+    "relation": "works_for",
+    "object": "Pell Instruments",
+    "evidence_quote": "Maren Okereke has worked for Pell Instruments since 25 October 2008.",
+    "confidence": 1.0,
+    "valid_from": "2008-10-25",
+    "valid_to": null
+   },
+   {
+    "subject": "Harrow Glassworks",
+    "relation": "owned_by",
+    "object": "Blackmere Shipping",
+    "evidence_quote": "Blackmere Shipping bought Harrow Glassworks on 31 August 2010 and sold it on 1 April 2015.",
+    "confidence": 1.0,
+    "valid_from": "2010-08-31",
+    "valid_to": "2015-04-01"
+   }
+  ],
+  "corpus/invented/docs/item-205.md": [
+   {
+    "subject": "Anselm Thorne",
+    "relation": "works_for",
+    "object": "Cinder Foundry",
+    "evidence_quote": "Anselm Thorne joined Cinder Foundry on 28 February 2023 and is still there.",
+    "confidence": 1.0,
+    "valid_from": "2023-02-28",
+    "valid_to": null
+   },
+   {
+    "subject": "Leopold Thorne",
+    "relation": "works_for",
+    "object": "Quillon Glassworks",
+    "evidence_quote": "Leopold Thorne joined Quillon Glassworks on 6 January 2021 and is still there.",
+    "confidence": 1.0,
+    "valid_from": "2021-01-06",
+    "valid_to": null
+   },
+   {
+    "subject": "Maren Vasko",
+    "relation": "works_for",
+    "object": "Tamsin Instruments",
+    "evidence_quote": "Payroll records place Maren Vasko at Tamsin Instruments between 14 June 2008 and 16 December 2014.",
+    "confidence": 1.0,
+    "valid_from": "2008-06-14",
+    "valid_to": "2014-12-16"
+   }
+  ],
+  "corpus/invented/docs/item-208.md": [
+   {
+    "subject": "Harrow Foundry",
+    "relation": "based_in",
+    "object": "Dunwick",
+    "evidence_quote": "Harrow Foundry kept its head office in Dunwick from 27 November 2008 until 20 November 2013.",
+    "confidence": 1.0,
+    "valid_from": "2008-11-27",
+    "valid_to": "2013-11-20"
+   },
+   {
+    "subject": "Tamsin Foundry",
+    "relation": "owned_by",
+    "object": "Orrery Mills",
+    "evidence_quote": "Since 23 April 2011, Tamsin Foundry has belonged to Orrery Mills.",
+    "confidence": 1.0,
+    "valid_from": "2011-04-23",
+    "valid_to": null
+   },
+   {
+    "subject": "Kelmouth",
+    "relation": "in_province",
+    "object": "Carrowmark",
+    "evidence_quote": "The provincial council of Carrowmark confirmed new lighting for the market square in Kelmouth, one of its towns.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-211.md": [
+   {
+    "subject": "Rufus Hallam",
+    "relation": "works_for",
+    "object": "Varden Shipping",
+    "evidence_quote": "Payroll records place Rufus Hallam at Varden Shipping between 20 June 2015 and 7 July 2019.",
+    "confidence": 1.0,
+    "valid_from": "2015-06-20",
+    "valid_to": "2019-07-07"
+   }
+  ],
+  "corpus/invented/docs/item-213.md": [
+   {
+    "subject": "Dora Achterberg",
+    "relation": "mentored_by",
+    "object": "Piet Lindqvist",
+    "evidence_quote": "Dora Achterberg was mentored by Piet Lindqvist.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Tobias Farrow",
+    "relation": "works_for",
+    "object": "Harrow Shipping",
+    "evidence_quote": "Tobias Farrow joined Harrow Shipping on 22 June 2011 and is still there.",
+    "confidence": 1.0,
+    "valid_from": "2011-06-22",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-214.md": [
+   {
+    "subject": "Penwick",
+    "relation": "in_province",
+    "object": "Ostrava Reach",
+    "evidence_quote": "Penwick, in Ostrava Reach",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Harrow Mills",
+    "relation": "based_in",
+    "object": "Kelwick",
+    "evidence_quote": "Harrow Mills has been run from Kelwick ever since 31 March 2008.",
+    "confidence": 1.0,
+    "valid_from": "2008-03-31",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-217.md": [
+   {
+    "subject": "Varden Shipping",
+    "relation": "owned_by",
+    "object": "Sorrel Glassworks",
+    "evidence_quote": "For a spell, 22 April 2011 to 26 July 2014, Varden Shipping was a subsidiary of Sorrel Glassworks.",
+    "confidence": 1.0,
+    "valid_from": "2011-04-22",
+    "valid_to": "2014-07-26"
+   }
+  ],
+  "corpus/invented/docs/item-218.md": [
+   {
+    "subject": "Cinder Shipping",
+    "relation": "based_in",
+    "object": "Penmouth",
+    "evidence_quote": "Cinder Shipping has had its head office in Penmouth since 18 May 2008.",
+    "confidence": 1.0,
+    "valid_from": "2008-05-18",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-219.md": [
+   {
+    "subject": "Odette Dimas",
+    "relation": "works_for",
+    "object": "Blackmere Foundry",
+    "evidence_quote": "Odette Dimas joined Blackmere Foundry on 6 June 2011 and left on 23 January 2016.",
+    "confidence": 1.0,
+    "valid_from": "2011-06-06",
+    "valid_to": "2016-01-23"
+   },
+   {
+    "subject": "Brigid Thorne",
+    "relation": "works_for",
+    "object": "Lowell Instruments",
+    "evidence_quote": "Brigid Thorne was on the staff of Lowell Instruments. Thorne started there on 6 August 2015 and handed in the keys on 1 November 2021.",
+    "confidence": 1.0,
+    "valid_from": "2015-08-06",
+    "valid_to": "2021-11-01"
+   },
+   {
+    "subject": "Sorrel Shipping",
+    "relation": "based_in",
+    "object": "Dunbridge",
+    "evidence_quote": "Between 22 November 2010 and 21 July 2016, Sorrel Shipping was run from Dunbridge.",
+    "confidence": 1.0,
+    "valid_from": "2010-11-22",
+    "valid_to": "2016-07-21"
+   }
+  ],
+  "corpus/invented/docs/item-220.md": [
+   {
+    "subject": "Pell Textiles",
+    "relation": "owned_by",
+    "object": "Cinder Mills",
+    "evidence_quote": "For a spell, 4 June 2010 to 18 October 2014, Pell Textiles was a subsidiary of Cinder Mills.",
+    "confidence": 1.0,
+    "valid_from": "2010-06-04",
+    "valid_to": "2014-10-18"
+   },
+   {
+    "subject": "Orrery Mills",
+    "relation": "owned_by",
+    "object": "Quillon Glassworks",
+    "evidence_quote": "Since 22 November 2010, Orrery Mills has belonged to Quillon Glassworks.",
+    "confidence": 1.0,
+    "valid_from": "2010-11-22",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-221.md": [
+   {
+    "subject": "Leopold Dimas",
+    "relation": "works_for",
+    "object": "Harrow Textiles",
+    "evidence_quote": "Payroll records place Leopold Dimas at Harrow Textiles between 21 May 2008 and 20 January 2014.",
+    "confidence": 1.0,
+    "valid_from": "2008-05-21",
+    "valid_to": "2014-01-20"
+   },
+   {
+    "subject": "Ashholt",
+    "relation": "in_province",
+    "object": "Upper Thessaly Vale",
+    "evidence_quote": "The provincial council of Upper Thessaly Vale confirmed new lighting for the market square in Ashholt, one of its towns.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Maren Thorne",
+    "relation": "works_for",
+    "object": "Tamsin Instruments",
+    "evidence_quote": "Maren Thorne has worked for Tamsin Instruments since 27 September 2012.",
+    "confidence": 1.0,
+    "valid_from": "2012-09-27",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-222.md": [
+   {
+    "subject": "Callum Dimas",
+    "relation": "works_for",
+    "object": "Orrery Mills",
+    "evidence_quote": "Payroll records place Callum Dimas at Orrery Mills between 20 April 2010 and 15 July 2014.",
+    "confidence": 1.0,
+    "valid_from": "2010-04-20",
+    "valid_to": "2014-07-15"
+   },
+   {
+    "subject": "Orrery Textiles",
+    "relation": "based_in",
+    "object": "Dunmouth",
+    "evidence_quote": "Orrery Textiles kept its head office in Dunmouth from 28 May 2009 until 23 July 2011.",
+    "confidence": 1.0,
+    "valid_from": "2009-05-28",
+    "valid_to": "2011-07-23"
+   }
+  ],
+  "corpus/invented/docs/item-223.md": [
+   {
+    "subject": "Odette Vasko",
+    "relation": "works_for",
+    "object": "Cinder Shipping",
+    "evidence_quote": "Odette Vasko joined Cinder Shipping on 1 July 2011 and is still there.",
+    "confidence": 1.0,
+    "valid_from": "2011-07-01",
+    "valid_to": null
+   },
+   {
+    "subject": "Ines Achterberg",
+    "relation": "works_for",
+    "object": "Blackmere Mills",
+    "evidence_quote": "Ines Achterberg was on the staff of Blackmere Mills. Achterberg started there on 13 December 2014 and handed in the keys on 21 October 2021.",
+    "confidence": 1.0,
+    "valid_from": "2014-12-13",
+    "valid_to": "2021-10-21"
+   }
+  ],
+  "corpus/invented/docs/item-224.md": [
+   {
+    "subject": "Cinder Textiles",
+    "relation": "owned_by",
+    "object": "Pell Foundry",
+    "evidence_quote": "Since 18 August 2008, Cinder Textiles has belonged to Pell Foundry.",
+    "confidence": 1.0,
+    "valid_from": "2008-08-18",
+    "valid_to": null
+   },
+   {
+    "subject": "Piet Karim",
+    "relation": "works_for",
+    "object": "Blackmere Foundry",
+    "evidence_quote": "Piet Karim joined Blackmere Foundry on 16 February 2015 and left on 6 December 2021.",
+    "confidence": 1.0,
+    "valid_from": "2015-02-16",
+    "valid_to": "2021-12-06"
+   }
+  ],
+  "corpus/invented/docs/item-225.md": [
+   {
+    "subject": "Sorrel Textiles",
+    "relation": "based_in",
+    "object": "Penmouth",
+    "evidence_quote": "Sorrel Textiles has had its head office in Penmouth since 19 November 2011.",
+    "confidence": 1.0,
+    "valid_from": "2011-11-19",
+    "valid_to": null
+   },
+   {
+    "subject": "Rufus Farrow",
+    "relation": "works_for",
+    "object": "Quillon Foundry",
+    "evidence_quote": "Rufus Farrow has worked for Quillon Foundry since 29 January 2011.",
+    "confidence": 1.0,
+    "valid_from": "2011-01-29",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-227.md": [
+   {
+    "subject": "Leopold Dimas",
+    "relation": "mentored_by",
+    "object": "Sanna Moss",
+    "evidence_quote": "Sanna Moss took on Leopold Dimas as a protégé years ago",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-228.md": [
+   {
+    "subject": "Maren Moss",
+    "relation": "works_for",
+    "object": "Varden Shipping",
+    "evidence_quote": "Maren Moss was on the staff of Varden Shipping. Moss started there on 8 November 2009 and handed in the keys on 21 July 2014.",
+    "confidence": 1.0,
+    "valid_from": "2009-11-08",
+    "valid_to": "2014-07-21"
+   },
+   {
+    "subject": "Ines Farrow",
+    "relation": "mentored_by",
+    "object": "Rufus Farrow",
+    "evidence_quote": "Rufus Farrow took on Ines Farrow as a protégé years ago",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Rufus Okereke",
+    "relation": "works_for",
+    "object": "Lowell Textiles",
+    "evidence_quote": "Rufus Okereke was on the staff of Lowell Textiles. Okereke started there on 16 May 2010 and handed in the keys on 21 April 2014.",
+    "confidence": 1.0,
+    "valid_from": "2010-05-16",
+    "valid_to": "2014-04-21"
+   }
+  ],
+  "corpus/invented/docs/item-229.md": [
+   {
+    "subject": "Harrow Shipping",
+    "relation": "based_in",
+    "object": "Torbridge",
+    "evidence_quote": "Harrow Shipping has had its head office in Torbridge since 20 November 2013.",
+    "confidence": 1.0,
+    "valid_from": "2013-11-20",
+    "valid_to": null
+   },
+   {
+    "subject": "Piet Okereke",
+    "relation": "works_for",
+    "object": "Pell Mills",
+    "evidence_quote": "Piet Okereke was on the staff of Pell Mills. Okereke started there on 27 July 2020 and handed in the keys on 20 December 2022.",
+    "confidence": 1.0,
+    "valid_from": "2020-07-27",
+    "valid_to": "2022-12-20"
+   }
+  ],
+  "corpus/invented/docs/item-230.md": [
+   {
+    "subject": "Pell Textiles",
+    "relation": "owned_by",
+    "object": "Cinder Textiles",
+    "evidence_quote": "Pell Textiles has been a wholly owned subsidiary of Cinder Textiles since 19 October 2014.",
+    "confidence": 1.0,
+    "valid_from": "2014-10-19",
+    "valid_to": null
+   },
+   {
+    "subject": "Varden Mills",
+    "relation": "owned_by",
+    "object": "Pell Instruments",
+    "evidence_quote": "Varden Mills has been a wholly owned subsidiary of Pell Instruments since 15 March 2021.",
+    "confidence": 1.0,
+    "valid_from": "2021-03-15",
+    "valid_to": null
+   },
+   {
+    "subject": "Callum Achterberg",
+    "relation": "mentored_by",
+    "object": "Sanna Okereke",
+    "evidence_quote": "Sanna Okereke took on Callum Achterberg as a protégé years ago",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-232.md": [
+   {
+    "subject": "Rufus Hallam",
+    "relation": "works_for",
+    "object": "Harrow Mills",
+    "evidence_quote": "Rufus Hallam joined Harrow Mills on 18 November 2024 and is still there.",
+    "confidence": 1.0,
+    "valid_from": "2024-11-18",
+    "valid_to": null
+   },
+   {
+    "subject": "Anselm Lindqvist",
+    "relation": "works_for",
+    "object": "Blackmere Mills",
+    "evidence_quote": "Payroll records place Anselm Lindqvist at Blackmere Mills between 10 October 2017 and 29 November 2022.",
+    "confidence": 1.0,
+    "valid_from": "2017-10-10",
+    "valid_to": "2022-11-29"
+   }
+  ],
+  "corpus/invented/docs/item-233.md": [
+   {
+    "subject": "Piet Okereke",
+    "relation": "works_for",
+    "object": "Quillon Foundry",
+    "evidence_quote": "Piet Okereke has worked for Quillon Foundry since 21 December 2022.",
+    "confidence": 1.0,
+    "valid_from": "2022-12-21",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-234.md": [
+   {
+    "subject": "Rufus Okereke",
+    "relation": "works_for",
+    "object": "Varden Shipping",
+    "evidence_quote": "Rufus Okereke worked for Varden Shipping from 20 July 2015 to 16 May 2019.",
+    "confidence": 1.0,
+    "valid_from": "2015-07-20",
+    "valid_to": "2019-05-16"
+   },
+   {
+    "subject": "Varden Shipping",
+    "relation": "owned_by",
+    "object": "Sorrel Instruments",
+    "evidence_quote": "Varden Shipping has been a wholly owned subsidiary of Sorrel Instruments since 23 February 2021.",
+    "confidence": 1.0,
+    "valid_from": "2021-02-23",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-236.md": [
+   {
+    "subject": "Maren Dimas",
+    "relation": "works_for",
+    "object": "Harrow Textiles",
+    "evidence_quote": "Maren Dimas worked for Harrow Textiles from 22 January 2015 to 6 June 2017.",
+    "confidence": 1.0,
+    "valid_from": "2015-01-22",
+    "valid_to": "2017-06-06"
+   }
+  ],
+  "corpus/invented/docs/item-237.md": [
+   {
+    "subject": "Pell Textiles",
+    "relation": "based_in",
+    "object": "Marholt",
+    "evidence_quote": "Pell Textiles has had its head office in Marholt since 10 December 2018.",
+    "confidence": 1.0,
+    "valid_from": "2018-12-10",
+    "valid_to": null
+   },
+   {
+    "subject": "Tamsin Mills",
+    "relation": "based_in",
+    "object": "Halholt",
+    "evidence_quote": "Old letterheads show Tamsin Mills headquartered in Halholt; the lease ran from 16 September 2010 to 26 November 2013.",
+    "confidence": 1.0,
+    "valid_from": "2010-09-16",
+    "valid_to": "2013-11-26"
+   },
+   {
+    "subject": "Leopold Moss",
+    "relation": "works_for",
+    "object": "Blackmere Shipping",
+    "evidence_quote": "Leopold Moss has worked for Blackmere Shipping since 13 January 2020.",
+    "confidence": 1.0,
+    "valid_from": "2020-01-13",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-239.md": [
+   {
+    "subject": "Maren Lindqvist",
+    "relation": "works_for",
+    "object": "Pell Shipping",
+    "evidence_quote": "Maren Lindqvist has worked for Pell Shipping since 3 June 2008.",
+    "confidence": 1.0,
+    "valid_from": "2008-06-03",
+    "valid_to": null
+   },
+   {
+    "subject": "Dora Dimas",
+    "relation": "works_for",
+    "object": "Cinder Mills",
+    "evidence_quote": "Dora Dimas was on the staff of Cinder Mills. Dimas started there on 17 December 2016 and handed in the keys on 3 February 2022.",
+    "confidence": 1.0,
+    "valid_from": "2016-12-17",
+    "valid_to": "2022-02-03"
+   },
+   {
+    "subject": "Odette Farrow",
+    "relation": "mentored_by",
+    "object": "Anselm Thorne",
+    "evidence_quote": "Odette Farrow credits an early apprenticeship under Anselm Thorne for a lifelong eye for detail.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-240.md": [
+   {
+    "subject": "Quillon Shipping",
+    "relation": "based_in",
+    "object": "Penmouth",
+    "evidence_quote": "Quillon Shipping has been run from Penmouth ever since 9 July 2010.",
+    "confidence": 1.0,
+    "valid_from": "2010-07-09",
+    "valid_to": null
+   },
+   {
+    "subject": "Piet Karim",
+    "relation": "works_for",
+    "object": "Sorrel Glassworks",
+    "evidence_quote": "Piet Karim was on the staff of Sorrel Glassworks. Karim started there on 4 July 2011 and handed in the keys on 15 February 2015.",
+    "confidence": 1.0,
+    "valid_from": "2011-07-04",
+    "valid_to": "2015-02-15"
+   },
+   {
+    "subject": "Ashbridge",
+    "relation": "in_province",
+    "object": "Ostrava Reach",
+    "evidence_quote": "Ashbridge, in Ostrava Reach, recorded its wettest spring in a decade.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-242.md": [
+   {
+    "subject": "Anselm Thorne",
+    "relation": "mentored_by",
+    "object": "Brigid Vasko",
+    "evidence_quote": "Brigid Vasko took on Anselm Thorne as a protégé years ago, and the two still speak every week.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-243.md": [
+   {
+    "subject": "Rufus Okereke",
+    "relation": "works_for",
+    "object": "Tamsin Instruments",
+    "evidence_quote": "Rufus Okereke was on the staff of Tamsin Instruments. Okereke started there on 17 May 2019 and handed in the keys on 26 May 2021.",
+    "confidence": 1.0,
+    "valid_from": "2019-05-17",
+    "valid_to": "2021-05-26"
+   }
+  ],
+  "corpus/invented/docs/item-244.md": [
+   {
+    "subject": "Ines Karim",
+    "relation": "works_for",
+    "object": "Varden Mills",
+    "evidence_quote": "Ines Karim has worked for Varden Mills since 4 January 2009.",
+    "confidence": 1.0,
+    "valid_from": "2009-01-04",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-247.md": [
+   {
+    "subject": "Odette Achterberg",
+    "relation": "works_for",
+    "object": "Quillon Textiles",
+    "evidence_quote": "Odette Achterberg has worked for Quillon Textiles since 13 April 2022.",
+    "confidence": 1.0,
+    "valid_from": "2022-04-13",
+    "valid_to": null
+   },
+   {
+    "subject": "Penstow",
+    "relation": "in_province",
+    "object": "Carrowmark",
+    "evidence_quote": "Penstow lies in Carrowmark, a fact its residents rarely let visitors forget.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-248.md": [
+   {
+    "subject": "Tobias Vasko",
+    "relation": "works_for",
+    "object": "Harrow Textiles",
+    "evidence_quote": "Tobias Vasko joined Harrow Textiles on 18 July 2010 and left on 7 August 2014.",
+    "confidence": 1.0,
+    "valid_from": "2010-07-18",
+    "valid_to": "2014-08-07"
+   }
+  ],
+  "corpus/invented/docs/item-249.md": [
+   {
+    "subject": "Leopold Hallam",
+    "relation": "works_for",
+    "object": "Blackmere Shipping",
+    "evidence_quote": "Leopold Hallam joined Blackmere Shipping on 15 August 2016 and left on 18 October 2019.",
+    "confidence": 1.0,
+    "valid_from": "2016-08-15",
+    "valid_to": "2019-10-18"
+   }
+  ],
+  "corpus/invented/docs/item-250.md": [
+   {
+    "subject": "Maren Dimas",
+    "relation": "works_for",
+    "object": "Quillon Instruments",
+    "evidence_quote": "Payroll records place Maren Dimas at Quillon Instruments between 13 January 2020 and 6 May 2023.",
+    "confidence": 1.0,
+    "valid_from": "2020-01-13",
+    "valid_to": "2023-05-06"
+   },
+   {
+    "subject": "Sanna Dimas",
+    "relation": "mentored_by",
+    "object": "Anselm Dimas",
+    "evidence_quote": "Anselm Dimas took on Sanna Dimas as a protégé years ago, and the two still speak every week.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-251.md": [
+   {
+    "subject": "Sanna Vasko",
+    "relation": "mentored_by",
+    "object": "Anselm Dimas",
+    "evidence_quote": "Sanna Vasko credits an early apprenticeship under Anselm Dimas for a lifelong eye for detail.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Callum Dimas",
+    "relation": "works_for",
+    "object": "Orrery Foundry",
+    "evidence_quote": "Callum Dimas joined Orrery Foundry on 26 December 2020 and is still there.",
+    "confidence": 1.0,
+    "valid_from": "2020-12-26",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-252.md": [
+   {
+    "subject": "Anselm Thorne",
+    "relation": "works_for",
+    "object": "Quillon Textiles",
+    "evidence_quote": "Anselm Thorne joined Quillon Textiles on 29 April 2012 and left on 4 April 2017.",
+    "confidence": 1.0,
+    "valid_from": "2012-04-29",
+    "valid_to": "2017-04-04"
+   }
+  ],
+  "corpus/invented/docs/item-253.md": [
+   {
+    "subject": "Ines Okereke",
+    "relation": "works_for",
+    "object": "Varden Shipping",
+    "evidence_quote": "Ines Okereke worked for Varden Shipping from 13 April 2009 to 17 December 2012.",
+    "confidence": 1.0,
+    "valid_from": "2009-04-13",
+    "valid_to": "2012-12-17"
+   },
+   {
+    "subject": "Harrow Textiles",
+    "relation": "owned_by",
+    "object": "Quillon Glassworks",
+    "evidence_quote": "Quillon Glassworks bought Harrow Textiles on 8 December 2012 and sold it on 11 July 2017.",
+    "confidence": 1.0,
+    "valid_from": "2012-12-08",
+    "valid_to": "2017-07-11"
+   }
+  ],
+  "corpus/invented/docs/item-254.md": [
+   {
+    "subject": "Sanna Achterberg",
+    "relation": "works_for",
+    "object": "Blackmere Shipping",
+    "evidence_quote": "Sanna Achterberg joined Blackmere Shipping on 2 December 2011 and is still there.",
+    "confidence": 1.0,
+    "valid_from": "2011-12-02",
+    "valid_to": null
+   },
+   {
+    "subject": "Tamsin Glassworks",
+    "relation": "based_in",
+    "object": "Penbridge",
+    "evidence_quote": "On 27 May 2009 Tamsin Glassworks opened its present headquarters in Penbridge.",
+    "confidence": 1.0,
+    "valid_from": "2009-05-27",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-255.md": [
+   {
+    "subject": "Rufus Achterberg",
+    "relation": "works_for",
+    "object": "Cinder Glassworks",
+    "evidence_quote": "Rufus Achterberg has worked for Cinder Glassworks since 26 December 2015.",
+    "confidence": 1.0,
+    "valid_from": "2015-12-26",
+    "valid_to": null
+   },
+   {
+    "subject": "Anselm Thorne",
+    "relation": "works_for",
+    "object": "Lowell Textiles",
+    "evidence_quote": "Anselm Thorne worked for Lowell Textiles from 16 January 2019 to 27 February 2023.",
+    "confidence": 1.0,
+    "valid_from": "2019-01-16",
+    "valid_to": "2023-02-27"
+   }
+  ],
+  "corpus/invented/docs/item-256.md": [
+   {
+    "subject": "Piet Moss",
+    "relation": "mentored_by",
+    "object": "Leopold Dimas",
+    "evidence_quote": "Piet Moss credits an early apprenticeship under Leopold Dimas for a lifelong eye for detail.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Sanna Karim",
+    "relation": "works_for",
+    "object": "Pell Instruments",
+    "evidence_quote": "Sanna Karim was on the staff of Pell Instruments. Karim started there on 9 March 2008 and handed in the keys on 15 June 2014.",
+    "confidence": 1.0,
+    "valid_from": "2008-03-09",
+    "valid_to": "2014-06-15"
+   }
+  ],
+  "corpus/invented/docs/item-257.md": [
+   {
+    "subject": "Maren Dimas",
+    "relation": "works_for",
+    "object": "Pell Textiles",
+    "evidence_quote": "Maren Dimas was on the staff of Pell Textiles. Dimas started there on 7 June 2017 and handed in the keys on 12 January 2020.",
+    "confidence": 1.0,
+    "valid_from": "2017-06-07",
+    "valid_to": "2020-01-12"
+   }
+  ],
+  "corpus/invented/docs/item-258.md": [
+   {
+    "subject": "Odette Achterberg",
+    "relation": "works_for",
+    "object": "Tamsin Glassworks",
+    "evidence_quote": "Odette Achterberg was on the staff of Tamsin Glassworks. Achterberg started there on 28 December 2018 and handed in the keys on 12 April 2022.",
+    "confidence": 1.0,
+    "valid_from": "2018-12-28",
+    "valid_to": "2022-04-12"
+   }
+  ],
+  "corpus/invented/docs/item-259.md": [
+   {
+    "subject": "Quillon Instruments",
+    "relation": "based_in",
+    "object": "Halholt",
+    "evidence_quote": "Quillon Instruments has been run from Halholt ever since 28 January 2018.",
+    "confidence": 1.0,
+    "valid_from": "2018-01-28",
+    "valid_to": null
+   },
+   {
+    "subject": "Tobias Lindqvist",
+    "relation": "works_for",
+    "object": "Orrery Instruments",
+    "evidence_quote": "Tobias Lindqvist worked for Orrery Instruments from 10 October 2014 to 14 January 2017.",
+    "confidence": 1.0,
+    "valid_from": "2014-10-10",
+    "valid_to": "2017-01-14"
+   },
+   {
+    "subject": "Quillon Shipping",
+    "relation": "owned_by",
+    "object": "Orrery Glassworks",
+    "evidence_quote": "For a spell, 2 June 2009 to 26 December 2012, Quillon Shipping was a subsidiary of Orrery Glassworks.",
+    "confidence": 1.0,
+    "valid_from": "2009-06-02",
+    "valid_to": "2012-12-26"
+   }
+  ],
+  "corpus/invented/docs/item-260.md": [
+   {
+    "subject": "Cinder Foundry",
+    "relation": "based_in",
+    "object": "Torstow",
+    "evidence_quote": "On 13 April 2014 Cinder Foundry opened its present headquarters in Torstow.",
+    "confidence": 1.0,
+    "valid_from": "2014-04-13",
+    "valid_to": null
+   },
+   {
+    "subject": "Cinder Instruments",
+    "relation": "based_in",
+    "object": "Ashstow",
+    "evidence_quote": "Cinder Instruments has been run from Ashstow ever since 26 June 2015.",
+    "confidence": 1.0,
+    "valid_from": "2015-06-26",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-261.md": [
+   {
+    "subject": "Leopold Hallam",
+    "relation": "works_for",
+    "object": "Orrery Glassworks",
+    "evidence_quote": "Leopold Hallam joined Orrery Glassworks on 19 October 2019 and left on 16 July 2023.",
+    "confidence": 1.0,
+    "valid_from": "2019-10-19",
+    "valid_to": "2023-07-16"
+   },
+   {
+    "subject": "Dora Lindqvist",
+    "relation": "mentored_by",
+    "object": "Tobias Vasko",
+    "evidence_quote": "Tobias Vasko took on Dora Lindqvist as a protégé years ago, and the two still speak every week.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-262.md": [
+   {
+    "subject": "Sanna Hallam",
+    "relation": "mentored_by",
+    "object": "Maren Vasko",
+    "evidence_quote": "Sanna Hallam was mentored by Maren Vasko.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Odette Dimas",
+    "relation": "works_for",
+    "object": "Cinder Mills",
+    "evidence_quote": "Payroll records place Odette Dimas at Cinder Mills between 31 May 2020 and 30 June 2023.",
+    "confidence": 1.0,
+    "valid_from": "2020-05-31",
+    "valid_to": "2023-06-30"
+   },
+   {
+    "subject": "Quillon Foundry",
+    "relation": "based_in",
+    "object": "Penstow",
+    "evidence_quote": "Quillon Foundry has had its head office in Penstow since 8 January 2009.",
+    "confidence": 1.0,
+    "valid_from": "2009-01-08",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-263.md": [
+   {
+    "subject": "Brigid Okereke",
+    "relation": "works_for",
+    "object": "Tamsin Shipping",
+    "evidence_quote": "Tamsin Shipping hired Brigid Okereke on 2 June 2011, and Brigid has stayed ever since.",
+    "confidence": 1.0,
+    "valid_from": "2011-06-02",
+    "valid_to": null
+   },
+   {
+    "subject": "Dora Thorne",
+    "relation": "works_for",
+    "object": "Orrery Foundry",
+    "evidence_quote": "Payroll records place Dora Thorne at Orrery Foundry between 15 December 2010 and 22 July 2017.",
+    "confidence": 1.0,
+    "valid_from": "2010-12-15",
+    "valid_to": "2017-07-22"
+   },
+   {
+    "subject": "Sorrel Instruments",
+    "relation": "based_in",
+    "object": "Marstow",
+    "evidence_quote": "Sorrel Instruments has been run from Marstow ever since 10 September 2012.",
+    "confidence": 1.0,
+    "valid_from": "2012-09-10",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-265.md": [
+   {
+    "subject": "Cinder Instruments",
+    "relation": "based_in",
+    "object": "Halwick",
+    "evidence_quote": "Between 20 May 2008 and 25 June 2015, Cinder Instruments was run from Halwick.",
+    "confidence": 1.0,
+    "valid_from": "2008-05-20",
+    "valid_to": "2015-06-25"
+   },
+   {
+    "subject": "Dunholt",
+    "relation": "in_province",
+    "object": "Upper Thessaly Vale",
+    "evidence_quote": "Dunholt, in Upper Thessaly Vale, recorded its wettest spring in a decade.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-267.md": [
+   {
+    "subject": "Rufus Achterberg",
+    "relation": "mentored_by",
+    "object": "Dora Vasko",
+    "evidence_quote": "Dora Vasko took on Rufus Achterberg as a protégé years ago, and the two still speak every week.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-268.md": [
+   {
+    "subject": "Ashwick",
+    "relation": "in_province",
+    "object": "Brannock",
+    "evidence_quote": "Ashwick lies in Brannock, a fact its residents rarely let visitors forget.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-270.md": [
+   {
+    "subject": "Dora Achterberg",
+    "relation": "works_for",
+    "object": "Orrery Glassworks",
+    "evidence_quote": "Dora Achterberg has worked for Orrery Glassworks since 8 April 2020.",
+    "confidence": 1.0,
+    "valid_from": "2020-04-08",
+    "valid_to": null
+   },
+   {
+    "subject": "Anselm Hallam",
+    "relation": "mentored_by",
+    "object": "Maren Lindqvist",
+    "evidence_quote": "Asked who taught them the trade, Anselm Hallam named Maren Lindqvist without hesitating.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-272.md": [
+   {
+    "subject": "Maren Dimas",
+    "relation": "works_for",
+    "object": "Harrow Mills",
+    "evidence_quote": "Maren Dimas was on the staff of Harrow Mills. Dimas started there on 2 September 2011 and handed in the keys on 18 March 2014.",
+    "confidence": 1.0,
+    "valid_from": "2011-09-02",
+    "valid_to": "2014-03-18"
+   },
+   {
+    "subject": "Anselm Farrow",
+    "relation": "works_for",
+    "object": "Varden Shipping",
+    "evidence_quote": "Anselm Farrow joined Varden Shipping on 7 March 2009 and left on 14 January 2012.",
+    "confidence": 1.0,
+    "valid_from": "2009-03-07",
+    "valid_to": "2012-01-14"
+   },
+   {
+    "subject": "Tobias Karim",
+    "relation": "mentored_by",
+    "object": "Leopold Moss",
+    "evidence_quote": "Asked who taught them the trade, Tobias Karim named Leopold Moss without hesitating.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-273.md": [
+   {
+    "subject": "Maren Karim",
+    "relation": "mentored_by",
+    "object": "Callum Achterberg",
+    "evidence_quote": "Maren Karim was mentored by Callum Achterberg.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Piet Hallam",
+    "relation": "works_for",
+    "object": "Blackmere Foundry",
+    "evidence_quote": "Piet Hallam worked for Blackmere Foundry from 5 February 2011 to 7 June 2016.",
+    "confidence": 1.0,
+    "valid_from": "2011-02-05",
+    "valid_to": "2016-06-07"
+   }
+  ],
+  "corpus/invented/docs/item-274.md": [
+   {
+    "subject": "Harrow Textiles",
+    "relation": "owned_by",
+    "object": "Sorrel Mills",
+    "evidence_quote": "Sorrel Mills completed its purchase of Harrow Textiles on 7 May 2019 and has owned it since.",
+    "confidence": 1.0,
+    "valid_from": "2019-05-07",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-275.md": [
+   {
+    "subject": "Varden Instruments",
+    "relation": "based_in",
+    "object": "Penholt",
+    "evidence_quote": "Varden Instruments has been run from Penholt ever since 22 October 2011.",
+    "confidence": 1.0,
+    "valid_from": "2011-10-22",
+    "valid_to": null
+   },
+   {
+    "subject": "Ines Karim",
+    "relation": "mentored_by",
+    "object": "Callum Vasko",
+    "evidence_quote": "Ines Karim credits an early apprenticeship under Callum Vasko for a lifelong eye for detail.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-276.md": [
+   {
+    "subject": "Callum Moss",
+    "relation": "works_for",
+    "object": "Sorrel Textiles",
+    "evidence_quote": "Payroll records place Callum Moss at Sorrel Textiles between 11 July 2016 and 26 February 2020.",
+    "confidence": 1.0,
+    "valid_from": "2016-07-11",
+    "valid_to": "2020-02-26"
+   }
+  ],
+  "corpus/invented/docs/item-277.md": [
+   {
+    "subject": "Tobias Lindqvist",
+    "relation": "mentored_by",
+    "object": "Callum Achterberg",
+    "evidence_quote": "Tobias Lindqvist credits an early apprenticeship under Callum Achterberg for a lifelong eye for detail.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-279.md": [
+   {
+    "subject": "Sorrel Instruments",
+    "relation": "based_in",
+    "object": "Marmouth",
+    "evidence_quote": "Sorrel Instruments kept its head office in Marmouth from 16 January 2009 until 9 September 2012.",
+    "confidence": 1.0,
+    "valid_from": "2009-01-16",
+    "valid_to": "2012-09-09"
+   },
+   {
+    "subject": "Blackmere Foundry",
+    "relation": "owned_by",
+    "object": "Pell Glassworks",
+    "evidence_quote": "Pell Glassworks completed its purchase of Blackmere Foundry on 16 September 2015 and has owned it since.",
+    "confidence": 1.0,
+    "valid_from": "2015-09-16",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-281.md": [
+   {
+    "subject": "Torbridge",
+    "relation": "in_province",
+    "object": "Ostrava Reach",
+    "evidence_quote": "Torbridge lies in Ostrava Reach, a fact its residents rarely let visitors forget.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Quillon Instruments",
+    "relation": "based_in",
+    "object": "Marholt",
+    "evidence_quote": "Between 19 April 2008 and 19 April 2013, Quillon Instruments was run from Marholt.",
+    "confidence": 1.0,
+    "valid_from": "2008-04-19",
+    "valid_to": "2013-04-19"
+   }
+  ],
+  "corpus/invented/docs/item-284.md": [
+   {
+    "subject": "Blackmere Foundry",
+    "relation": "owned_by",
+    "object": "Tamsin Glassworks",
+    "evidence_quote": "Tamsin Glassworks bought Blackmere Foundry on 27 June 2010 and sold it on 15 September 2015.",
+    "confidence": 1.0,
+    "valid_from": "2010-06-27",
+    "valid_to": "2015-09-15"
+   },
+   {
+    "subject": "Lowell Instruments",
+    "relation": "based_in",
+    "object": "Halholt",
+    "evidence_quote": "Lowell Instruments kept its head office in Halholt from 4 October 2010 until 20 June 2017.",
+    "confidence": 1.0,
+    "valid_from": "2010-10-04",
+    "valid_to": "2017-06-20"
+   }
+  ],
+  "corpus/invented/docs/item-285.md": [
+   {
+    "subject": "Callum Thorne",
+    "relation": "works_for",
+    "object": "Varden Glassworks",
+    "evidence_quote": "Callum Thorne was on the staff of Varden Glassworks. Thorne started there on 22 August 2009 and handed in the keys on 28 October 2011.",
+    "confidence": 1.0,
+    "valid_from": "2009-08-22",
+    "valid_to": "2011-10-28"
+   },
+   {
+    "subject": "Ines Dimas",
+    "relation": "mentored_by",
+    "object": "Sanna Farrow",
+    "evidence_quote": "Ines Dimas was mentored by Sanna Farrow.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-286.md": [
+   {
+    "subject": "Dora Karim",
+    "relation": "works_for",
+    "object": "Quillon Mills",
+    "evidence_quote": "Dora Karim joined Quillon Mills on 6 February 2015 and left on 3 June 2017.",
+    "confidence": 1.0,
+    "valid_from": "2015-02-06",
+    "valid_to": "2017-06-03"
+   },
+   {
+    "subject": "Leopold Moss",
+    "relation": "works_for",
+    "object": "Lowell Glassworks",
+    "evidence_quote": "Leopold Moss joined Lowell Glassworks on 12 August 2013 and left on 12 January 2020.",
+    "confidence": 1.0,
+    "valid_from": "2013-08-12",
+    "valid_to": "2020-01-12"
+   }
+  ],
+  "corpus/invented/docs/item-288.md": [
+   {
+    "subject": "Piet Farrow",
+    "relation": "works_for",
+    "object": "Varden Textiles",
+    "evidence_quote": "Piet Farrow was on the staff of Varden Textiles. Farrow started there on 27 September 2015 and handed in the keys on 6 May 2021.",
+    "confidence": 1.0,
+    "valid_from": "2015-09-27",
+    "valid_to": "2021-05-06"
+   }
+  ],
+  "corpus/invented/docs/item-289.md": [
+   {
+    "subject": "Tamsin Shipping",
+    "relation": "based_in",
+    "object": "Ashholt",
+    "evidence_quote": "Between 10 January 2016 and 8 September 2021, Tamsin Shipping was run from Ashholt.",
+    "confidence": 1.0,
+    "valid_from": "2016-01-10",
+    "valid_to": "2021-09-08"
+   },
+   {
+    "subject": "Cinder Instruments",
+    "relation": "owned_by",
+    "object": "Pell Foundry",
+    "evidence_quote": "Since 9 August 2017, Cinder Instruments has belonged to Pell Foundry.",
+    "confidence": 1.0,
+    "valid_from": "2017-08-09",
+    "valid_to": null
+   },
+   {
+    "subject": "Anselm Hallam",
+    "relation": "works_for",
+    "object": "Blackmere Glassworks",
+    "evidence_quote": "Anselm Hallam worked for Blackmere Glassworks from 3 March 2016 to 23 August 2020.",
+    "confidence": 1.0,
+    "valid_from": "2016-03-03",
+    "valid_to": "2020-08-23"
+   }
+  ],
+  "corpus/invented/docs/item-292.md": [
+   {
+    "subject": "Tamsin Glassworks",
+    "relation": "owned_by",
+    "object": "Varden Glassworks",
+    "evidence_quote": "Tamsin Glassworks has been a wholly owned subsidiary of Varden Glassworks since 5 September 2010.",
+    "confidence": 1.0,
+    "valid_from": "2010-09-05",
+    "valid_to": null
+   },
+   {
+    "subject": "Orrery Instruments",
+    "relation": "owned_by",
+    "object": "Varden Foundry",
+    "evidence_quote": "Varden Foundry completed its purchase of Orrery Instruments on 24 April 2009 and has owned it since.",
+    "confidence": 1.0,
+    "valid_from": "2009-04-24",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-293.md": [
+   {
+    "subject": "Lowell Textiles",
+    "relation": "owned_by",
+    "object": "Tamsin Foundry",
+    "evidence_quote": "Since 26 April 2008, Lowell Textiles has belonged to Tamsin Foundry.",
+    "confidence": 1.0,
+    "valid_from": "2008-04-26",
+    "valid_to": null
+   },
+   {
+    "subject": "Ashstow",
+    "relation": "in_province",
+    "object": "The Saltings",
+    "evidence_quote": "Ashstow, in The Saltings, recorded its wettest spring in a decade.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-295.md": [
+   {
+    "subject": "Odette Farrow",
+    "relation": "works_for",
+    "object": "Tamsin Foundry",
+    "evidence_quote": "Odette Farrow joined Tamsin Foundry on 28 October 2019 and is still there.",
+    "confidence": 1.0,
+    "valid_from": "2019-10-28",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-298.md": [
+   {
+    "subject": "Tamsin Instruments",
+    "relation": "based_in",
+    "object": "Wexbridge",
+    "evidence_quote": "On 15 August 2008 Tamsin Instruments opened its present headquarters in Wexbridge.",
+    "confidence": 1.0,
+    "valid_from": "2008-08-15",
+    "valid_to": null
+   },
+   {
+    "subject": "Leopold Vasko",
+    "relation": "works_for",
+    "object": "Blackmere Mills",
+    "evidence_quote": "Blackmere Mills hired Leopold Vasko on 2 November 2024, and Leopold has stayed ever since.",
+    "confidence": 1.0,
+    "valid_from": "2024-11-02",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-300.md": [
+   {
+    "subject": "Brigid Lindqvist",
+    "relation": "works_for",
+    "object": "Varden Instruments",
+    "evidence_quote": "Brigid Lindqvist has worked for Varden Instruments since 27 June 2008.",
+    "confidence": 1.0,
+    "valid_from": "2008-06-27",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-305.md": [
+   {
+    "subject": "Callum Hallam",
+    "relation": "works_for",
+    "object": "Pell Instruments",
+    "evidence_quote": "Pell Instruments hired Callum Hallam on 17 September 2024, and Callum has stayed ever since.",
+    "confidence": 1.0,
+    "valid_from": "2024-09-17",
+    "valid_to": null
+   },
+   {
+    "subject": "Wexholt",
+    "relation": "in_province",
+    "object": "Carrowmark",
+    "evidence_quote": "The provincial council of Carrowmark confirmed new lighting for the market square in Wexholt, one of its towns.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-306.md": [
+   {
+    "subject": "Rufus Moss",
+    "relation": "works_for",
+    "object": "Cinder Mills",
+    "evidence_quote": "Rufus Moss worked for Cinder Mills from 31 October 2009 to 26 February 2012.",
+    "confidence": 1.0,
+    "valid_from": "2009-10-31",
+    "valid_to": "2012-02-26"
+   }
+  ],
+  "corpus/invented/docs/item-307.md": [
+   {
+    "subject": "Dora Dimas",
+    "relation": "works_for",
+    "object": "Orrery Glassworks",
+    "evidence_quote": "Dora Dimas was on the staff of Orrery Glassworks. Dimas started there on 26 October 2010 and handed in the keys on 16 December 2016.",
+    "confidence": 1.0,
+    "valid_from": "2010-10-26",
+    "valid_to": "2016-12-16"
+   },
+   {
+    "subject": "Quillon Glassworks",
+    "relation": "based_in",
+    "object": "Dunmouth",
+    "evidence_quote": "Quillon Glassworks has had its head office in Dunmouth since 23 May 2011.",
+    "confidence": 1.0,
+    "valid_from": "2011-05-23",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-309.md": [
+   {
+    "subject": "Rufus Lindqvist",
+    "relation": "works_for",
+    "object": "Lowell Mills",
+    "evidence_quote": "Rufus Lindqvist joined Lowell Mills on 1 March 2008 and is still there.",
+    "confidence": 1.0,
+    "valid_from": "2008-03-01",
+    "valid_to": null
+   },
+   {
+    "subject": "Callum Lindqvist",
+    "relation": "works_for",
+    "object": "Lowell Foundry",
+    "evidence_quote": "Callum Lindqvist was on the staff of Lowell Foundry. Lindqvist started there on 26 September 2015 and handed in the keys on 12 May 2019.",
+    "confidence": 1.0,
+    "valid_from": "2015-09-26",
+    "valid_to": "2019-05-12"
+   },
+   {
+    "subject": "Callum Farrow",
+    "relation": "works_for",
+    "object": "Blackmere Shipping",
+    "evidence_quote": "Callum Farrow joined Blackmere Shipping on 30 August 2013 and left on 3 June 2016.",
+    "confidence": 1.0,
+    "valid_from": "2013-08-30",
+    "valid_to": "2016-06-03"
+   }
+  ],
+  "corpus/invented/docs/item-312.md": [
+   {
+    "subject": "Callum Hallam",
+    "relation": "works_for",
+    "object": "Orrery Textiles",
+    "evidence_quote": "Callum Hallam worked for Orrery Textiles from 20 November 2011 to 18 March 2017.",
+    "confidence": 1.0,
+    "valid_from": "2011-11-20",
+    "valid_to": "2017-03-18"
+   },
+   {
+    "subject": "Blackmere Glassworks",
+    "relation": "based_in",
+    "object": "Wexholt",
+    "evidence_quote": "Blackmere Glassworks has been run from Wexholt ever since 30 June 2011.",
+    "confidence": 1.0,
+    "valid_from": "2011-06-30",
+    "valid_to": null
+   },
+   {
+    "subject": "Leopold Dimas",
+    "relation": "works_for",
+    "object": "Blackmere Textiles",
+    "evidence_quote": "Leopold Dimas has worked for Blackmere Textiles since 11 September 2015.",
+    "confidence": 1.0,
+    "valid_from": "2015-09-11",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-314.md": [
+   {
+    "subject": "Ines Moss",
+    "relation": "works_for",
+    "object": "Sorrel Foundry",
+    "evidence_quote": "Ines Moss joined Sorrel Foundry on 16 August 2014 and left on 8 February 2020.",
+    "confidence": 1.0,
+    "valid_from": "2014-08-16",
+    "valid_to": "2020-02-08"
+   },
+   {
+    "subject": "Dora Lindqvist",
+    "relation": "works_for",
+    "object": "Varden Glassworks",
+    "evidence_quote": "Dora Lindqvist joined Varden Glassworks on 31 January 2013 and left on 19 October 2018.",
+    "confidence": 1.0,
+    "valid_from": "2013-01-31",
+    "valid_to": "2018-10-19"
+   }
+  ],
+  "corpus/invented/docs/item-315.md": [
+   {
+    "subject": "Anselm Lindqvist",
+    "relation": "mentored_by",
+    "object": "Dora Farrow",
+    "evidence_quote": "Dora Farrow took on Anselm Lindqvist as a protégé years ago, and the two still speak every week.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-316.md": [
+   {
+    "subject": "Blackmere Textiles",
+    "relation": "based_in",
+    "object": "Dunholt",
+    "evidence_quote": "Blackmere Textiles has had its head office in Dunholt since 22 November 2011.",
+    "confidence": 1.0,
+    "valid_from": "2011-11-22",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-317.md": [
+   {
+    "subject": "Callum Moss",
+    "relation": "mentored_by",
+    "object": "Anselm Lindqvist",
+    "evidence_quote": "Callum Moss credits an early apprenticeship under Anselm Lindqvist for a lifelong eye for detail.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-318.md": [
+   {
+    "subject": "Anselm Lindqvist",
+    "relation": "works_for",
+    "object": "Cinder Instruments",
+    "evidence_quote": "Anselm Lindqvist has worked for Cinder Instruments since 30 November 2022.",
+    "confidence": 1.0,
+    "valid_from": "2022-11-30",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-319.md": [
+   {
+    "subject": "Ines Moss",
+    "relation": "works_for",
+    "object": "Varden Shipping",
+    "evidence_quote": "Varden Shipping hired Ines Moss on 20 November 2021, and Ines has stayed ever since.",
+    "confidence": 1.0,
+    "valid_from": "2021-11-20",
+    "valid_to": null
+   },
+   {
+    "subject": "Leopold Karim",
+    "relation": "mentored_by",
+    "object": "Callum Lindqvist",
+    "evidence_quote": "Leopold Karim credits an early apprenticeship under Callum Lindqvist for a lifelong eye for detail.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-320.md": [
+   {
+    "subject": "Tamsin Textiles",
+    "relation": "based_in",
+    "object": "Halmouth",
+    "evidence_quote": "Tamsin Textiles has had its head office in Halmouth since 28 June 2012.",
+    "confidence": 1.0,
+    "valid_from": "2012-06-28",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-321.md": [
+   {
+    "subject": "Ines Hallam",
+    "relation": "mentored_by",
+    "object": "Maren Vasko",
+    "evidence_quote": "Asked who taught them the trade, Ines Hallam named Maren Vasko without hesitating.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Brigid Hallam",
+    "relation": "works_for",
+    "object": "Varden Mills",
+    "evidence_quote": "Brigid Hallam worked for Varden Mills from 27 October 2009 to 4 December 2014.",
+    "confidence": 1.0,
+    "valid_from": "2009-10-27",
+    "valid_to": "2014-12-04"
+   }
+  ],
+  "corpus/invented/docs/item-323.md": [
+   {
+    "subject": "Halholt",
+    "relation": "in_province",
+    "object": "Carrowmark",
+    "evidence_quote": "Halholt, in Carrowmark, recorded its wettest spring in a decade.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Leopold Lindqvist",
+    "relation": "works_for",
+    "object": "Varden Textiles",
+    "evidence_quote": "Leopold Lindqvist has worked for Varden Textiles since 5 February 2010.",
+    "confidence": 1.0,
+    "valid_from": "2010-02-05",
+    "valid_to": null
+   },
+   {
+    "subject": "Orrery Mills",
+    "relation": "based_in",
+    "object": "Wexbridge",
+    "evidence_quote": "On 26 January 2020 Orrery Mills opened its present headquarters in Wexbridge.",
+    "confidence": 1.0,
+    "valid_from": "2020-01-26",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-324.md": [
+   {
+    "subject": "Brigid Farrow",
+    "relation": "works_for",
+    "object": "Pell Foundry",
+    "evidence_quote": "Payroll records place Brigid Farrow at Pell Foundry between 25 January 2016 and 19 September 2019.",
+    "confidence": 1.0,
+    "valid_from": "2016-01-25",
+    "valid_to": "2019-09-19"
+   }
+  ],
+  "corpus/invented/docs/item-325.md": [
+   {
+    "subject": "Tobias Lindqvist",
+    "relation": "works_for",
+    "object": "Blackmere Instruments",
+    "evidence_quote": "Tobias Lindqvist has worked for Blackmere Instruments since 15 January 2017.",
+    "confidence": 1.0,
+    "valid_from": "2017-01-15",
+    "valid_to": null
+   },
+   {
+    "subject": "Tobias Thorne",
+    "relation": "works_for",
+    "object": "Cinder Glassworks",
+    "evidence_quote": "Payroll records place Tobias Thorne at Cinder Glassworks between 10 April 2019 and 10 December 2021.",
+    "confidence": 1.0,
+    "valid_from": "2019-04-10",
+    "valid_to": "2021-12-10"
+   }
+  ],
+  "corpus/invented/docs/item-326.md": [
+   {
+    "subject": "Sorrel Instruments",
+    "relation": "owned_by",
+    "object": "Lowell Mills",
+    "evidence_quote": "Sorrel Instruments has been a wholly owned subsidiary of Lowell Mills since 7 July 2008.",
+    "confidence": 1.0,
+    "valid_from": "2008-07-07",
+    "valid_to": null
+   },
+   {
+    "subject": "Callum Thorne",
+    "relation": "works_for",
+    "object": "Blackmere Glassworks",
+    "evidence_quote": "Callum Thorne was on the staff of Blackmere Glassworks. Thorne started there on 15 March 2015 and handed in the keys on 20 March 2020.",
+    "confidence": 1.0,
+    "valid_from": "2015-03-15",
+    "valid_to": "2020-03-20"
+   }
+  ],
+  "corpus/invented/docs/item-328.md": [
+   {
+    "subject": "Maren Hallam",
+    "relation": "works_for",
+    "object": "Sorrel Instruments",
+    "evidence_quote": "Maren Hallam joined Sorrel Instruments on 9 February 2013 and left on 22 May 2018.",
+    "confidence": 1.0,
+    "valid_from": "2013-02-09",
+    "valid_to": "2018-05-22"
+   },
+   {
+    "subject": "Dora Okereke",
+    "relation": "mentored_by",
+    "object": "Maren Farrow",
+    "evidence_quote": "Dora Okereke credits an early apprenticeship under Maren Farrow for a lifelong eye for detail.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-329.md": [
+   {
+    "subject": "Rufus Farrow",
+    "relation": "mentored_by",
+    "object": "Anselm Okereke",
+    "evidence_quote": "Rufus Farrow credits an early apprenticeship under Anselm Okereke for a lifelong eye for detail.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-330.md": [
+   {
+    "subject": "Ines Vasko",
+    "relation": "works_for",
+    "object": "Orrery Foundry",
+    "evidence_quote": "Orrery Foundry hired Ines Vasko on 18 December 2023, and Ines has stayed ever since.",
+    "confidence": 1.0,
+    "valid_from": "2023-12-18",
+    "valid_to": null
+   },
+   {
+    "subject": "Sanna Okereke",
+    "relation": "works_for",
+    "object": "Orrery Shipping",
+    "evidence_quote": "Sanna Okereke joined Orrery Shipping on 16 August 2021 and is still there.",
+    "confidence": 1.0,
+    "valid_from": "2021-08-16",
+    "valid_to": null
+   },
+   {
+    "subject": "Sorrel Foundry",
+    "relation": "based_in",
+    "object": "Ashwick",
+    "evidence_quote": "Sorrel Foundry has had its head office in Ashwick since 20 November 2021.",
+    "confidence": 1.0,
+    "valid_from": "2021-11-20",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-331.md": [
+   {
+    "subject": "Dora Achterberg",
+    "relation": "works_for",
+    "object": "Tamsin Mills",
+    "evidence_quote": "Dora Achterberg worked for Tamsin Mills from 15 July 2009 to 2 February 2012.",
+    "confidence": 1.0,
+    "valid_from": "2009-07-15",
+    "valid_to": "2012-02-02"
+   }
+  ],
+  "corpus/invented/docs/item-333.md": [
+   {
+    "subject": "Maren Hallam",
+    "relation": "works_for",
+    "object": "Orrery Foundry",
+    "evidence_quote": "Maren Hallam worked for Orrery Foundry from 18 August 2019 to 9 August 2023.",
+    "confidence": 1.0,
+    "valid_from": "2019-08-18",
+    "valid_to": "2023-08-09"
+   },
+   {
+    "subject": "Odette Lindqvist",
+    "relation": "works_for",
+    "object": "Varden Foundry",
+    "evidence_quote": "Odette Lindqvist joined Varden Foundry on 24 August 2015 and is still there.",
+    "confidence": 1.0,
+    "valid_from": "2015-08-24",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-335.md": [
+   {
+    "subject": "Callum Vasko",
+    "relation": "works_for",
+    "object": "Varden Instruments",
+    "evidence_quote": "Callum Vasko has worked for Varden Instruments since 12 February 2008.",
+    "confidence": 1.0,
+    "valid_from": "2008-02-12",
+    "valid_to": null
+   },
+   {
+    "subject": "Blackmere Instruments",
+    "relation": "based_in",
+    "object": "Kelbridge",
+    "evidence_quote": "Blackmere Instruments has been run from Kelbridge ever since 25 March 2023.",
+    "confidence": 1.0,
+    "valid_from": "2023-03-25",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-337.md": [
+   {
+    "subject": "Tamsin Mills",
+    "relation": "based_in",
+    "object": "Marmouth",
+    "evidence_quote": "Old letterheads show Tamsin Mills headquartered in Marmouth; the lease ran from 27 November 2013 to 3 November 2016.",
+    "confidence": 1.0,
+    "valid_from": "2013-11-27",
+    "valid_to": "2016-11-03"
+   }
+  ],
+  "corpus/invented/docs/item-338.md": [
+   {
+    "subject": "Maren Vasko",
+    "relation": "works_for",
+    "object": "Harrow Mills",
+    "evidence_quote": "Maren Vasko has worked for Harrow Mills since 5 May 2022.",
+    "confidence": 1.0,
+    "valid_from": "2022-05-05",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-339.md": [
+   {
+    "subject": "Tamsin Mills",
+    "relation": "based_in",
+    "object": "Wexmouth",
+    "evidence_quote": "Old letterheads show Tamsin Mills headquartered in Wexmouth; the lease ran from 4 November 2016 to 15 October 2019.",
+    "confidence": 1.0,
+    "valid_from": "2016-11-04",
+    "valid_to": "2019-10-15"
+   }
+  ],
+  "corpus/invented/docs/item-340.md": [
+   {
+    "subject": "Tobias Vasko",
+    "relation": "mentored_by",
+    "object": "Tobias Dimas",
+    "evidence_quote": "Tobias Vasko was mentored by Tobias Dimas.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-341.md": [
+   {
+    "subject": "Sanna Lindqvist",
+    "relation": "mentored_by",
+    "object": "Dora Hallam",
+    "evidence_quote": "Asked who taught them the trade, Sanna Lindqvist named Dora Hallam without hesitating.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Rufus Vasko",
+    "relation": "works_for",
+    "object": "Sorrel Mills",
+    "evidence_quote": "Rufus Vasko joined Sorrel Mills on 4 May 2018 and is still there.",
+    "confidence": 1.0,
+    "valid_from": "2018-05-04",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-345.md": [
+   {
+    "subject": "Torwick",
+    "relation": "in_province",
+    "object": "Lower Venn",
+    "evidence_quote": "Torwick, in Lower Venn, recorded its wettest spring in a decade.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Sanna Farrow",
+    "relation": "mentored_by",
+    "object": "Brigid Farrow",
+    "evidence_quote": "Sanna Farrow credits an early apprenticeship under Brigid Farrow for a lifelong eye for detail.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-346.md": [
+   {
+    "subject": "Sanna Thorne",
+    "relation": "mentored_by",
+    "object": "Odette Vasko",
+    "evidence_quote": "Sanna Thorne credits an early apprenticeship under Odette Vasko for a lifelong eye for detail.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-347.md": [
+   {
+    "subject": "Maren Thorne",
+    "relation": "mentored_by",
+    "object": "Maren Moss",
+    "evidence_quote": "Maren Moss took on Maren Thorne as a protégé years ago, and the two still speak every week.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-349.md": [
+   {
+    "subject": "Tobias Moss",
+    "relation": "works_for",
+    "object": "Lowell Textiles",
+    "evidence_quote": "Tobias Moss joined Lowell Textiles on 16 October 2011 and is still there.",
+    "confidence": 1.0,
+    "valid_from": "2011-10-16",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-350.md": [
+   {
+    "subject": "Anselm Okereke",
+    "relation": "works_for",
+    "object": "Orrery Foundry",
+    "evidence_quote": "Payroll records place Anselm Okereke at Orrery Foundry between 1 May 2019 and 28 June 2022.",
+    "confidence": 1.0,
+    "valid_from": "2019-05-01",
+    "valid_to": "2022-06-28"
+   },
+   {
+    "subject": "Lowell Mills",
+    "relation": "based_in",
+    "object": "Ashholt",
+    "evidence_quote": "Lowell Mills kept its head office in Ashholt from 24 January 2013 until 6 October 2019.",
+    "confidence": 1.0,
+    "valid_from": "2013-01-24",
+    "valid_to": "2019-10-06"
+   }
+  ],
+  "corpus/invented/docs/item-351.md": [
+   {
+    "subject": "Sanna Dimas",
+    "relation": "works_for",
+    "object": "Sorrel Shipping",
+    "evidence_quote": "Sanna Dimas has worked for Sorrel Shipping since 17 August 2012.",
+    "confidence": 1.0,
+    "valid_from": "2012-08-17",
+    "valid_to": null
+   },
+   {
+    "subject": "Leopold Hallam",
+    "relation": "mentored_by",
+    "object": "Odette Hallam",
+    "evidence_quote": "Asked who taught them the trade, Leopold Hallam named Odette Hallam without hesitating.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-352.md": [
+   {
+    "subject": "Maren Vasko",
+    "relation": "works_for",
+    "object": "Tamsin Shipping",
+    "evidence_quote": "Payroll records place Maren Vasko at Tamsin Shipping between 17 December 2014 and 11 April 2017.",
+    "confidence": 1.0,
+    "valid_from": "2014-12-17",
+    "valid_to": "2017-04-11"
+   },
+   {
+    "subject": "Odette Hallam",
+    "relation": "works_for",
+    "object": "Cinder Glassworks",
+    "evidence_quote": "Odette Hallam worked for Cinder Glassworks from 8 January 2017 to 6 June 2022.",
+    "confidence": 1.0,
+    "valid_from": "2017-01-08",
+    "valid_to": "2022-06-06"
+   }
+  ],
+  "corpus/invented/docs/item-355.md": [
+   {
+    "subject": "Rufus Thorne",
+    "relation": "works_for",
+    "object": "Cinder Foundry",
+    "evidence_quote": "Rufus Thorne has worked for Cinder Foundry since 8 April 2023.",
+    "confidence": 1.0,
+    "valid_from": "2023-04-08",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-356.md": [
+   {
+    "subject": "Orrery Glassworks",
+    "relation": "based_in",
+    "object": "Wexholt",
+    "evidence_quote": "Orrery Glassworks has been run from Wexholt ever since 18 January 2008.",
+    "confidence": 1.0,
+    "valid_from": "2008-01-18",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-357.md": [
+   {
+    "subject": "Rufus Thorne",
+    "relation": "works_for",
+    "object": "Orrery Mills",
+    "evidence_quote": "Rufus Thorne was on the staff of Orrery Mills. Thorne started there on 26 October 2010 and handed in the keys on 7 March 2014.",
+    "confidence": 1.0,
+    "valid_from": "2010-10-26",
+    "valid_to": "2014-03-07"
+   }
+  ],
+  "corpus/invented/docs/item-358.md": [
+   {
+    "subject": "Brigid Achterberg",
+    "relation": "works_for",
+    "object": "Tamsin Glassworks",
+    "evidence_quote": "Brigid Achterberg has worked for Tamsin Glassworks since 8 November 2021.",
+    "confidence": 1.0,
+    "valid_from": "2021-11-08",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-359.md": [
+   {
+    "subject": "Tobias Karim",
+    "relation": "works_for",
+    "object": "Varden Instruments",
+    "evidence_quote": "Tobias Karim has worked for Varden Instruments since 3 September 2014.",
+    "confidence": 1.0,
+    "valid_from": "2014-09-03",
+    "valid_to": null
+   },
+   {
+    "subject": "Lowell Mills",
+    "relation": "based_in",
+    "object": "Dunstow",
+    "evidence_quote": "Between 11 February 2009 and 23 January 2013, Lowell Mills was run from Dunstow.",
+    "confidence": 1.0,
+    "valid_from": "2009-02-11",
+    "valid_to": "2013-01-23"
+   },
+   {
+    "subject": "Maren Achterberg",
+    "relation": "works_for",
+    "object": "Harrow Textiles",
+    "evidence_quote": "Payroll records place Maren Achterberg at Harrow Textiles between 4 December 2018 and 17 January 2023.",
+    "confidence": 1.0,
+    "valid_from": "2018-12-04",
+    "valid_to": "2023-01-17"
+   }
+  ],
+  "corpus/invented/docs/item-360.md": [
+   {
+    "subject": "Quillon Textiles",
+    "relation": "owned_by",
+    "object": "Lowell Instruments",
+    "evidence_quote": "Since 18 February 2011, Quillon Textiles has belonged to Lowell Instruments.",
+    "confidence": 1.0,
+    "valid_from": "2011-02-18",
+    "valid_to": null
+   },
+   {
+    "subject": "Ines Hallam",
+    "relation": "works_for",
+    "object": "Lowell Foundry",
+    "evidence_quote": "Ines Hallam worked for Lowell Foundry from 11 April 2011 to 10 May 2013.",
+    "confidence": 1.0,
+    "valid_from": "2011-04-11",
+    "valid_to": "2013-05-10"
+   }
+  ],
+  "corpus/invented/docs/item-361.md": [
+   {
+    "subject": "Piet Thorne",
+    "relation": "mentored_by",
+    "object": "Brigid Lindqvist",
+    "evidence_quote": "Piet Thorne was mentored by Brigid Lindqvist.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Dora Lindqvist",
+    "relation": "works_for",
+    "object": "Cinder Instruments",
+    "evidence_quote": "Dora Lindqvist joined Cinder Instruments on 20 October 2018 and is still there.",
+    "confidence": 1.0,
+    "valid_from": "2018-10-20",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-362.md": [
+   {
+    "subject": "Piet Farrow",
+    "relation": "mentored_by",
+    "object": "Tobias Farrow",
+    "evidence_quote": "Asked who taught them the trade, Piet Farrow named Tobias Farrow without hesitating.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-367.md": [
+   {
+    "subject": "Anselm Okereke",
+    "relation": "works_for",
+    "object": "Harrow Shipping",
+    "evidence_quote": "Anselm Okereke joined Harrow Shipping on 6 March 2023 and is still there.",
+    "confidence": 1.0,
+    "valid_from": "2023-03-06",
+    "valid_to": null
+   },
+   {
+    "subject": "Anselm Thorne",
+    "relation": "works_for",
+    "object": "Tamsin Glassworks",
+    "evidence_quote": "Anselm Thorne joined Tamsin Glassworks on 18 September 2009 and left on 28 April 2012.",
+    "confidence": 1.0,
+    "valid_from": "2009-09-18",
+    "valid_to": "2012-04-28"
+   },
+   {
+    "subject": "Tormouth",
+    "relation": "in_province",
+    "object": "Upper Thessaly Vale",
+    "evidence_quote": "Tormouth lies in Upper Thessaly Vale",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-368.md": [
+   {
+    "subject": "Anselm Dimas",
+    "relation": "works_for",
+    "object": "Varden Mills",
+    "evidence_quote": "Anselm Dimas has worked for Varden Mills since 27 May 2013.",
+    "confidence": 1.0,
+    "valid_from": "2013-05-27",
+    "valid_to": null
+   },
+   {
+    "subject": "Penmouth",
+    "relation": "in_province",
+    "object": "Brannock",
+    "evidence_quote": "Penmouth lies in Brannock",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-370.md": [
+   {
+    "subject": "Tobias Vasko",
+    "relation": "works_for",
+    "object": "Tamsin Glassworks",
+    "evidence_quote": "Tamsin Glassworks hired Tobias Vasko on 31 October 2023, and Tobias has stayed ever since.",
+    "confidence": 1.0,
+    "valid_from": "2023-10-31",
+    "valid_to": null
+   },
+   {
+    "subject": "Piet Achterberg",
+    "relation": "works_for",
+    "object": "Tamsin Instruments",
+    "evidence_quote": "Piet Achterberg has worked for Tamsin Instruments since 6 December 2010.",
+    "confidence": 1.0,
+    "valid_from": "2010-12-06",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-371.md": [
+   {
+    "subject": "Leopold Moss",
+    "relation": "works_for",
+    "object": "Cinder Mills",
+    "evidence_quote": "Leopold Moss joined Cinder Mills on 9 February 2008 and left on 11 August 2013.",
+    "confidence": 1.0,
+    "valid_from": "2008-02-09",
+    "valid_to": "2013-08-11"
+   }
+  ],
+  "corpus/invented/docs/item-372.md": [
+   {
+    "subject": "Orrery Textiles",
+    "relation": "based_in",
+    "object": "Kelstow",
+    "evidence_quote": "Between 24 July 2011 and 24 April 2018, Orrery Textiles was run from Kelstow.",
+    "confidence": 1.0,
+    "valid_from": "2011-07-24",
+    "valid_to": "2018-04-24"
+   }
+  ],
+  "corpus/invented/docs/item-374.md": [
+   {
+    "subject": "Odette Achterberg",
+    "relation": "works_for",
+    "object": "Sorrel Foundry",
+    "evidence_quote": "Payroll records place Odette Achterberg at Sorrel Foundry between 1 August 2010 and 16 December 2015.",
+    "confidence": 1.0,
+    "valid_from": "2010-08-01",
+    "valid_to": "2015-12-16"
+   }
+  ],
+  "corpus/invented/docs/item-376.md": [
+   {
+    "subject": "Quillon Mills",
+    "relation": "based_in",
+    "object": "Halbridge",
+    "evidence_quote": "Quillon Mills has been run from Halbridge ever since 10 June 2008.",
+    "confidence": 1.0,
+    "valid_from": "2008-06-10",
+    "valid_to": null
+   },
+   {
+    "subject": "Maren Karim",
+    "relation": "works_for",
+    "object": "Cinder Shipping",
+    "evidence_quote": "Maren Karim has worked for Cinder Shipping since 4 June 2009.",
+    "confidence": 1.0,
+    "valid_from": "2009-06-04",
+    "valid_to": null
+   },
+   {
+    "subject": "Sanna Dimas",
+    "relation": "works_for",
+    "object": "Cinder Shipping",
+    "evidence_quote": "Payroll records place Sanna Dimas at Cinder Shipping between 10 December 2009 and 16 August 2012.",
+    "confidence": 1.0,
+    "valid_from": "2009-12-10",
+    "valid_to": "2012-08-16"
+   }
+  ],
+  "corpus/invented/docs/item-377.md": [
+   {
+    "subject": "Maren Achterberg",
+    "relation": "mentored_by",
+    "object": "Brigid Achterberg",
+    "evidence_quote": "Asked who taught them the trade, Maren Achterberg named Brigid Achterberg without hesitating.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-380.md": [
+   {
+    "subject": "Callum Karim",
+    "relation": "works_for",
+    "object": "Lowell Mills",
+    "evidence_quote": "Lowell Mills hired Callum Karim on 7 June 2011, and Callum has stayed ever since.",
+    "confidence": 1.0,
+    "valid_from": "2011-06-07",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-381.md": [
+   {
+    "subject": "Rufus Lindqvist",
+    "relation": "mentored_by",
+    "object": "Dora Hallam",
+    "evidence_quote": "Rufus Lindqvist credits an early apprenticeship under Dora Hallam for a lifelong eye for detail.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Piet Vasko",
+    "relation": "works_for",
+    "object": "Pell Shipping",
+    "evidence_quote": "Pell Shipping hired Piet Vasko on 1 May 2011, and Piet has stayed ever since.",
+    "confidence": 1.0,
+    "valid_from": "2011-05-01",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-382.md": [
+   {
+    "subject": "Lowell Shipping",
+    "relation": "owned_by",
+    "object": "Sorrel Mills",
+    "evidence_quote": "Sorrel Mills bought Lowell Shipping on 12 February 2010 and sold it on 16 August 2012.",
+    "confidence": 1.0,
+    "valid_from": "2010-02-12",
+    "valid_to": "2012-08-16"
+   },
+   {
+    "subject": "Pell Instruments",
+    "relation": "based_in",
+    "object": "Marmouth",
+    "evidence_quote": "On 28 November 2014 Pell Instruments opened its present headquarters in Marmouth.",
+    "confidence": 1.0,
+    "valid_from": "2014-11-28",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-383.md": [
+   {
+    "subject": "Ines Farrow",
+    "relation": "works_for",
+    "object": "Sorrel Textiles",
+    "evidence_quote": "Sorrel Textiles hired Ines Farrow on 21 February 2022, and Ines has stayed ever since.",
+    "confidence": 1.0,
+    "valid_from": "2022-02-21",
+    "valid_to": null
+   },
+   {
+    "subject": "Blackmere Shipping",
+    "relation": "owned_by",
+    "object": "Sorrel Foundry",
+    "evidence_quote": "Blackmere Shipping has been a wholly owned subsidiary of Sorrel Foundry since 13 August 2013.",
+    "confidence": 1.0,
+    "valid_from": "2013-08-13",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-384.md": [
+   {
+    "subject": "Odette Thorne",
+    "relation": "works_for",
+    "object": "Pell Mills",
+    "evidence_quote": "Pell Mills hired Odette Thorne on 25 January 2008, and Odette has stayed ever since.",
+    "confidence": 1.0,
+    "valid_from": "2008-01-25",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-386.md": [
+   {
+    "subject": "Callum Farrow",
+    "relation": "works_for",
+    "object": "Quillon Glassworks",
+    "evidence_quote": "Callum Farrow worked for Quillon Glassworks from 4 June 2016 to 16 March 2021.",
+    "confidence": 1.0,
+    "valid_from": "2016-06-04",
+    "valid_to": "2021-03-16"
+   },
+   {
+    "subject": "Ines Farrow",
+    "relation": "works_for",
+    "object": "Lowell Textiles",
+    "evidence_quote": "Payroll records place Ines Farrow at Lowell Textiles between 12 November 2015 and 20 February 2022.",
+    "confidence": 1.0,
+    "valid_from": "2015-11-12",
+    "valid_to": "2022-02-20"
+   }
+  ],
+  "corpus/invented/docs/item-387.md": [
+   {
+    "subject": "Sorrel Foundry",
+    "relation": "based_in",
+    "object": "Marmouth",
+    "evidence_quote": "Sorrel Foundry kept its head office in Marmouth from 15 July 2008 until 28 September 2010.",
+    "confidence": 1.0,
+    "valid_from": "2008-07-15",
+    "valid_to": "2010-09-28"
+   },
+   {
+    "subject": "Blackmere Instruments",
+    "relation": "owned_by",
+    "object": "Harrow Foundry",
+    "evidence_quote": "Since 13 January 2018, Blackmere Instruments has belonged to Harrow Foundry.",
+    "confidence": 1.0,
+    "valid_from": "2018-01-13",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-389.md": [
+   {
+    "subject": "Leopold Achterberg",
+    "relation": "works_for",
+    "object": "Orrery Shipping",
+    "evidence_quote": "Leopold Achterberg worked for Orrery Shipping from 10 November 2016 to 8 April 2023.",
+    "confidence": 1.0,
+    "valid_from": "2016-11-10",
+    "valid_to": "2023-04-08"
+   },
+   {
+    "subject": "Odette Okereke",
+    "relation": "works_for",
+    "object": "Harrow Foundry",
+    "evidence_quote": "Odette Okereke has worked for Harrow Foundry since 17 April 2024.",
+    "confidence": 1.0,
+    "valid_from": "2024-04-17",
+    "valid_to": null
+   },
+   {
+    "subject": "Maren Achterberg",
+    "relation": "works_for",
+    "object": "Sorrel Mills",
+    "evidence_quote": "Maren Achterberg has worked for Sorrel Mills since 6 October 2023.",
+    "confidence": 1.0,
+    "valid_from": "2023-10-06",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-390.md": [
+   {
+    "subject": "Callum Karim",
+    "relation": "works_for",
+    "object": "Pell Shipping",
+    "evidence_quote": "Callum Karim was on the staff of Pell Shipping. Karim started there on 14 March 2008 and handed in the keys on 3 August 2010.",
+    "confidence": 1.0,
+    "valid_from": "2008-03-14",
+    "valid_to": "2010-08-03"
+   }
+  ],
+  "corpus/invented/docs/item-391.md": [
+   {
+    "subject": "Maren Hallam",
+    "relation": "works_for",
+    "object": "Varden Foundry",
+    "evidence_quote": "Maren Hallam was on the staff of Varden Foundry. Hallam started there on 27 February 2008 and handed in the keys on 8 February 2013.",
+    "confidence": 1.0,
+    "valid_from": "2008-02-27",
+    "valid_to": "2013-02-08"
+   }
+  ],
+  "corpus/invented/docs/item-392.md": [
+   {
+    "subject": "Dora Farrow",
+    "relation": "mentored_by",
+    "object": "Ines Farrow",
+    "evidence_quote": "Dora Farrow credits an early apprenticeship under Ines Farrow for a lifelong eye for detail.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-394.md": [
+   {
+    "subject": "Lowell Mills",
+    "relation": "based_in",
+    "object": "Marholt",
+    "evidence_quote": "On 7 October 2019 Lowell Mills opened its present headquarters in Marholt.",
+    "confidence": 1.0,
+    "valid_from": "2019-10-07",
+    "valid_to": null
+   },
+   {
+    "subject": "Blackmere Foundry",
+    "relation": "based_in",
+    "object": "Dunholt",
+    "evidence_quote": "Between 23 October 2009 and 25 April 2015, Blackmere Foundry was run from Dunholt.",
+    "confidence": 1.0,
+    "valid_from": "2009-10-23",
+    "valid_to": "2015-04-25"
+   }
+  ],
+  "corpus/invented/docs/item-397.md": [
+   {
+    "subject": "Varden Foundry",
+    "relation": "based_in",
+    "object": "Penholt",
+    "evidence_quote": "Varden Foundry has had its head office in Penholt since 9 May 2008.",
+    "confidence": 1.0,
+    "valid_from": "2008-05-09",
+    "valid_to": null
+   },
+   {
+    "subject": "Leopold Hallam",
+    "relation": "works_for",
+    "object": "Cinder Shipping",
+    "evidence_quote": "Leopold Hallam joined Cinder Shipping on 17 July 2023 and is still there.",
+    "confidence": 1.0,
+    "valid_from": "2023-07-17",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-398.md": [
+   {
+    "subject": "Ines Thorne",
+    "relation": "mentored_by",
+    "object": "Callum Hallam",
+    "evidence_quote": "Callum Hallam took on Ines Thorne as a protégé years ago",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Rufus Vasko",
+    "relation": "works_for",
+    "object": "Cinder Instruments",
+    "evidence_quote": "Rufus Vasko worked for Cinder Instruments from 10 December 2010 to 24 December 2015.",
+    "confidence": 1.0,
+    "valid_from": "2010-12-10",
+    "valid_to": "2015-12-24"
+   }
+  ],
+  "corpus/invented/docs/item-399.md": [
+   {
+    "subject": "Odette Okereke",
+    "relation": "works_for",
+    "object": "Quillon Mills",
+    "evidence_quote": "Odette Okereke was on the staff of Quillon Mills. Okereke started there on 21 March 2017 and handed in the keys on 19 March 2023.",
+    "confidence": 1.0,
+    "valid_from": "2017-03-21",
+    "valid_to": "2023-03-19"
+   },
+   {
+    "subject": "Anselm Okereke",
+    "relation": "works_for",
+    "object": "Sorrel Shipping",
+    "evidence_quote": "Payroll records place Anselm Okereke at Sorrel Shipping between 21 January 2017 and 30 April 2019.",
+    "confidence": 1.0,
+    "valid_from": "2017-01-21",
+    "valid_to": "2019-04-30"
+   },
+   {
+    "subject": "Maren Thorne",
+    "relation": "works_for",
+    "object": "Lowell Textiles",
+    "evidence_quote": "Maren Thorne worked for Lowell Textiles from 14 July 2010 to 26 September 2012.",
+    "confidence": 1.0,
+    "valid_from": "2010-07-14",
+    "valid_to": "2012-09-26"
+   }
+  ],
+  "corpus/invented/docs/item-401.md": [
+   {
+    "subject": "Piet Farrow",
+    "relation": "works_for",
+    "object": "Quillon Shipping",
+    "evidence_quote": "Piet Farrow joined Quillon Shipping on 7 May 2021 and is still there.",
+    "confidence": 1.0,
+    "valid_from": "2021-05-07",
+    "valid_to": null
+   },
+   {
+    "subject": "Tobias Thorne",
+    "relation": "works_for",
+    "object": "Pell Foundry",
+    "evidence_quote": "Tobias Thorne joined Pell Foundry on 28 December 2012 and left on 18 September 2018.",
+    "confidence": 1.0,
+    "valid_from": "2012-12-28",
+    "valid_to": "2018-09-18"
+   },
+   {
+    "subject": "Cinder Mills",
+    "relation": "based_in",
+    "object": "Ashstow",
+    "evidence_quote": "Cinder Mills has had its head office in Ashstow since 27 February 2009.",
+    "confidence": 1.0,
+    "valid_from": "2009-02-27",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-402.md": [
+   {
+    "subject": "Tamsin Instruments",
+    "relation": "owned_by",
+    "object": "Orrery Foundry",
+    "evidence_quote": "For a spell, 12 September 2008 to 23 May 2014, Tamsin Instruments was a subsidiary of Orrery Foundry.",
+    "confidence": 1.0,
+    "valid_from": "2008-09-12",
+    "valid_to": "2014-05-23"
+   },
+   {
+    "subject": "Kelbridge",
+    "relation": "in_province",
+    "object": "Upper Thessaly Vale",
+    "evidence_quote": "The provincial council of Upper Thessaly Vale confirmed new lighting for the market square in Kelbridge, one of its towns.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-404.md": [
+   {
+    "subject": "Tamsin Textiles",
+    "relation": "owned_by",
+    "object": "Pell Instruments",
+    "evidence_quote": "Since 3 May 2010, Tamsin Textiles has belonged to Pell Instruments.",
+    "confidence": 1.0,
+    "valid_from": "2010-05-03",
+    "valid_to": null
+   },
+   {
+    "subject": "Rufus Thorne",
+    "relation": "works_for",
+    "object": "Varden Glassworks",
+    "evidence_quote": "Rufus Thorne was on the staff of Varden Glassworks. Thorne started there on 22 November 2015 and handed in the keys on 8 November 2017.",
+    "confidence": 1.0,
+    "valid_from": "2015-11-22",
+    "valid_to": "2017-11-08"
+   }
+  ],
+  "corpus/invented/docs/item-406.md": [
+   {
+    "subject": "Leopold Vasko",
+    "relation": "works_for",
+    "object": "Tamsin Foundry",
+    "evidence_quote": "Leopold Vasko joined Tamsin Foundry on 12 August 2011 and left on 15 March 2015.",
+    "confidence": 1.0,
+    "valid_from": "2011-08-12",
+    "valid_to": "2015-03-15"
+   },
+   {
+    "subject": "Leopold Thorne",
+    "relation": "works_for",
+    "object": "Lowell Glassworks",
+    "evidence_quote": "Leopold Thorne joined Lowell Glassworks on 19 July 2018 and left on 5 January 2021.",
+    "confidence": 1.0,
+    "valid_from": "2018-07-19",
+    "valid_to": "2021-01-05"
+   }
+  ],
+  "corpus/invented/docs/item-407.md": [
+   {
+    "subject": "Brigid Thorne",
+    "relation": "works_for",
+    "object": "Quillon Foundry",
+    "evidence_quote": "Brigid Thorne joined Quillon Foundry on 2 November 2021 and is still there.",
+    "confidence": 1.0,
+    "valid_from": "2021-11-02",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-408.md": [
+   {
+    "subject": "Orrery Mills",
+    "relation": "based_in",
+    "object": "Kelbridge",
+    "evidence_quote": "Old letterheads show Orrery Mills headquartered in Kelbridge; the lease ran from 9 September 2008 to 9 December 2013.",
+    "confidence": 1.0,
+    "valid_from": "2008-09-09",
+    "valid_to": "2013-12-09"
+   },
+   {
+    "subject": "Lowell Textiles",
+    "relation": "based_in",
+    "object": "Ashstow",
+    "evidence_quote": "Old letterheads show Lowell Textiles headquartered in Ashstow; the lease ran from 4 February 2008 to 11 May 2011.",
+    "confidence": 1.0,
+    "valid_from": "2008-02-04",
+    "valid_to": "2011-05-11"
+   }
+  ],
+  "corpus/invented/docs/item-409.md": [
+   {
+    "subject": "Lowell Shipping",
+    "relation": "owned_by",
+    "object": "Orrery Textiles",
+    "evidence_quote": "Lowell Shipping has been a wholly owned subsidiary of Orrery Textiles since 17 August 2012.",
+    "confidence": 1.0,
+    "valid_from": "2012-08-17",
+    "valid_to": null
+   },
+   {
+    "subject": "Sorrel Shipping",
+    "relation": "based_in",
+    "object": "Marbridge",
+    "evidence_quote": "Between 22 July 2016 and 8 December 2020, Sorrel Shipping was run from Marbridge.",
+    "confidence": 1.0,
+    "valid_from": "2016-07-22",
+    "valid_to": "2020-12-08"
+   }
+  ],
+  "corpus/invented/docs/item-412.md": [
+   {
+    "subject": "Callum Farrow",
+    "relation": "works_for",
+    "object": "Harrow Shipping",
+    "evidence_quote": "Callum Farrow joined Harrow Shipping on 14 June 2010 and left on 29 August 2013.",
+    "confidence": 1.0,
+    "valid_from": "2010-06-14",
+    "valid_to": "2013-08-29"
+   },
+   {
+    "subject": "Brigid Farrow",
+    "relation": "works_for",
+    "object": "Pell Foundry",
+    "evidence_quote": "Pell Foundry hired Brigid Farrow on 10 April 2024, and Brigid has stayed ever since.",
+    "confidence": 1.0,
+    "valid_from": "2024-04-10",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-413.md": [
+   {
+    "subject": "Blackmere Shipping",
+    "relation": "owned_by",
+    "object": "Harrow Shipping",
+    "evidence_quote": "Harrow Shipping bought Blackmere Shipping on 14 February 2009 and sold it on 12 August 2013.",
+    "confidence": 1.0,
+    "valid_from": "2009-02-14",
+    "valid_to": "2013-08-12"
+   }
+  ],
+  "corpus/invented/docs/item-414.md": [
+   {
+    "subject": "Pell Instruments",
+    "relation": "based_in",
+    "object": "Wexholt",
+    "evidence_quote": "Pell Instruments kept its head office in Wexholt from 25 March 2011 until 27 November 2014.",
+    "confidence": 1.0,
+    "valid_from": "2011-03-25",
+    "valid_to": "2014-11-27"
+   },
+   {
+    "subject": "Sanna Farrow",
+    "relation": "works_for",
+    "object": "Lowell Shipping",
+    "evidence_quote": "Sanna Farrow joined Lowell Shipping on 1 March 2018 and is still there.",
+    "confidence": 1.0,
+    "valid_from": "2018-03-01",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-415.md": [
+   {
+    "subject": "Kelholt",
+    "relation": "in_province",
+    "object": "Lower Venn",
+    "evidence_quote": "Kelholt, in Lower Venn, recorded its wettest spring in a decade.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-416.md": [
+   {
+    "subject": "Penholt",
+    "relation": "in_province",
+    "object": "Carrowmark",
+    "evidence_quote": "Penholt, in Carrowmark, recorded its wettest spring in a decade.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Varden Mills",
+    "relation": "based_in",
+    "object": "Torstow",
+    "evidence_quote": "Varden Mills has been run from Torstow ever since 31 March 2008.",
+    "confidence": 1.0,
+    "valid_from": "2008-03-31",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-417.md": [
+   {
+    "subject": "Lowell Foundry",
+    "relation": "based_in",
+    "object": "Kelmouth",
+    "evidence_quote": "Lowell Foundry has had its head office in Kelmouth since 3 May 2022.",
+    "confidence": 1.0,
+    "valid_from": "2022-05-03",
+    "valid_to": null
+   },
+   {
+    "subject": "Sorrel Mills",
+    "relation": "based_in",
+    "object": "Penmouth",
+    "evidence_quote": "Old letterheads show Sorrel Mills headquartered in Penmouth; the lease ran from 4 March 2009 to 25 April 2012.",
+    "confidence": 1.0,
+    "valid_from": "2009-03-04",
+    "valid_to": "2012-04-25"
+   }
+  ],
+  "corpus/invented/docs/item-418.md": [
+   {
+    "subject": "Brigid Vasko",
+    "relation": "works_for",
+    "object": "Harrow Foundry",
+    "evidence_quote": "Payroll records place Brigid Vasko at Harrow Foundry between 22 June 2009 and 17 November 2013.",
+    "confidence": 1.0,
+    "valid_from": "2009-06-22",
+    "valid_to": "2013-11-17"
+   }
+  ],
+  "corpus/invented/docs/item-419.md": [
+   {
+    "subject": "Cinder Mills",
+    "relation": "owned_by",
+    "object": "Harrow Foundry",
+    "evidence_quote": "Cinder Mills belonged to Harrow Foundry from 13 November 2019 to 11 January 2023.",
+    "confidence": 1.0,
+    "valid_from": "2019-11-13",
+    "valid_to": "2023-01-11"
+   },
+   {
+    "subject": "Ines Vasko",
+    "relation": "works_for",
+    "object": "Blackmere Instruments",
+    "evidence_quote": "Ines Vasko worked for Blackmere Instruments from 18 December 2008 to 27 January 2015.",
+    "confidence": 1.0,
+    "valid_from": "2008-12-18",
+    "valid_to": "2015-01-27"
+   }
+  ],
+  "corpus/invented/docs/item-420.md": [
+   {
+    "subject": "Odette Hallam",
+    "relation": "works_for",
+    "object": "Sorrel Glassworks",
+    "evidence_quote": "Odette Hallam worked for Sorrel Glassworks from 23 February 2008 to 2 July 2011.",
+    "confidence": 1.0,
+    "valid_from": "2008-02-23",
+    "valid_to": "2011-07-02"
+   }
+  ],
+  "corpus/invented/docs/item-423.md": [
+   {
+    "subject": "Blackmere Textiles",
+    "relation": "owned_by",
+    "object": "Sorrel Foundry",
+    "evidence_quote": "Blackmere Textiles has been a wholly owned subsidiary of Sorrel Foundry since 21 July 2008.",
+    "confidence": 1.0,
+    "valid_from": "2008-07-21",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-425.md": [
+   {
+    "subject": "Odette Moss",
+    "relation": "works_for",
+    "object": "Tamsin Shipping",
+    "evidence_quote": "Odette Moss joined Tamsin Shipping on 8 September 2009 and is still there.",
+    "confidence": 1.0,
+    "valid_from": "2009-09-08",
+    "valid_to": null
+   },
+   {
+    "subject": "Ines Farrow",
+    "relation": "works_for",
+    "object": "Tamsin Textiles",
+    "evidence_quote": "Ines Farrow was on the staff of Tamsin Textiles. Farrow started there on 25 November 2008 and handed in the keys on 22 March 2012.",
+    "confidence": 1.0,
+    "valid_from": "2008-11-25",
+    "valid_to": "2012-03-22"
+   }
+  ],
+  "corpus/invented/docs/item-426.md": [
+   {
+    "subject": "Sanna Lindqvist",
+    "relation": "works_for",
+    "object": "Tamsin Mills",
+    "evidence_quote": "Sanna Lindqvist joined Tamsin Mills on 13 August 2017 and left on 25 November 2022.",
+    "confidence": 1.0,
+    "valid_from": "2017-08-13",
+    "valid_to": "2022-11-25"
+   }
+  ],
+  "corpus/invented/docs/item-427.md": [
+   {
+    "subject": "Varden Glassworks",
+    "relation": "based_in",
+    "object": "Ashwick",
+    "evidence_quote": "Varden Glassworks has been run from Ashwick ever since 19 July 2017.",
+    "confidence": 1.0,
+    "valid_from": "2017-07-19",
+    "valid_to": null
+   },
+   {
+    "subject": "Leopold Achterberg",
+    "relation": "works_for",
+    "object": "Varden Foundry",
+    "evidence_quote": "Leopold Achterberg joined Varden Foundry on 9 April 2023 and is still there.",
+    "confidence": 1.0,
+    "valid_from": "2023-04-09",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-429.md": [
+   {
+    "subject": "Anselm Okereke",
+    "relation": "works_for",
+    "object": "Lowell Mills",
+    "evidence_quote": "Payroll records place Anselm Okereke at Lowell Mills between 28 August 2011 and 20 January 2017.",
+    "confidence": 1.0,
+    "valid_from": "2011-08-28",
+    "valid_to": "2017-01-20"
+   }
+  ],
+  "corpus/invented/docs/item-431.md": [
+   {
+    "subject": "Rufus Achterberg",
+    "relation": "works_for",
+    "object": "Orrery Mills",
+    "evidence_quote": "Payroll records place Rufus Achterberg at Orrery Mills between 29 November 2008 and 25 December 2015.",
+    "confidence": 1.0,
+    "valid_from": "2008-11-29",
+    "valid_to": "2015-12-25"
+   },
+   {
+    "subject": "Odette Vasko",
+    "relation": "mentored_by",
+    "object": "Sanna Okereke",
+    "evidence_quote": "Sanna Okereke took on Odette Vasko as a protégé years ago, and the two still speak every week.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Tamsin Shipping",
+    "relation": "based_in",
+    "object": "Ashstow",
+    "evidence_quote": "Tamsin Shipping kept its head office in Ashstow from 31 July 2010 until 9 January 2016.",
+    "confidence": 1.0,
+    "valid_from": "2010-07-31",
+    "valid_to": "2016-01-09"
+   }
+  ],
+  "corpus/invented/docs/item-432.md": [
+   {
+    "subject": "Tobias Achterberg",
+    "relation": "mentored_by",
+    "object": "Dora Okereke",
+    "evidence_quote": "Dora Okereke took on Tobias Achterberg as a protégé years ago, and the two still speak every week.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Brigid Achterberg",
+    "relation": "works_for",
+    "object": "Sorrel Mills",
+    "evidence_quote": "Payroll records place Brigid Achterberg at Sorrel Mills between 7 May 2011 and 11 March 2016.",
+    "confidence": 1.0,
+    "valid_from": "2011-05-07",
+    "valid_to": "2016-03-11"
+   }
+  ],
+  "corpus/invented/docs/item-435.md": [
+   {
+    "subject": "Brigid Thorne",
+    "relation": "works_for",
+    "object": "Lowell Glassworks",
+    "evidence_quote": "Brigid Thorne joined Lowell Glassworks on 20 January 2010 and left on 7 April 2014.",
+    "confidence": 1.0,
+    "valid_from": "2010-01-20",
+    "valid_to": "2014-04-07"
+   }
+  ],
+  "corpus/invented/docs/item-436.md": [
+   {
+    "subject": "Brigid Achterberg",
+    "relation": "works_for",
+    "object": "Varden Glassworks",
+    "evidence_quote": "Brigid Achterberg joined Varden Glassworks on 12 March 2016 and left on 7 November 2021.",
+    "confidence": 1.0,
+    "valid_from": "2016-03-12",
+    "valid_to": "2021-11-07"
+   },
+   {
+    "subject": "Dora Moss",
+    "relation": "mentored_by",
+    "object": "Sanna Moss",
+    "evidence_quote": "Asked who taught them the trade, Dora Moss named Sanna Moss without hesitating.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-440.md": [
+   {
+    "subject": "Tobias Thorne",
+    "relation": "works_for",
+    "object": "Blackmere Glassworks",
+    "evidence_quote": "Payroll records place Tobias Thorne at Blackmere Glassworks between 23 May 2008 and 27 December 2012.",
+    "confidence": 1.0,
+    "valid_from": "2008-05-23",
+    "valid_to": "2012-12-27"
+   }
+  ],
+  "corpus/invented/docs/item-442.md": [
+   {
+    "subject": "Rufus Moss",
+    "relation": "works_for",
+    "object": "Lowell Foundry",
+    "evidence_quote": "Rufus Moss joined Lowell Foundry on 27 February 2012 and is still there.",
+    "confidence": 1.0,
+    "valid_from": "2012-02-27",
+    "valid_to": null
+   },
+   {
+    "subject": "Leopold Farrow",
+    "relation": "works_for",
+    "object": "Tamsin Shipping",
+    "evidence_quote": "Leopold Farrow joined Tamsin Shipping on 17 March 2008 and is still there.",
+    "confidence": 1.0,
+    "valid_from": "2008-03-17",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-443.md": [
+   {
+    "subject": "Odette Hallam",
+    "relation": "mentored_by",
+    "object": "Maren Farrow",
+    "evidence_quote": "Odette Hallam was mentored by Maren Farrow.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Blackmere Instruments",
+    "relation": "based_in",
+    "object": "Penstow",
+    "evidence_quote": "Between 17 August 2008 and 17 May 2014, Blackmere Instruments was run from Penstow.",
+    "confidence": 1.0,
+    "valid_from": "2008-08-17",
+    "valid_to": "2014-05-17"
+   },
+   {
+    "subject": "Lowell Textiles",
+    "relation": "based_in",
+    "object": "Dunholt",
+    "evidence_quote": "Lowell Textiles has been run from Dunholt ever since 12 May 2011.",
+    "confidence": 1.0,
+    "valid_from": "2011-05-12",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-445.md": [
+   {
+    "subject": "Lowell Glassworks",
+    "relation": "owned_by",
+    "object": "Tamsin Shipping",
+    "evidence_quote": "Lowell Glassworks has been a wholly owned subsidiary of Tamsin Shipping since 11 April 2014.",
+    "confidence": 1.0,
+    "valid_from": "2014-04-11",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-446.md": [
+   {
+    "subject": "Lowell Instruments",
+    "relation": "based_in",
+    "object": "Penstow",
+    "evidence_quote": "Lowell Instruments has been run from Penstow ever since 21 June 2017.",
+    "confidence": 1.0,
+    "valid_from": "2017-06-21",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-447.md": [
+   {
+    "subject": "Ines Lindqvist",
+    "relation": "works_for",
+    "object": "Orrery Glassworks",
+    "evidence_quote": "Orrery Glassworks hired Ines Lindqvist on 21 July 2010, and Ines has stayed ever since.",
+    "confidence": 1.0,
+    "valid_from": "2010-07-21",
+    "valid_to": null
+   },
+   {
+    "subject": "Sanna Hallam",
+    "relation": "works_for",
+    "object": "Lowell Glassworks",
+    "evidence_quote": "Sanna Hallam worked for Lowell Glassworks from 11 April 2014 to 5 January 2018.",
+    "confidence": 1.0,
+    "valid_from": "2014-04-11",
+    "valid_to": "2018-01-05"
+   }
+  ],
+  "corpus/invented/docs/item-448.md": [
+   {
+    "subject": "Sanna Okereke",
+    "relation": "works_for",
+    "object": "Quillon Mills",
+    "evidence_quote": "Sanna Okereke joined Quillon Mills on 26 January 2015 and left on 15 August 2021.",
+    "confidence": 1.0,
+    "valid_from": "2015-01-26",
+    "valid_to": "2021-08-15"
+   }
+  ],
+  "corpus/invented/docs/item-452.md": [
+   {
+    "subject": "Odette Okereke",
+    "relation": "mentored_by",
+    "object": "Maren Thorne",
+    "evidence_quote": "Maren Thorne took on Odette Okereke as a protégé years ago, and the two still speak every week.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "subject": "Harrow Instruments",
+    "relation": "owned_by",
+    "object": "Sorrel Foundry",
+    "evidence_quote": "Harrow Instruments has been a wholly owned subsidiary of Sorrel Foundry since 8 August 2010.",
+    "confidence": 1.0,
+    "valid_from": "2010-08-08",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-462.md": [
+   {
+    "subject": "Sanna Okereke",
+    "relation": "mentored_by",
+    "object": "Brigid Farrow",
+    "evidence_quote": "Sanna Okereke was mentored by Brigid Farrow.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-463.md": [
+   {
+    "subject": "Pell Mills",
+    "relation": "based_in",
+    "object": "Dunholt",
+    "evidence_quote": "Pell Mills kept its head office in Dunholt from 1 November 2010 until 9 October 2017.",
+    "confidence": 1.0,
+    "valid_from": "2010-11-01",
+    "valid_to": "2017-10-09"
+   },
+   {
+    "subject": "Rufus Dimas",
+    "relation": "mentored_by",
+    "object": "Tobias Achterberg",
+    "evidence_quote": "Asked who taught them the trade, Rufus Dimas named Tobias Achterberg without hesitating.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-464.md": [
+   {
+    "subject": "Harrow Textiles",
+    "relation": "owned_by",
+    "object": "Blackmere Textiles",
+    "evidence_quote": "For a spell, 6 November 2010 to 7 December 2012, Harrow Textiles was a subsidiary of Blackmere Textiles.",
+    "confidence": 1.0,
+    "valid_from": "2010-11-06",
+    "valid_to": "2012-12-07"
+   },
+   {
+    "subject": "Dora Dimas",
+    "relation": "mentored_by",
+    "object": "Dora Hallam",
+    "evidence_quote": "Dora Dimas was mentored by Dora Hallam.",
+    "confidence": 1.0,
+    "valid_from": null,
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-465.md": [
+   {
+    "subject": "Harrow Instruments",
+    "relation": "based_in",
+    "object": "Tormouth",
+    "evidence_quote": "On 4 October 2016 Harrow Instruments opened its present headquarters in Tormouth.",
+    "confidence": 1.0,
+    "valid_from": "2016-10-04",
+    "valid_to": null
+   }
+  ],
+  "corpus/invented/docs/item-466.md": [
+   {
+    "subject": "Sorrel Shipping",
+    "relation": "based_in",
+    "object": "Wexbridge",
+    "evidence_quote": "Sorrel Shipping has been run from Wexbridge ever since 9 December 2020.",
+    "confidence": 1.0,
+    "valid_from": "2020-12-09",
+    "valid_to": null
+   },
+   {
+    "subject": "Maren Moss",
+    "relation": "works_for",
+    "object": "Varden Mills",
+    "evidence_quote": "Maren Moss was on the staff of Varden Mills. Moss started there on 24 January 2016 and handed in the keys on 2 December 2021.",
+    "confidence": 1.0,
+    "valid_from": "2016-01-24",
+    "valid_to": "2021-12-02"
+   }
+  ]
+ }
+}
