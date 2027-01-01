@@ -7,7 +7,7 @@ import { learnConcept } from "./evolve/concept.js";
 import { Chainer } from "./reason/chainer.js";
 import { learn } from "./learn/learn.js";
 import { needs } from "./learn/needs.js";
-import { pageText, Web, type Reading } from "./learn/web.js";
+import { excerpt, pageText, Web, type Reading } from "./learn/web.js";
 import { Wikidata } from "./learn/wikidata.js";
 import { parseRules } from "./reason/rulefile.js";
 
@@ -83,11 +83,14 @@ assert.equal(
   pageText('<nav>Menu</nav><script>x<y</script><p>Made&nbsp;by <b>Smith &amp; Co</b><sup class="reference">[1]</sup>.</p><p>Since&#32;1970</p>'),
   "Made by Smith & Co.\nSince 1970",
 );
+assert.equal(pageText(`<b data-x='{"a":"<i>"}'>Zed</b> isn't < 5`), "Zed isn't < 5", "markup hidden in attributes isn't text");
 {
   const answer = (object: string, quote: string) => ({ object, quote, valid_from: null, valid_to: "sometime" });
   const read = async (answers: Reading["answers"]) => {
     const web = new Web({
-      find: async () => ["https://a.test/1"],
+      reader: "test",
+      pageOf: async () => null,
+      find: async () => ({ pages: ["https://a.test/1"], others: [] }),
       fetch: async (url) => ({ url, text: "The Zed is a synth. It was built by Zed Works, Ltd. in Leeds." }),
       read: async () => ({ page_subject: "a synth", answers }),
     });
@@ -101,6 +104,34 @@ assert.equal(
   assert.deepEqual(await read([answer("Yamaha", "It was built by Zed Works")]), { got: "nothing", rejected: 1, facts: [] }, "a real quote that doesn't say so");
   assert.equal((await read([answer("Zed Work", "built by Zed Works")])).got, "nothing", "half a word isn't a match");
   assert.equal((await read([])).got, "nothing");
+}
+
+{
+  // A name shared by several things.
+  const seen: string[] = [];
+  const others = [{ id: "https://a.test/band", description: "a band" }, { id: "https://a.test/book", description: "a book" }];
+  const world = (main: string[]) => ({
+    reader: "test",
+    find: async () => ({ pages: main, others }),
+    pageOf: async (q: string) => `https://a.test/${q}`,
+    fetch: async (url: string) => (seen.push(url), { url, text: url.endsWith("main") ? "A metal." : "Formed in 1967." }),
+    read: async (p: { text: string }) => ({ page_subject: "", answers: p.text.includes("1967") ? [{ object: "1967", quote: "Formed in 1967", valid_from: null, valid_to: null }] : [] }),
+  });
+  assert.equal((await new Web(world([])).lookUp("zed", "formed_in")).kind, "ambiguous");
+  assert.deepEqual(seen, [], "nothing is read, or paid for, until it's clear which is meant");
+  assert.equal((await new Web(world(["https://a.test/main"])).lookUp("zed", "formed_in")).kind, "ambiguous", "the usual meaning doesn't say, so perhaps another was meant");
+  assert.equal((await new Web(world([]), [], new Map([["zed", "https://a.test/band"]])).lookUp("Zed", "formed_in")).kind, "found");
+  assert.equal((await new Web(world([]), [], new Map([["zed", "Q5"]])).lookUp("zed", "formed_in")).kind, "found");
+  assert.deepEqual(seen.slice(-2), ["https://a.test/band", "https://a.test/Q5"]);
+}
+{
+  const filler = Array.from({ length: 400 }, (_, i) => `Paragraph ${i} talks about the weather and other matters at some length.`);
+  filler[300] = "The sleeve was photographed by Ann Lee.";
+  const page = ["Zed is an album.", ...filler].join("\n");
+  const part = excerpt(page, "zed", "photographed_by", 5000);
+  assert.ok(part.length < 5300 && part.startsWith("Zed is an album.") && part.includes("Ann Lee"));
+  assert.ok(part.includes("[…]"), "gaps are marked");
+  assert.equal(excerpt("short", "a", "b"), "short");
 }
 
 // ── Concepts from examples ───────────────────────────────────────────────────

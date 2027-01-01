@@ -263,8 +263,8 @@ async function main(): Promise<void> {
         let web = false;
         for (let i = 0; i < args.length; i++) {
           if (args[i] === "--is") {
-            const m = /^(.+)=(Q\d+)$/.exec(args[++i] ?? "");
-            if (!m) throw new Error('--is takes "name=Q123"');
+            const m = /^(.+?)=(Q\d+|https?:\/\/\S+)$/.exec(args[++i] ?? "");
+            if (!m) throw new Error('--is takes "name=Q123" or "name=<page url>"');
             pins.set(m[1]!.toLowerCase(), m[2]!);
           } else if (args[i] === "--map") i++;
           else if (args[i] === "--page") pages.push(args[++i] ?? "");
@@ -279,7 +279,7 @@ async function main(): Promise<void> {
         const wikidata = new Wikidata(undefined, pins);
         const { LiveWorld, Web } = await import("./learn/web.js");
         const world = new LiveWorld();
-        const reader = web || pages.length > 0 ? new Web(world, pages) : null;
+        const reader = web || pages.length > 0 ? new Web(world, pages, pins) : null;
         const concluded = new Set(store.activeRules().map((r) => r.head.relation));
         // The database first; a page only for what it doesn't have.
         const { answers, steps, unfinished } = await learn(
@@ -287,7 +287,9 @@ async function main(): Promise<void> {
           goal,
           (r) => map[r] !== undefined || (reader !== null && !concluded.has(r)),
           async (name, relation) => {
-            const known = map[relation] && pages.length === 0 ? await wikidata.lookUp(name, map[relation]) : null;
+            const page = pins.get(name.toLowerCase())?.startsWith("http");
+            if (page && !reader) throw new Error(`"${name}" is tied to a web page, so add --web to read it`);
+            const known = map[relation] && pages.length === 0 && !page ? await wikidata.lookUp(name, map[relation]) : null;
             return known && (known.kind !== "nothing" || !reader) ? known : reader!.lookUp(name, relation);
           },
         );
