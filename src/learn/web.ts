@@ -12,7 +12,8 @@ import { looseName } from "../evolve/grade.js";
 import { locateQuote } from "../verify.js";
 import type { Found, Lookup } from "./wikidata.js";
 
-const MODEL = process.env.MODUS_MODEL ?? "claude-opus-5-5";
+/** The cheapest that made no mistakes in corpus/reading. */
+const MODEL = process.env.MODUS_MODEL ?? "claude-sonnet-5-6";
 /** Read from prose by a model: surer than a guess, less sure than a database. */
 const WEB_CONFIDENCE = 0.7;
 const MAX_PAGE = 600_000;

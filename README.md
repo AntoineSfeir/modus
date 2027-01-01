@@ -69,12 +69,20 @@ $ npx tsx src/cli.ts learn "minimoog made_in_city ?t" --web
   looked up: moog music headquarters_in?  →  Asheville   (www.wikidata.org)
 ```
 
-This step does use a language model, but only to read. It gets one page and one question, and its answer is kept only if the sentence it quotes is really on the page and contains the answer. The rules still do the reasoning. It needs `ANTHROPIC_API_KEY` in `.env` (or the environment), and sends the page and the question to Claude. In the first four trials, reading a page took about 1,000 to 30,000 tokens.
+This step does use a language model, but only to read. It gets one page and one question, and its answer is kept only if the sentence it quotes is really on the page and contains the answer. The rules still do the reasoning. It needs `ANTHROPIC_API_KEY` in `.env` (or the environment), and sends the page and the question to Claude. Only the parts of the page likely to hold the answer are sent, which costs about 1 cent a page with the default model, chosen by [a small test](corpus/reading/README.md).
 
-Two things the quote check can't catch, both seen in those trials:
+If a name could mean several things, nothing is read until you say which:
 
-- **A quote that doesn't quite say it.** Asked who SQLite was `written_by`, it accepted a page calling Richard Hipp the "lead developer".
-- **The wrong namesake.** Asked about "genesis", it picked the band without asking. It prints what the page is about so you can tell, and `retract <url>` undoes everything learned from a page.
+```
+$ npx tsx src/cli.ts learn "genesis formed_in_year ?x" --web
+  "genesis" could mean several things, so nothing was stored. Say which with --is:
+    --is "genesis=https://en.wikipedia.org/wiki/Genesis_(band)"   English rock band
+```
+
+- **It can miss namesakes.** The list comes from Wikipedia's search, so it may be incomplete. If one article owns the plain name, that one is read first, and the others are offered only if it doesn't have the answer.
+- **A real quote may not quite say it.** Asked who SQLite was `written_by`, it once accepted a page calling Richard Hipp the "lead developer".
+
+`retract <url>` undoes everything learned from a page.
 
 ## Quick start
 
