@@ -82,6 +82,20 @@ async function main(): Promise<void> {
         break;
       }
 
+      case "sense": {
+        const [path] = args;
+        if (!path) throw new Error("usage: modus sense <model.ifc>");
+        const { senseFile } = await import("./senses/index.js");
+        const { stored, gaps } = senseFile(store, path);
+        console.log(`${stored} facts from ${path}`);
+        if (gaps.length > 0) {
+          console.log(`It leaves ${gaps.length} thing(s) open, so nothing is assumed complete:`);
+          for (const g of gaps.slice(0, 12)) console.log(`  ? ${g}`);
+          if (gaps.length > 12) console.log(`  …and ${gaps.length - 12} more`);
+        }
+        break;
+      }
+
       case "load-schema": {
         const [domainPath] = args;
         if (!domainPath) throw new Error("usage: modus load-schema <domain.json>");
@@ -444,6 +458,7 @@ async function main(): Promise<void> {
             "",
             "  ingest <domain.json> <doc> [...docs]",
             "  import-triples <domain.json> <triples.json>  (verify and store triples extracted elsewhere)",
+            "  sense <model.ifc>   (read a building model; no LLM)",
             "  load-schema <domain.json>   (what kinds of entity each relation connects)",
             "  load-rules <file.rules | rules.json>",
             '  ask "<s> <r> <o>" [--at YYYY-MM-DD]   (?terms are variables; --at = as of a date)',
@@ -471,6 +486,12 @@ async function main(): Promise<void> {
     store.close();
   }
 }
+
+// `modus … | head` closes the pipe early, which isn't an error.
+process.stdout.on("error", (err: NodeJS.ErrnoException) => {
+  if (err.code === "EPIPE") process.exit(0);
+  throw err;
+});
 
 main().catch((err: unknown) => {
   console.error(err instanceof Error ? err.message : err);

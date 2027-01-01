@@ -36,6 +36,10 @@ On a second test, over 466 news items from an invented world with the success cr
 
 A third test planted false reports and withdrew sources. All three systems again got everything right: 27 of 27 contradictions and 80 of 80 questions after the retraction. The measured difference is the cost of change: modus undid 45 sources in under a second with no model calls, while the LLMs reread everything. [Details](corpus/conflicts/README.md).
 
+## Knowledge that isn't language
+
+modus reads some sources directly, with no language model. From an architect's building model it works out how rooms connect and proves which have a way out, counts exits, and shows what blocking a door would do. On two real buildings its exit counts match an independent program for all 290 rooms. It concludes "there is no way out" only where the records are declared complete, and says "can't tell" next to a gap. [Details](corpus/buildings/README.md).
+
 ## Quick start
 
 ```bash
