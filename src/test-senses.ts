@@ -143,6 +143,7 @@ Intro | not a table
   assert.deepEqual(fallen.gained, []);
   assert.deepEqual(ask("postulate_5 theorems_resting_on_it ?n").map((a) => a.bindings["?n"]), ["19"]);
   assert.deepEqual(s.about()?.proofs?.["proposition 6"]?.[0]?.uses.map((u) => u.entity).sort(), ["proposition 3", "proposition 4"]);
+  assert.equal(s.about()?.proofs?.["proposition 2"]?.[0]?.figure?.impossible, false);
   assert.throws(() => loadCollection(s, "corpus/euclid"), /already has facts/);
 
   const odd = senseElements("## Postulate 1\n\nA.\n\n## Proposition 2\n\nB.\nSo; [Post. 1, I. 9] and [I. x] and [an aside].\n");
