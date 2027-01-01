@@ -4,12 +4,13 @@ export class Frac {
   private constructor(readonly n: bigint, readonly d: bigint) {}
   static of(n: bigint | number, d: bigint | number = 1n): Frac {
     let [a, b] = [BigInt(n), BigInt(d)];
+    if (b === 1n) return new Frac(a, b);
     if (b < 0n) [a, b] = [-a, -b];
     let [x, y] = [a < 0n ? -a : a, b];
     while (y) [x, y] = [y, x % y];
     return x > 1n ? new Frac(a / x, b / x) : new Frac(a, b);
   }
-  plus(o: Frac): Frac { return Frac.of(this.n * o.d + o.n * this.d, this.d * o.d); }
+  plus(o: Frac): Frac { return this.d === o.d && this.d === 1n ? new Frac(this.n + o.n, 1n) : Frac.of(this.n * o.d + o.n * this.d, this.d * o.d); }
   times(o: Frac): Frac { return Frac.of(this.n * o.n, this.d * o.d); }
   over(o: Frac): Frac { return Frac.of(this.n * o.d, this.d * o.n); }
   get negative(): Frac { return new Frac(-this.n, this.d); }
@@ -92,6 +93,7 @@ export function combine(columns: Sum[], target: Sum | null): Map<number, Frac> |
   });
   if (!target) rows.push([...columns.map(() => ONE), ONE]);
   const n = columns.length;
+  if (hopeless(rows, n)) return null;
   // Each row starts out held up by a stand-in, numbered from n; the aim is to need none.
   const basis = rows.map((_, i) => n + i);
   const cost = Array.from({ length: n + 1 }, (_, j) => rows.reduce((s, r) => s.plus(r[j]!), ZERO));
@@ -118,4 +120,38 @@ export function combine(columns: Sum[], target: Sum | null): Map<number, Frac> |
   }
   if (cost[n]!.sign !== 0) return null;
   return new Map(basis.flatMap((b, i) => (b < n && rows[i]![n]!.sign > 0 ? [[b, rows[i]![n]!] as const] : [])));
+}
+
+/**
+ * The same search with ordinary numbers, which is much quicker. It's only
+ * trusted to say no: a wrong no means a missed proof, never a false one.
+ */
+function hopeless(exact: Frac[][], n: number): boolean {
+  const rows = exact.map((r) => Float64Array.from(r, (f) => Number(f.n) / Number(f.d)));
+  const cost = new Float64Array(n + 1);
+  for (const r of rows) for (let j = 0; j <= n; j++) cost[j]! += r[j]!;
+  const basis = rows.map((_, i) => n + i);
+  for (let round = 0; round < 500; round++) {
+    let enter = -1;
+    for (let j = 0; j < n; j++) if (cost[j]! > 1e-9) { enter = j; break; }
+    if (enter < 0) return cost[n]! > 1e-7;
+    let leave = -1;
+    let best = 0;
+    rows.forEach((r, i) => {
+      if (r[enter]! <= 1e-9) return;
+      const ratio = r[n]! / r[enter]!;
+      if (leave < 0 || ratio < best - 1e-12 || (ratio <= best + 1e-12 && basis[i]! < basis[leave]!)) [leave, best] = [i, ratio];
+    });
+    if (leave < 0) return false;
+    const pivot = rows[leave]!;
+    const by = pivot[enter]!;
+    for (let j = 0; j <= n; j++) pivot[j]! /= by;
+    for (const r of [...rows, cost]) {
+      const times = r[enter]!;
+      if (r === pivot || times === 0) continue;
+      for (let j = 0; j <= n; j++) r[j]! -= times * pivot[j]!;
+    }
+    basis[leave] = enter;
+  }
+  return false;
 }

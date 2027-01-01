@@ -173,6 +173,7 @@ Every line is a claim, every leaf is a quote you can check.
 | `baseline closed\|open --out <answers.json>` | Ask an LLM the same questions, from memory or with the documents |
 | `compare [answers.json ...] [--split test]` | Score modus and baselines side by side |
 | `lineage` | Every rule's history: proposed → validated → activated (or rejected, with scores) |
+| `discover [file] [out]` | [Come up with proofs](corpus/euclid/README.md#coming-up-with-the-drawing), given only the theorems |
 | `prove [theorem] [file]` | Check [proofs](corpus/euclid/README.md#checking-the-proofs), and show every reason for one |
 | `demo [folder]` | Load Euclid, or another folder with an `about.json`, into an empty database |
 | `seed-demo` | Offline demo facts with verified source spans |

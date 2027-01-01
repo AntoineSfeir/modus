@@ -2,8 +2,10 @@
 
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { drawSteps, isTrue, type P, random, sketch } from "./proof/figure.js";
 import { angle, difference, type Fact, Kernel, length, type Theorem } from "./proof/kernel.js";
-import { type Entry, readFact, readProofs, sayFact } from "./proof/language.js";
+import { readFact, readProofs, sayFact } from "./proof/language.js";
+import { discoverAll, Discoverer } from "./proof/discover.js";
 import { check, checkAll, consider } from "./proof/prove.js";
 
 const text = readFileSync("corpus/euclid/book-1.proofs", "utf8");
@@ -90,117 +92,16 @@ console.log(`ok  ${weakened} theorems fail without something they're given`);
 // ── Real figures ────────────────────────────────────────────────────────────
 // Draw each figure with coordinates, and measure everything that was concluded.
 
-type P = [number, number];
-const sub = (a: P, b: P): P => [a[0] - b[0], a[1] - b[1]];
-const at = (a: P, d: P, t: number): P => [a[0] + d[0] * t, a[1] + d[1] * t];
-const cross = (a: P, b: P) => a[0] * b[1] - a[1] * b[0];
-const dot = (a: P, b: P) => a[0] * b[0] + a[1] * b[1];
-const dist = (a: P, b: P) => Math.hypot(...sub(a, b));
-const near = (x: number) => Math.abs(x) < 1e-6;
-
-let seed = 7;
-const random = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
-const anywhere = (): P => [random() * 10, random() * 10];
-const meet = (a: P, b: P, c: P, d: P): P => at(a, sub(b, a), cross(sub(c, a), sub(d, c)) / cross(sub(b, a), sub(d, c)));
-const apex = (a: P, b: P, side: number): P => at(at(a, sub(b, a), 0.5), [-(b[1] - a[1]), b[0] - a[0]], (side * Math.sqrt(3)) / 2);
-
-/** How to draw the points each axiom makes. Later theorems' points are drawn by following their proofs. */
-const draw: Record<string, (p: P[]) => P[]> = {
-  "Post. 2": ([a, b]) => [at(b!, sub(b!, a!), 0.2 + random())],
-  "circles meet": ([a, b]) => [apex(a!, b!, random() < 0.5 ? 1 : -1)],
-  "line meets circle": ([o, a, p]) => [at(o!, sub(a!, o!), dist(o!, p!) / dist(o!, a!))],
-  "circles meet twice": ([a, b, p]) => {
-    const c = apex(a!, b!, cross(sub(b!, a!), sub(p!, a!)) > 0 ? -1 : 1);
-    return [c, meet(a!, b!, p!, c)];
-  },
-  "moving a triangle": ([a, b, c, d, e, f]) => {
-    const [u, v] = [sub(b!, a!), sub(e!, d!)];
-    const w = sub(c!, a!);
-    const [along, up] = [dot(w, u) / dot(u, u), Math.abs(cross(u, w)) / dot(u, u)];
-    const s = cross(v, sub(f!, d!)) > 0 ? -1 : 1;
-    const g = at(at(d!, v, along), [-v[1], v[0]], s * up);
-    return [g, meet(d!, e!, f!, g)];
-  },
-  Pasch: ([a, b, p, e, m]) => {
-    const within = (x: P, c: P, d: P) => { const t = dot(sub(x, c), sub(d, c)) / dot(sub(d, c), sub(d, c)); return t > 0 && t < 1; };
-    const x = meet(m!, e!, a!, p!);
-    return [within(x, a!, p!) ? x : meet(m!, e!, b!, p!)];
-  },
-};
-
-const quantity = (k: string, pos: Map<string, P>): number => {
-  const [kind, ...n] = k.split(" ");
-  const [a, b, c] = n.map((x) => pos.get(x)!) as [P, P, P];
-  if (kind === "s") return dist(a, b);
-  if (kind === "a") return Math.atan2(Math.abs(cross(sub(b, a), sub(c, a))), dot(sub(b, a), sub(c, a)));
-  if (kind === "t") return Math.abs(cross(sub(b, a), sub(c, a))) / 2;
-  return Math.PI / 2;
-};
-function isTrue(f: Fact, pos: Map<string, P>): boolean {
-  if (f.kind === "absurd") return false;
-  if (f.kind === "either") return f.of.some((x) => isTrue(x, pos));
-  if ("at" in f) {
-    const [a, b, c] = f.at.map((x) => pos.get(x)!) as [P, P, P];
-    if (f.kind === "apart") return !near(dist(a, b));
-    if (f.kind === "same") return near(dist(a, b));
-    const flat = near(cross(sub(b, a), sub(c, a)));
-    if (f.kind === "triangle") return !flat;
-    if (f.kind === "line") return flat;
-    return flat && (f.kind === "ray" ? dot(sub(b, a), sub(c, a)) > 0 : dot(sub(a, b), sub(c, b)) < 0);
-  }
-  const total = [...f.sum].reduce((t, [k, v]) => t + (Number(v.n) / Number(v.d)) * quantity(k, pos), 0);
-  return f.kind === "equal" ? near(total) : total > 1e-9;
-}
-
-/** Points that fit what a theorem is given: placed at random, then nudged into place. */
-function figure(e: Entry): Map<string, P> {
-  for (let tries = 0; tries < 5000; tries++) {
-    const pos = new Map(e.points.map((p) => [p, anywhere()] as const));
-    const g = (p: string) => pos.get(p)!;
-    for (const f of e.given) if (f.kind === "between") pos.set(f.at[1]!, at(g(f.at[0]!), sub(g(f.at[2]!), g(f.at[0]!)), 0.2 + 0.6 * random()));
-    if (e.name === "I.15") pos.set("E", at(g("A"), sub(g("B"), g("A")), 0.3 + 0.4 * random()));
-    if (e.name === "I.15") pos.set("D", at(g("C"), sub(g("E"), g("C")), 1.2 + random()));
-    if (e.name.startsWith("I.5") || e.name === "I.6") {
-      const [b, c] = [g("B"), g("C")];
-      pos.set("A", at(at(b, sub(c, b), 0.5), [-(c[1] - b[1]), c[0] - b[0]], 0.3 + random()));
-    }
-    if (e.name === "I.5 under the base") {
-      for (const [from, to] of [["B", "F"], ["C", "G"]] as const) pos.set(to, at(g("A"), sub(g(from), g("A")), 1.2 + random()));
-    }
-    if (e.name === "I.8") {
-      const [t, s, flip] = [random() * 6, anywhere(), random() < 0.5 ? 1 : -1];
-      for (const [from, to] of [["A", "D"], ["B", "E"], ["C", "F"]] as const) {
-        const [x, y] = g(from);
-        pos.set(to, [s[0] + x * Math.cos(t) - flip * y * Math.sin(t), s[1] + x * Math.sin(t) + flip * y * Math.cos(t)]);
-      }
-    }
-    if (e.given.every((f) => isTrue(f, pos))) return pos;
-  }
-  throw new Error(`couldn't draw ${e.name}`);
-}
-
-/** Draws whatever the steps outside of any case draw. */
-function construct(e: Entry, pos: Map<string, P>): void {
-  for (const s of e.steps) {
-    if (s.do !== "use" || s.makes.length === 0) continue;
-    const args = s.with.map((p) => pos.get(p)!);
-    let made = draw[s.theorem]?.(args);
-    if (!made) {
-      const t = entries.find((x) => x.name === s.theorem)!;
-      const inner = new Map(t.points.map((p, i) => [p, args[i]!] as const));
-      construct(t, inner);
-      made = t.makes.map((p) => inner.get(p)!);
-    }
-    s.makes.forEach((p, i) => pos.set(p, made![i]!));
-  }
-}
+const chance = random(7);
+const all = new Map(entries.map((e) => [e.name, e]));
 
 let [figures, measured] = [0, 0];
 for (const e of entries.filter((x) => x.kind === "theorem")) {
   const known = results.find((r) => r.name === e.name)!.known;
   for (let n = 0; n < 40; n++) {
-    const pos = figure(e);
-    construct(e, pos);
+    const pos = sketch(e.points, e.given, chance, 5000);
+    assert.ok(pos, `couldn't draw ${e.name}`);
+    drawSteps(e.steps, pos, all);
     for (const f of known) {
       assert.ok(isTrue(f, pos), `${e.name}: "${sayFact(f)}" is false of ${JSON.stringify([...pos])}`);
       measured++;
@@ -214,9 +115,9 @@ console.log(`ok  ${measured} conclusions measured on ${figures} random figures, 
 let [grids, added] = [0, 0];
 for (; grids < 150; grids++) {
   const names = ["A", "B", "C", "D", "E"];
-  const pos = new Map(names.map((n) => [n, [Math.floor(random() * 4), Math.floor(random() * 3)] as P] as const));
+  const pos = new Map(names.map((n) => [n, [Math.floor(chance() * 4), Math.floor(chance() * 3)] as P] as const));
   const given: Fact[] = [];
-  const maybe = (f: Fact) => { if (random() < 0.5 && isTrue(f, pos)) given.push(f); };
+  const maybe = (f: Fact) => { if (chance() < 0.5 && isTrue(f, pos)) given.push(f); };
   const pairs = names.flatMap((a, i) => names.slice(i + 1).map((b) => [a, b] as const));
   for (const [a, b] of pairs) { maybe({ kind: "apart", at: [a, b] }); maybe({ kind: "same", at: [a, b] }); }
   const sizes = pairs.map(([a, b]) => length(a, b));
@@ -228,7 +129,7 @@ for (; grids < 150; grids++) {
   for (const x of sizes) for (const y of sizes) {
     if (x[0] !== y[0] || x === y) continue;
     maybe({ kind: "equal", sum: difference([x], [y]) });
-    if (random() < 0.1) maybe({ kind: "more", sum: difference([x], [y]) });
+    if (chance() < 0.1) maybe({ kind: "more", sum: difference([x], [y]) });
   }
   for (const f of consider(names, given, library())) {
     assert.ok(isTrue(f, pos), `"${sayFact(f)}" is false of ${JSON.stringify([...pos])}, given ${given.map(sayFact).join(", ")}`);
@@ -238,5 +139,37 @@ for (; grids < 150; grids++) {
 console.log(`ok  ${added} conclusions about ${grids} accidental figures, all true`);
 
 assert.equal(isTrue(readFact("AB = AC"), new Map([["A", [0, 0]], ["B", [1, 0]], ["C", [0, 2]]])), false);
+
+// ── Coming up with what to draw ─────────────────────────────────────────────
+
+const saved = readProofs(readFileSync("corpus/euclid/found.proofs", "utf8"));
+// The saved proofs are about the same theorems, and hold up too.
+assert.deepEqual(saved.map((e) => [e.name, e.given.map(sayFact), e.show.map(sayFact)]), entries.map((e) => [e.name, e.given.map(sayFact), e.show.map(sayFact)]));
+for (const r of checkAll(saved)) assert.ok(r.ok, `found.proofs, ${r.name}: ${r.problem}`);
+const byModus = saved.filter((e) => e.by === "modus").map((e) => e.name);
+console.log(`ok  ${byModus.length} proofs it came up with check out`);
+
+// It can find these again, here and now. Proposition 2 is left out for being slow.
+const again = ["I.1", "I.3", "I.5", "I.6", "I.8", "I.9", "I.11", "I.16", "I.17", "I.18", "I.19", "I.20"];
+const d = new Discoverer();
+for (const e of saved) {
+  if (again.includes(e.name)) {
+    const found = d.find({ ...e, steps: [] }, 30000);
+    assert.ok(found, `no proof of ${e.name}`);
+    assert.ok(check({ ...e, steps: found.steps }, new Map(saved.slice(0, saved.indexOf(e)).map((x) => [x.name, x]))).ok);
+  }
+  d.learn(e, e.by === "modus");
+}
+console.log(`ok  finds ${again.length} of them from nothing but the theorem`);
+
+// Given something false, it finds nothing.
+const falsehoods = ["AB = AC", "angle BAC = right", "AB > AC", "angle ABC + angle ACB = angle BAC"];
+for (const f of falsehoods) {
+  const e = readProofs(`theorem X: -\nfor A B C\ngiven triangle ABC\nshow ${f}\nproof`)[0]!;
+  assert.equal(d.find(e, 1500), null, f);
+}
+const [none] = [...discoverAll(readProofs("theorem X: -\nfor A B\ngiven A is not B\nmake C\nshow A-C-B, AC = AB\nproof"), 500)];
+assert.equal(none!.found, null);
+console.log(`ok  finds no proof of ${falsehoods.length + 1} false statements`);
 
 console.log("\nAll proof tests passed.");

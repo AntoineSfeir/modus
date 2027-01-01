@@ -11,6 +11,8 @@ export interface Entry extends Theorem {
   kind: "axiom" | "unstated" | "theorem";
   says: string;
   steps: Step[];
+  /** Who came up with what to draw. */
+  by?: string;
   line: number;
 }
 
@@ -81,10 +83,11 @@ export function readProofs(text: string): Entry[] {
       const entry = entries.at(-1);
       if (!entry) throw new Error("expected an axiom or a theorem");
       if (open.length === 0) {
-        const part = /^(for|given|make|show|proof)\b ?(.*)$/.exec(t);
+        const part = /^(for|given|make|show|drawn by|proof)\b ?(.*)$/.exec(t);
         if (!part) throw new Error(`can't read "${t}"`);
         const rest = part[2]!;
         if (part[1] === "for") entry.points = rest.split(" ");
+        else if (part[1] === "drawn by") entry.by = rest;
         else if (part[1] === "make") entry.makes = rest.split(" ");
         else if (part[1] === "given") entry.given.push(...facts(rest));
         else if (part[1] === "show") entry.show.push(...facts(rest));
@@ -135,4 +138,30 @@ export function sayFact(f: Fact): string {
       return n === "1" ? say(k) : `${n} ${say(k)}`;
     }).join(" + ") || "0";
   return `${part(1)} ${f.kind === "equal" ? "=" : ">"} ${part(-1)}`;
+}
+
+function saySplit(s: Extract<Step, { do: "split" }>["split"]): string {
+  if (s.by === "where") return `where ${s.point} is`;
+  if (s.by === "order") return `order of ${s.at.join("")}`;
+  if (s.by === "place") return `${s.at[0]} vs ${s.at[1]}`;
+  if (s.by === "either") throw new Error("can't be written down");
+  return sayFact({ kind: "equal", sum: s.sum }).replace(" = ", " vs ");
+}
+
+/** Steps as they're written in the file. */
+export function saySteps(steps: Step[], indent = "  "): string {
+  return steps.map((s) => {
+    if (s.do === "use") return `${indent}${s.makes.length > 0 ? `${s.makes.join(" ")} =` : "use"} ${s.theorem} (${s.with.join(" ")})\n`;
+    const cases = s.cases.map((c) => `${indent}  if ${sayFact(c.when)}\n${saySteps(c.steps, `${indent}    `)}`);
+    return `${indent}split ${saySplit(s.split)}${s.so.length > 0 ? ` so ${s.so.map(sayFact).join(", ")}` : ""}\n${cases.join("")}`;
+  }).join("");
+}
+
+export function sayEntry(e: Entry): string {
+  const lines = [`${e.kind} ${e.name}: ${e.says}`, `  for ${e.points.join(" ")}`];
+  if (e.given.length > 0) lines.push(`  given ${e.given.map(sayFact).join(", ")}`);
+  if (e.makes.length > 0) lines.push(`  make ${e.makes.join(" ")}`);
+  lines.push(`  show ${e.show.map(sayFact).join(", ")}`);
+  if (e.by) lines.push(`  drawn by ${e.by}`);
+  return `${lines.join("\n")}\n${e.kind === "theorem" ? `  proof\n${saySteps(e.steps)}` : ""}`;
 }

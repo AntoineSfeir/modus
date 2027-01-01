@@ -97,6 +97,13 @@ export interface Collection {
   proofs?: Record<string, CheckedProof[]>;
 }
 
+export interface Figure {
+  points: Record<string, [number, number]>;
+  lines: { ends: [string, string]; added: boolean }[];
+  added: string[];
+  impossible: boolean;
+}
+
 export interface CheckedProof {
   name: string;
   kind: "axiom" | "unstated" | "theorem";
@@ -104,6 +111,9 @@ export interface CheckedProof {
   note?: string;
   given: string[];
   show: string[];
+  drawnBy: string;
+  drawing: { text: string; depth: number; kind: "draw" | "use" | "case" }[];
+  figure: Figure | null;
   uses: { name: string; kind: "axiom" | "unstated" | "theorem"; says: string; entity: string | null }[];
   reasons: { says: string; because: string; from: number[] }[];
 }
