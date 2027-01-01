@@ -58,6 +58,8 @@ about which system is better on problems that are actually difficult.
   a code tool can improvise much of what modus does.
 - 466 items is about 50,000 tokens, which a current model reads comfortably.
 - A log check found no agent opened the answer key.
+- Found later: a few filler lines deny facts that are true in this world. Nobody
+  was misled by them, and [the next test](../conflicts/README.md) removes them.
 
 **Cost.** Extraction used about 510,000 tokens across eight agents; the LLM with
 every document used about 150,000 to answer all 63 questions (both include

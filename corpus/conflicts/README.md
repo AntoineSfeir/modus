@@ -42,3 +42,48 @@ The reading-only LLM is the one likely to slip. That would be a tie.
 constraints express, and its rules already cover every question type. For the
 LLMs: they get the retraction list up front, so they never have to revise an
 answer they already gave, which is the harder and more realistic case.
+
+## Result: a tie, at the ceiling again
+
+| | A: conflicts found | A: false alarms | B: fully right |
+|---|---|---|---|
+| modus | 27/27 | 0 | 80/80 |
+| LLM, reading only | 27/27 | 0 | 80/80 |
+| LLM, with tools | 27/27 | 0 | 80/80 |
+
+By the plan above this is a tie. The prediction was right about the verdict but
+wrong about the reading-only LLM, which did not slip at all. A log check found
+no agent opened the answer key.
+
+**What it shows.** Finding contradictions and undoing a retraction are not
+things only modus can do. At this size, an LLM that rereads everything does
+both perfectly. This is still one run, on one regular, generated corpus, so it
+says nothing about messy text or collections too big to reread.
+
+**What differs is the cost of the next change.**
+
+| | Up front | Each new round of questions or retractions |
+|---|---|---|
+| modus | about 570,000 tokens of extraction | no tokens; withdrawing 45 sources and listing 428 lost and 99 weakened conclusions took 0.9 s |
+| LLM, reading only | none | about 180,000 tokens, 3 min |
+| LLM, with tools | none | about 60,000 tokens, 51 s |
+
+Token counts include agent overhead. On these numbers modus breaks even after
+about 4 rounds against the reader and 10 against the one with tools. That is an
+estimate from single runs, and it flatters modus: the second LLM answered by
+writing a parser, which it could keep and rerun for nothing on text this
+regular.
+
+## Reproduce
+
+```bash
+export MODUS_DB=conflicts.db C=corpus/conflicts
+npx tsx src/cli.ts import-triples $C/domain.json $C/triples-known.json
+npx tsx src/cli.ts import-triples $C/domain.json $C/triples-new.json
+npx tsx src/cli.ts load-rules $C/rules.json
+npx tsx src/cli.ts load-constraints $C/constraints.json
+npx tsx src/cli.ts load-evals $C/evals.json
+npx tsx scripts/score-conflicts.mts $C/runs/reading-conflicts.json $C/runs/tools-conflicts.json
+npx tsx src/cli.ts retract $(node -p "require('./$C/key.json').retracted.map(n => '$C/docs/item-' + String(n).padStart(3, '0') + '.md').join(' ')")
+npx tsx src/cli.ts compare $C/runs/reading-answers.json $C/runs/tools-answers.json
+```

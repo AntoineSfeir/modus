@@ -34,6 +34,8 @@ On 39 held-out multi-hop questions over 42 Wikipedia excerpts, modus finds 57 of
 
 On a second test, over 466 news items from an invented world with the success criteria fixed in advance, modus and two LLM baselines all scored 63 of 63. So far modus **matches** an LLM that has the documents and has not beaten one; what it adds is a checkable proof. [Details](corpus/invented/README.md).
 
+A third test planted false reports and withdrew sources. All three systems again got everything right: 27 of 27 contradictions and 80 of 80 questions after the retraction. The measured difference is the cost of change: modus undid 45 sources in under a second with no model calls, while the LLMs reread everything. [Details](corpus/conflicts/README.md).
+
 ## Quick start
 
 ```bash
