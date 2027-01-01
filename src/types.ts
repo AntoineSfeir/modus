@@ -125,6 +125,8 @@ export interface EvalQuestion {
   goal: Atom;
   /** The exhaustive set of acceptable bindings for the goal's variables. */
   expected: Bindings[];
+  /** Ask as of this ISO date; null = at any time. */
+  at: string | null;
   /** Evolution sees only "train"; "test" is for reporting what it learned. */
   split: Split;
   /** The question in plain English, for baselines that don't speak goals. */

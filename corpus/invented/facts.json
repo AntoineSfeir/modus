@@ -1,0 +1,4013 @@
+[
+ {
+  "subject": "Orrery Shipping",
+  "relation": "based_in",
+  "object": "Dunmouth",
+  "valid_from": "2009-03-15",
+  "valid_to": "2011-11-25"
+ },
+ {
+  "subject": "Rufus Farrow",
+  "relation": "mentored_by",
+  "object": "Anselm Okereke",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Ines Hallam",
+  "relation": "works_for",
+  "object": "Blackmere Textiles",
+  "valid_from": "2013-05-11",
+  "valid_to": null
+ },
+ {
+  "subject": "Rufus Hallam",
+  "relation": "works_for",
+  "object": "Cinder Shipping",
+  "valid_from": "2019-07-08",
+  "valid_to": "2023-04-30"
+ },
+ {
+  "subject": "Piet Hallam",
+  "relation": "mentored_by",
+  "object": "Leopold Thorne",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Quillon Foundry",
+  "relation": "based_in",
+  "object": "Penstow",
+  "valid_from": "2009-01-08",
+  "valid_to": null
+ },
+ {
+  "subject": "Sanna Hallam",
+  "relation": "mentored_by",
+  "object": "Maren Vasko",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Odette Dimas",
+  "relation": "works_for",
+  "object": "Cinder Mills",
+  "valid_from": "2020-05-31",
+  "valid_to": "2023-06-30"
+ },
+ {
+  "subject": "Tobias Lindqvist",
+  "relation": "mentored_by",
+  "object": "Callum Achterberg",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Cinder Shipping",
+  "relation": "based_in",
+  "object": "Penmouth",
+  "valid_from": "2008-05-18",
+  "valid_to": null
+ },
+ {
+  "subject": "Harrow Shipping",
+  "relation": "based_in",
+  "object": "Ashstow",
+  "valid_from": "2008-12-08",
+  "valid_to": "2013-11-19"
+ },
+ {
+  "subject": "Odette Achterberg",
+  "relation": "works_for",
+  "object": "Quillon Textiles",
+  "valid_from": "2022-04-13",
+  "valid_to": null
+ },
+ {
+  "subject": "Penstow",
+  "relation": "in_province",
+  "object": "Carrowmark",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Kelwick",
+  "relation": "in_province",
+  "object": "Brannock",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Halwick",
+  "relation": "in_province",
+  "object": "Upper Thessaly Vale",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Cinder Foundry",
+  "relation": "based_in",
+  "object": "Wexmouth",
+  "valid_from": "2009-10-22",
+  "valid_to": "2014-04-12"
+ },
+ {
+  "subject": "Brigid Thorne",
+  "relation": "works_for",
+  "object": "Lowell Glassworks",
+  "valid_from": "2010-01-20",
+  "valid_to": "2014-04-07"
+ },
+ {
+  "subject": "Orrery Mills",
+  "relation": "based_in",
+  "object": "Wexbridge",
+  "valid_from": "2020-01-26",
+  "valid_to": null
+ },
+ {
+  "subject": "Halholt",
+  "relation": "in_province",
+  "object": "Carrowmark",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Leopold Lindqvist",
+  "relation": "works_for",
+  "object": "Varden Textiles",
+  "valid_from": "2010-02-05",
+  "valid_to": null
+ },
+ {
+  "subject": "Leopold Hallam",
+  "relation": "works_for",
+  "object": "Pell Textiles",
+  "valid_from": "2009-10-13",
+  "valid_to": "2014-10-02"
+ },
+ {
+  "subject": "Piet Moss",
+  "relation": "works_for",
+  "object": "Cinder Glassworks",
+  "valid_from": "2011-08-20",
+  "valid_to": null
+ },
+ {
+  "subject": "Tobias Lindqvist",
+  "relation": "works_for",
+  "object": "Blackmere Instruments",
+  "valid_from": "2017-01-15",
+  "valid_to": null
+ },
+ {
+  "subject": "Tobias Thorne",
+  "relation": "works_for",
+  "object": "Cinder Glassworks",
+  "valid_from": "2019-04-10",
+  "valid_to": "2021-12-10"
+ },
+ {
+  "subject": "Rufus Lindqvist",
+  "relation": "mentored_by",
+  "object": "Dora Hallam",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Piet Vasko",
+  "relation": "works_for",
+  "object": "Pell Shipping",
+  "valid_from": "2011-05-01",
+  "valid_to": null
+ },
+ {
+  "subject": "Brigid Moss",
+  "relation": "works_for",
+  "object": "Tamsin Textiles",
+  "valid_from": "2011-05-13",
+  "valid_to": null
+ },
+ {
+  "subject": "Callum Okereke",
+  "relation": "works_for",
+  "object": "Lowell Glassworks",
+  "valid_from": "2011-06-09",
+  "valid_to": null
+ },
+ {
+  "subject": "Tobias Vasko",
+  "relation": "works_for",
+  "object": "Tamsin Glassworks",
+  "valid_from": "2023-10-31",
+  "valid_to": null
+ },
+ {
+  "subject": "Piet Achterberg",
+  "relation": "works_for",
+  "object": "Tamsin Instruments",
+  "valid_from": "2010-12-06",
+  "valid_to": null
+ },
+ {
+  "subject": "Brigid Vasko",
+  "relation": "works_for",
+  "object": "Tamsin Instruments",
+  "valid_from": "2013-11-18",
+  "valid_to": null
+ },
+ {
+  "subject": "Piet Farrow",
+  "relation": "works_for",
+  "object": "Varden Textiles",
+  "valid_from": "2015-09-27",
+  "valid_to": "2021-05-06"
+ },
+ {
+  "subject": "Anselm Hallam",
+  "relation": "works_for",
+  "object": "Blackmere Glassworks",
+  "valid_from": "2016-03-03",
+  "valid_to": "2020-08-23"
+ },
+ {
+  "subject": "Cinder Instruments",
+  "relation": "owned_by",
+  "object": "Pell Foundry",
+  "valid_from": "2017-08-09",
+  "valid_to": null
+ },
+ {
+  "subject": "Tamsin Shipping",
+  "relation": "based_in",
+  "object": "Ashholt",
+  "valid_from": "2016-01-10",
+  "valid_to": "2021-09-08"
+ },
+ {
+  "subject": "Harrow Instruments",
+  "relation": "based_in",
+  "object": "Dunholt",
+  "valid_from": "2012-03-13",
+  "valid_to": "2016-10-03"
+ },
+ {
+  "subject": "Dora Karim",
+  "relation": "mentored_by",
+  "object": "Rufus Vasko",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Maren Moss",
+  "relation": "works_for",
+  "object": "Orrery Glassworks",
+  "valid_from": "2021-12-03",
+  "valid_to": null
+ },
+ {
+  "subject": "Leopold Achterberg",
+  "relation": "works_for",
+  "object": "Pell Instruments",
+  "valid_from": "2011-01-30",
+  "valid_to": "2015-02-06"
+ },
+ {
+  "subject": "Sorrel Mills",
+  "relation": "owned_by",
+  "object": "Pell Instruments",
+  "valid_from": "2011-11-29",
+  "valid_to": null
+ },
+ {
+  "subject": "Quillon Instruments",
+  "relation": "based_in",
+  "object": "Halholt",
+  "valid_from": "2018-01-28",
+  "valid_to": null
+ },
+ {
+  "subject": "Tobias Lindqvist",
+  "relation": "works_for",
+  "object": "Orrery Instruments",
+  "valid_from": "2014-10-10",
+  "valid_to": "2017-01-14"
+ },
+ {
+  "subject": "Quillon Shipping",
+  "relation": "owned_by",
+  "object": "Orrery Glassworks",
+  "valid_from": "2009-06-02",
+  "valid_to": "2012-12-26"
+ },
+ {
+  "subject": "Ines Achterberg",
+  "relation": "works_for",
+  "object": "Blackmere Mills",
+  "valid_from": "2014-12-13",
+  "valid_to": "2021-10-21"
+ },
+ {
+  "subject": "Odette Vasko",
+  "relation": "works_for",
+  "object": "Cinder Shipping",
+  "valid_from": "2011-07-01",
+  "valid_to": null
+ },
+ {
+  "subject": "Anselm Okereke",
+  "relation": "works_for",
+  "object": "Harrow Shipping",
+  "valid_from": "2023-03-06",
+  "valid_to": null
+ },
+ {
+  "subject": "Anselm Thorne",
+  "relation": "works_for",
+  "object": "Tamsin Glassworks",
+  "valid_from": "2009-09-18",
+  "valid_to": "2012-04-28"
+ },
+ {
+  "subject": "Tormouth",
+  "relation": "in_province",
+  "object": "Upper Thessaly Vale",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Lowell Textiles",
+  "relation": "based_in",
+  "object": "Ashstow",
+  "valid_from": "2008-02-04",
+  "valid_to": "2011-05-11"
+ },
+ {
+  "subject": "Orrery Mills",
+  "relation": "based_in",
+  "object": "Kelbridge",
+  "valid_from": "2008-09-09",
+  "valid_to": "2013-12-09"
+ },
+ {
+  "subject": "Tamsin Instruments",
+  "relation": "based_in",
+  "object": "Wexbridge",
+  "valid_from": "2008-08-15",
+  "valid_to": null
+ },
+ {
+  "subject": "Leopold Vasko",
+  "relation": "works_for",
+  "object": "Blackmere Mills",
+  "valid_from": "2024-11-02",
+  "valid_to": null
+ },
+ {
+  "subject": "Quillon Textiles",
+  "relation": "based_in",
+  "object": "Wexwick",
+  "valid_from": "2011-07-16",
+  "valid_to": null
+ },
+ {
+  "subject": "Callum Thorne",
+  "relation": "mentored_by",
+  "object": "Odette Okereke",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Callum Achterberg",
+  "relation": "mentored_by",
+  "object": "Sanna Okereke",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Varden Mills",
+  "relation": "owned_by",
+  "object": "Pell Instruments",
+  "valid_from": "2021-03-15",
+  "valid_to": null
+ },
+ {
+  "subject": "Pell Textiles",
+  "relation": "owned_by",
+  "object": "Cinder Textiles",
+  "valid_from": "2014-10-19",
+  "valid_to": null
+ },
+ {
+  "subject": "Leopold Vasko",
+  "relation": "works_for",
+  "object": "Tamsin Foundry",
+  "valid_from": "2011-08-12",
+  "valid_to": "2015-03-15"
+ },
+ {
+  "subject": "Leopold Thorne",
+  "relation": "works_for",
+  "object": "Lowell Glassworks",
+  "valid_from": "2018-07-19",
+  "valid_to": "2021-01-05"
+ },
+ {
+  "subject": "Rufus Vasko",
+  "relation": "works_for",
+  "object": "Varden Glassworks",
+  "valid_from": "2015-12-25",
+  "valid_to": "2018-05-03"
+ },
+ {
+  "subject": "Harrow Glassworks",
+  "relation": "based_in",
+  "object": "Dunmouth",
+  "valid_from": "2013-12-22",
+  "valid_to": null
+ },
+ {
+  "subject": "Rufus Okereke",
+  "relation": "works_for",
+  "object": "Varden Shipping",
+  "valid_from": "2015-07-20",
+  "valid_to": "2019-05-16"
+ },
+ {
+  "subject": "Varden Shipping",
+  "relation": "owned_by",
+  "object": "Sorrel Instruments",
+  "valid_from": "2021-02-23",
+  "valid_to": null
+ },
+ {
+  "subject": "Harrow Instruments",
+  "relation": "based_in",
+  "object": "Tormouth",
+  "valid_from": "2016-10-04",
+  "valid_to": null
+ },
+ {
+  "subject": "Tamsin Textiles",
+  "relation": "based_in",
+  "object": "Halmouth",
+  "valid_from": "2012-06-28",
+  "valid_to": null
+ },
+ {
+  "subject": "Cinder Instruments",
+  "relation": "owned_by",
+  "object": "Lowell Instruments",
+  "valid_from": "2010-11-29",
+  "valid_to": "2016-12-17"
+ },
+ {
+  "subject": "Anselm Lindqvist",
+  "relation": "works_for",
+  "object": "Harrow Glassworks",
+  "valid_from": "2011-06-30",
+  "valid_to": "2017-10-09"
+ },
+ {
+  "subject": "Dora Lindqvist",
+  "relation": "works_for",
+  "object": "Tamsin Textiles",
+  "valid_from": "2009-01-13",
+  "valid_to": "2011-09-20"
+ },
+ {
+  "subject": "Tobias Vasko",
+  "relation": "works_for",
+  "object": "Lowell Mills",
+  "valid_from": "2019-07-02",
+  "valid_to": "2021-12-30"
+ },
+ {
+  "subject": "Anselm Dimas",
+  "relation": "works_for",
+  "object": "Harrow Foundry",
+  "valid_from": "2011-03-16",
+  "valid_to": "2013-05-26"
+ },
+ {
+  "subject": "Harrow Textiles",
+  "relation": "based_in",
+  "object": "Marwick",
+  "valid_from": "2008-06-19",
+  "valid_to": null
+ },
+ {
+  "subject": "Torstow",
+  "relation": "in_province",
+  "object": "Brannock",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Anselm Lindqvist",
+  "relation": "mentored_by",
+  "object": "Dora Farrow",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Orrery Textiles",
+  "relation": "based_in",
+  "object": "Kelstow",
+  "valid_from": "2011-07-24",
+  "valid_to": "2018-04-24"
+ },
+ {
+  "subject": "Anselm Moss",
+  "relation": "mentored_by",
+  "object": "Maren Thorne",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Tamsin Textiles",
+  "relation": "based_in",
+  "object": "Marstow",
+  "valid_from": "2009-05-30",
+  "valid_to": "2012-06-27"
+ },
+ {
+  "subject": "Quillon Textiles",
+  "relation": "owned_by",
+  "object": "Lowell Instruments",
+  "valid_from": "2011-02-18",
+  "valid_to": null
+ },
+ {
+  "subject": "Ines Hallam",
+  "relation": "works_for",
+  "object": "Lowell Foundry",
+  "valid_from": "2011-04-11",
+  "valid_to": "2013-05-10"
+ },
+ {
+  "subject": "Rufus Karim",
+  "relation": "works_for",
+  "object": "Harrow Shipping",
+  "valid_from": "2008-07-15",
+  "valid_to": "2014-03-05"
+ },
+ {
+  "subject": "Callum Moss",
+  "relation": "works_for",
+  "object": "Tamsin Foundry",
+  "valid_from": "2010-05-17",
+  "valid_to": "2015-01-14"
+ },
+ {
+  "subject": "Maren Karim",
+  "relation": "works_for",
+  "object": "Cinder Shipping",
+  "valid_from": "2009-06-04",
+  "valid_to": null
+ },
+ {
+  "subject": "Quillon Mills",
+  "relation": "based_in",
+  "object": "Halbridge",
+  "valid_from": "2008-06-10",
+  "valid_to": null
+ },
+ {
+  "subject": "Sanna Dimas",
+  "relation": "works_for",
+  "object": "Cinder Shipping",
+  "valid_from": "2009-12-10",
+  "valid_to": "2012-08-16"
+ },
+ {
+  "subject": "Sanna Achterberg",
+  "relation": "works_for",
+  "object": "Blackmere Shipping",
+  "valid_from": "2011-12-02",
+  "valid_to": null
+ },
+ {
+  "subject": "Tamsin Glassworks",
+  "relation": "based_in",
+  "object": "Penbridge",
+  "valid_from": "2009-05-27",
+  "valid_to": null
+ },
+ {
+  "subject": "Piet Dimas",
+  "relation": "works_for",
+  "object": "Cinder Textiles",
+  "valid_from": "2010-03-08",
+  "valid_to": "2014-12-31"
+ },
+ {
+  "subject": "Lowell Shipping",
+  "relation": "owned_by",
+  "object": "Sorrel Mills",
+  "valid_from": "2010-02-12",
+  "valid_to": "2012-08-16"
+ },
+ {
+  "subject": "Pell Instruments",
+  "relation": "based_in",
+  "object": "Marmouth",
+  "valid_from": "2014-11-28",
+  "valid_to": null
+ },
+ {
+  "subject": "Odette Vasko",
+  "relation": "mentored_by",
+  "object": "Sanna Okereke",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Tamsin Shipping",
+  "relation": "based_in",
+  "object": "Ashstow",
+  "valid_from": "2010-07-31",
+  "valid_to": "2016-01-09"
+ },
+ {
+  "subject": "Rufus Achterberg",
+  "relation": "works_for",
+  "object": "Orrery Mills",
+  "valid_from": "2008-11-29",
+  "valid_to": "2015-12-25"
+ },
+ {
+  "subject": "Maren Dimas",
+  "relation": "works_for",
+  "object": "Harrow Textiles",
+  "valid_from": "2015-01-22",
+  "valid_to": "2017-06-06"
+ },
+ {
+  "subject": "Maren Thorne",
+  "relation": "mentored_by",
+  "object": "Maren Moss",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Callum Farrow",
+  "relation": "works_for",
+  "object": "Blackmere Shipping",
+  "valid_from": "2013-08-30",
+  "valid_to": "2016-06-03"
+ },
+ {
+  "subject": "Rufus Lindqvist",
+  "relation": "works_for",
+  "object": "Lowell Mills",
+  "valid_from": "2008-03-01",
+  "valid_to": null
+ },
+ {
+  "subject": "Callum Lindqvist",
+  "relation": "works_for",
+  "object": "Lowell Foundry",
+  "valid_from": "2015-09-26",
+  "valid_to": "2019-05-12"
+ },
+ {
+  "subject": "Maren Dimas",
+  "relation": "mentored_by",
+  "object": "Tobias Karim",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Lowell Glassworks",
+  "relation": "owned_by",
+  "object": "Tamsin Shipping",
+  "valid_from": "2014-04-11",
+  "valid_to": null
+ },
+ {
+  "subject": "Odette Lindqvist",
+  "relation": "works_for",
+  "object": "Varden Foundry",
+  "valid_from": "2015-08-24",
+  "valid_to": null
+ },
+ {
+  "subject": "Maren Hallam",
+  "relation": "works_for",
+  "object": "Orrery Foundry",
+  "valid_from": "2019-08-18",
+  "valid_to": "2023-08-09"
+ },
+ {
+  "subject": "Lowell Shipping",
+  "relation": "owned_by",
+  "object": "Orrery Textiles",
+  "valid_from": "2012-08-17",
+  "valid_to": null
+ },
+ {
+  "subject": "Sorrel Shipping",
+  "relation": "based_in",
+  "object": "Marbridge",
+  "valid_from": "2016-07-22",
+  "valid_to": "2020-12-08"
+ },
+ {
+  "subject": "Callum Karim",
+  "relation": "works_for",
+  "object": "Lowell Mills",
+  "valid_from": "2011-06-07",
+  "valid_to": null
+ },
+ {
+  "subject": "Orrery Mills",
+  "relation": "based_in",
+  "object": "Marwick",
+  "valid_from": "2013-12-10",
+  "valid_to": "2020-01-25"
+ },
+ {
+  "subject": "Sanna Okereke",
+  "relation": "works_for",
+  "object": "Orrery Shipping",
+  "valid_from": "2021-08-16",
+  "valid_to": null
+ },
+ {
+  "subject": "Ines Vasko",
+  "relation": "works_for",
+  "object": "Orrery Foundry",
+  "valid_from": "2023-12-18",
+  "valid_to": null
+ },
+ {
+  "subject": "Sorrel Foundry",
+  "relation": "based_in",
+  "object": "Ashwick",
+  "valid_from": "2021-11-20",
+  "valid_to": null
+ },
+ {
+  "subject": "Odette Moss",
+  "relation": "works_for",
+  "object": "Tamsin Shipping",
+  "valid_from": "2009-09-08",
+  "valid_to": null
+ },
+ {
+  "subject": "Ines Farrow",
+  "relation": "works_for",
+  "object": "Tamsin Textiles",
+  "valid_from": "2008-11-25",
+  "valid_to": "2012-03-22"
+ },
+ {
+  "subject": "Marbridge",
+  "relation": "in_province",
+  "object": "Lower Venn",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Anselm Karim",
+  "relation": "works_for",
+  "object": "Blackmere Shipping",
+  "valid_from": "2008-04-22",
+  "valid_to": "2013-08-05"
+ },
+ {
+  "subject": "Pell Mills",
+  "relation": "owned_by",
+  "object": "Quillon Mills",
+  "valid_from": "2011-02-20",
+  "valid_to": null
+ },
+ {
+  "subject": "Odette Achterberg",
+  "relation": "works_for",
+  "object": "Sorrel Foundry",
+  "valid_from": "2010-08-01",
+  "valid_to": "2015-12-16"
+ },
+ {
+  "subject": "Callum Thorne",
+  "relation": "works_for",
+  "object": "Orrery Foundry",
+  "valid_from": "2011-10-29",
+  "valid_to": "2014-07-25"
+ },
+ {
+  "subject": "Ines Okereke",
+  "relation": "works_for",
+  "object": "Varden Shipping",
+  "valid_from": "2009-04-13",
+  "valid_to": "2012-12-17"
+ },
+ {
+  "subject": "Harrow Textiles",
+  "relation": "owned_by",
+  "object": "Quillon Glassworks",
+  "valid_from": "2012-12-08",
+  "valid_to": "2017-07-11"
+ },
+ {
+  "subject": "Cinder Foundry",
+  "relation": "based_in",
+  "object": "Torstow",
+  "valid_from": "2014-04-13",
+  "valid_to": null
+ },
+ {
+  "subject": "Cinder Instruments",
+  "relation": "based_in",
+  "object": "Ashstow",
+  "valid_from": "2015-06-26",
+  "valid_to": null
+ },
+ {
+  "subject": "Piet Farrow",
+  "relation": "works_for",
+  "object": "Tamsin Textiles",
+  "valid_from": "2010-10-16",
+  "valid_to": "2015-09-26"
+ },
+ {
+  "subject": "Odette Okereke",
+  "relation": "works_for",
+  "object": "Harrow Foundry",
+  "valid_from": "2024-04-17",
+  "valid_to": null
+ },
+ {
+  "subject": "Maren Achterberg",
+  "relation": "works_for",
+  "object": "Sorrel Mills",
+  "valid_from": "2023-10-06",
+  "valid_to": null
+ },
+ {
+  "subject": "Leopold Achterberg",
+  "relation": "works_for",
+  "object": "Orrery Shipping",
+  "valid_from": "2016-11-10",
+  "valid_to": "2023-04-08"
+ },
+ {
+  "subject": "Wexwick",
+  "relation": "in_province",
+  "object": "Lower Venn",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Maren Okereke",
+  "relation": "mentored_by",
+  "object": "Rufus Lindqvist",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Marmouth",
+  "relation": "in_province",
+  "object": "Brannock",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Lowell Shipping",
+  "relation": "based_in",
+  "object": "Torholt",
+  "valid_from": "2011-03-20",
+  "valid_to": null
+ },
+ {
+  "subject": "Sorrel Foundry",
+  "relation": "based_in",
+  "object": "Ashstow",
+  "valid_from": "2017-08-21",
+  "valid_to": "2021-11-19"
+ },
+ {
+  "subject": "Leopold Moss",
+  "relation": "works_for",
+  "object": "Cinder Mills",
+  "valid_from": "2008-02-09",
+  "valid_to": "2013-08-11"
+ },
+ {
+  "subject": "Maren Thorne",
+  "relation": "works_for",
+  "object": "Lowell Textiles",
+  "valid_from": "2010-07-14",
+  "valid_to": "2012-09-26"
+ },
+ {
+  "subject": "Anselm Okereke",
+  "relation": "works_for",
+  "object": "Sorrel Shipping",
+  "valid_from": "2017-01-21",
+  "valid_to": "2019-04-30"
+ },
+ {
+  "subject": "Odette Okereke",
+  "relation": "works_for",
+  "object": "Quillon Mills",
+  "valid_from": "2017-03-21",
+  "valid_to": "2023-03-19"
+ },
+ {
+  "subject": "Blackmere Instruments",
+  "relation": "based_in",
+  "object": "Kelholt",
+  "valid_from": "2014-05-18",
+  "valid_to": "2019-03-23"
+ },
+ {
+  "subject": "Varden Glassworks",
+  "relation": "based_in",
+  "object": "Dunwick",
+  "valid_from": "2010-09-11",
+  "valid_to": "2017-07-18"
+ },
+ {
+  "subject": "Rufus Thorne",
+  "relation": "works_for",
+  "object": "Lowell Shipping",
+  "valid_from": "2019-07-06",
+  "valid_to": "2023-04-07"
+ },
+ {
+  "subject": "Anselm Lindqvist",
+  "relation": "works_for",
+  "object": "Cinder Instruments",
+  "valid_from": "2022-11-30",
+  "valid_to": null
+ },
+ {
+  "subject": "Callum Vasko",
+  "relation": "works_for",
+  "object": "Varden Instruments",
+  "valid_from": "2008-02-12",
+  "valid_to": null
+ },
+ {
+  "subject": "Blackmere Instruments",
+  "relation": "based_in",
+  "object": "Kelbridge",
+  "valid_from": "2023-03-25",
+  "valid_to": null
+ },
+ {
+  "subject": "Blackmere Shipping",
+  "relation": "based_in",
+  "object": "Ashbridge",
+  "valid_from": "2010-12-01",
+  "valid_to": "2015-01-15"
+ },
+ {
+  "subject": "Sanna Karim",
+  "relation": "works_for",
+  "object": "Sorrel Foundry",
+  "valid_from": "2020-07-16",
+  "valid_to": null
+ },
+ {
+  "subject": "Brigid Achterberg",
+  "relation": "works_for",
+  "object": "Tamsin Glassworks",
+  "valid_from": "2021-11-08",
+  "valid_to": null
+ },
+ {
+  "subject": "Lowell Foundry",
+  "relation": "owned_by",
+  "object": "Tamsin Mills",
+  "valid_from": "2010-05-19",
+  "valid_to": null
+ },
+ {
+  "subject": "Tamsin Foundry",
+  "relation": "owned_by",
+  "object": "Tamsin Mills",
+  "valid_from": "2008-04-21",
+  "valid_to": "2011-04-22"
+ },
+ {
+  "subject": "Anselm Thorne",
+  "relation": "works_for",
+  "object": "Quillon Textiles",
+  "valid_from": "2012-04-29",
+  "valid_to": "2017-04-04"
+ },
+ {
+  "subject": "Brigid Dimas",
+  "relation": "works_for",
+  "object": "Varden Foundry",
+  "valid_from": "2008-06-12",
+  "valid_to": null
+ },
+ {
+  "subject": "Pell Shipping",
+  "relation": "based_in",
+  "object": "Torholt",
+  "valid_from": "2014-08-03",
+  "valid_to": null
+ },
+ {
+  "subject": "Sanna Lindqvist",
+  "relation": "works_for",
+  "object": "Tamsin Mills",
+  "valid_from": "2017-08-13",
+  "valid_to": "2022-11-25"
+ },
+ {
+  "subject": "Orrery Glassworks",
+  "relation": "based_in",
+  "object": "Wexholt",
+  "valid_from": "2008-01-18",
+  "valid_to": null
+ },
+ {
+  "subject": "Brigid Thorne",
+  "relation": "mentored_by",
+  "object": "Tobias Achterberg",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Sanna Vasko",
+  "relation": "works_for",
+  "object": "Orrery Glassworks",
+  "valid_from": "2009-04-23",
+  "valid_to": null
+ },
+ {
+  "subject": "Piet Karim",
+  "relation": "works_for",
+  "object": "Varden Shipping",
+  "valid_from": "2023-09-08",
+  "valid_to": null
+ },
+ {
+  "subject": "Tobias Farrow",
+  "relation": "works_for",
+  "object": "Pell Instruments",
+  "valid_from": "2008-11-21",
+  "valid_to": "2011-06-21"
+ },
+ {
+  "subject": "Orrery Mills",
+  "relation": "owned_by",
+  "object": "Quillon Glassworks",
+  "valid_from": "2010-11-22",
+  "valid_to": null
+ },
+ {
+  "subject": "Pell Textiles",
+  "relation": "owned_by",
+  "object": "Cinder Mills",
+  "valid_from": "2010-06-04",
+  "valid_to": "2014-10-18"
+ },
+ {
+  "subject": "Harrow Foundry",
+  "relation": "based_in",
+  "object": "Dunwick",
+  "valid_from": "2008-11-27",
+  "valid_to": "2013-11-20"
+ },
+ {
+  "subject": "Kelmouth",
+  "relation": "in_province",
+  "object": "Carrowmark",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Tamsin Foundry",
+  "relation": "owned_by",
+  "object": "Orrery Mills",
+  "valid_from": "2011-04-23",
+  "valid_to": null
+ },
+ {
+  "subject": "Brigid Dimas",
+  "relation": "mentored_by",
+  "object": "Maren Moss",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Leopold Thorne",
+  "relation": "works_for",
+  "object": "Sorrel Shipping",
+  "valid_from": "2011-10-05",
+  "valid_to": "2018-07-18"
+ },
+ {
+  "subject": "Ines Moss",
+  "relation": "works_for",
+  "object": "Sorrel Foundry",
+  "valid_from": "2014-08-16",
+  "valid_to": "2020-02-08"
+ },
+ {
+  "subject": "Dora Lindqvist",
+  "relation": "works_for",
+  "object": "Varden Glassworks",
+  "valid_from": "2013-01-31",
+  "valid_to": "2018-10-19"
+ },
+ {
+  "subject": "Penbridge",
+  "relation": "in_province",
+  "object": "Ostrava Reach",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Varden Instruments",
+  "relation": "owned_by",
+  "object": "Sorrel Foundry",
+  "valid_from": "2008-12-15",
+  "valid_to": null
+ },
+ {
+  "subject": "Tobias Farrow",
+  "relation": "works_for",
+  "object": "Harrow Shipping",
+  "valid_from": "2011-06-22",
+  "valid_to": null
+ },
+ {
+  "subject": "Dora Achterberg",
+  "relation": "mentored_by",
+  "object": "Piet Lindqvist",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Tamsin Instruments",
+  "relation": "owned_by",
+  "object": "Orrery Foundry",
+  "valid_from": "2008-09-12",
+  "valid_to": "2014-05-23"
+ },
+ {
+  "subject": "Kelbridge",
+  "relation": "in_province",
+  "object": "Upper Thessaly Vale",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Dora Farrow",
+  "relation": "mentored_by",
+  "object": "Ines Farrow",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Odette Thorne",
+  "relation": "mentored_by",
+  "object": "Tobias Dimas",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Dora Karim",
+  "relation": "works_for",
+  "object": "Harrow Foundry",
+  "valid_from": "2009-09-26",
+  "valid_to": "2013-09-29"
+ },
+ {
+  "subject": "Callum Dimas",
+  "relation": "mentored_by",
+  "object": "Leopold Okereke",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Marwick",
+  "relation": "in_province",
+  "object": "Upper Thessaly Vale",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Tobias Vasko",
+  "relation": "works_for",
+  "object": "Orrery Shipping",
+  "valid_from": "2008-05-24",
+  "valid_to": "2010-07-17"
+ },
+ {
+  "subject": "Cinder Mills",
+  "relation": "owned_by",
+  "object": "Sorrel Foundry",
+  "valid_from": "2014-09-26",
+  "valid_to": "2019-11-12"
+ },
+ {
+  "subject": "Harrow Glassworks",
+  "relation": "owned_by",
+  "object": "Orrery Mills",
+  "valid_from": "2016-06-06",
+  "valid_to": null
+ },
+ {
+  "subject": "Dora Dimas",
+  "relation": "works_for",
+  "object": "Orrery Glassworks",
+  "valid_from": "2010-10-26",
+  "valid_to": "2016-12-16"
+ },
+ {
+  "subject": "Quillon Glassworks",
+  "relation": "based_in",
+  "object": "Dunmouth",
+  "valid_from": "2011-05-23",
+  "valid_to": null
+ },
+ {
+  "subject": "Ines Farrow",
+  "relation": "works_for",
+  "object": "Sorrel Textiles",
+  "valid_from": "2022-02-21",
+  "valid_to": null
+ },
+ {
+  "subject": "Blackmere Shipping",
+  "relation": "owned_by",
+  "object": "Sorrel Foundry",
+  "valid_from": "2013-08-13",
+  "valid_to": null
+ },
+ {
+  "subject": "Anselm Hallam",
+  "relation": "mentored_by",
+  "object": "Maren Lindqvist",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Dora Achterberg",
+  "relation": "works_for",
+  "object": "Orrery Glassworks",
+  "valid_from": "2020-04-08",
+  "valid_to": null
+ },
+ {
+  "subject": "Rufus Karim",
+  "relation": "works_for",
+  "object": "Cinder Foundry",
+  "valid_from": "2014-03-06",
+  "valid_to": "2020-07-10"
+ },
+ {
+  "subject": "Callum Moss",
+  "relation": "works_for",
+  "object": "Tamsin Instruments",
+  "valid_from": "2020-02-27",
+  "valid_to": "2022-02-06"
+ },
+ {
+  "subject": "Lowell Glassworks",
+  "relation": "owned_by",
+  "object": "Quillon Mills",
+  "valid_from": "2009-07-06",
+  "valid_to": "2014-04-10"
+ },
+ {
+  "subject": "Sanna Hallam",
+  "relation": "works_for",
+  "object": "Cinder Foundry",
+  "valid_from": "2011-12-12",
+  "valid_to": "2014-04-10"
+ },
+ {
+  "subject": "Dunmouth",
+  "relation": "in_province",
+  "object": "Carrowmark",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Odette Achterberg",
+  "relation": "works_for",
+  "object": "Tamsin Glassworks",
+  "valid_from": "2018-12-28",
+  "valid_to": "2022-04-12"
+ },
+ {
+  "subject": "Dora Lindqvist",
+  "relation": "mentored_by",
+  "object": "Tobias Vasko",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Leopold Hallam",
+  "relation": "works_for",
+  "object": "Orrery Glassworks",
+  "valid_from": "2019-10-19",
+  "valid_to": "2023-07-16"
+ },
+ {
+  "subject": "Sorrel Glassworks",
+  "relation": "based_in",
+  "object": "Marwick",
+  "valid_from": "2008-07-03",
+  "valid_to": null
+ },
+ {
+  "subject": "Lowell Foundry",
+  "relation": "based_in",
+  "object": "Kelholt",
+  "valid_from": "2015-09-25",
+  "valid_to": "2022-05-02"
+ },
+ {
+  "subject": "Ines Achterberg",
+  "relation": "works_for",
+  "object": "Cinder Mills",
+  "valid_from": "2010-05-30",
+  "valid_to": "2014-12-12"
+ },
+ {
+  "subject": "Harrow Foundry",
+  "relation": "based_in",
+  "object": "Ashholt",
+  "valid_from": "2013-11-21",
+  "valid_to": null
+ },
+ {
+  "subject": "Brigid Thorne",
+  "relation": "works_for",
+  "object": "Quillon Foundry",
+  "valid_from": "2021-11-02",
+  "valid_to": null
+ },
+ {
+  "subject": "Callum Farrow",
+  "relation": "works_for",
+  "object": "Harrow Shipping",
+  "valid_from": "2010-06-14",
+  "valid_to": "2013-08-29"
+ },
+ {
+  "subject": "Brigid Farrow",
+  "relation": "works_for",
+  "object": "Pell Foundry",
+  "valid_from": "2024-04-10",
+  "valid_to": null
+ },
+ {
+  "subject": "Maren Achterberg",
+  "relation": "mentored_by",
+  "object": "Brigid Achterberg",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Tamsin Mills",
+  "relation": "based_in",
+  "object": "Wexmouth",
+  "valid_from": "2016-11-04",
+  "valid_to": "2019-10-15"
+ },
+ {
+  "subject": "Rufus Moss",
+  "relation": "works_for",
+  "object": "Cinder Mills",
+  "valid_from": "2009-10-31",
+  "valid_to": "2012-02-26"
+ },
+ {
+  "subject": "Rufus Farrow",
+  "relation": "works_for",
+  "object": "Quillon Foundry",
+  "valid_from": "2011-01-29",
+  "valid_to": null
+ },
+ {
+  "subject": "Sorrel Textiles",
+  "relation": "based_in",
+  "object": "Penmouth",
+  "valid_from": "2011-11-19",
+  "valid_to": null
+ },
+ {
+  "subject": "Leopold Achterberg",
+  "relation": "works_for",
+  "object": "Varden Foundry",
+  "valid_from": "2023-04-09",
+  "valid_to": null
+ },
+ {
+  "subject": "Varden Glassworks",
+  "relation": "based_in",
+  "object": "Ashwick",
+  "valid_from": "2017-07-19",
+  "valid_to": null
+ },
+ {
+  "subject": "Piet Hallam",
+  "relation": "works_for",
+  "object": "Blackmere Foundry",
+  "valid_from": "2011-02-05",
+  "valid_to": "2016-06-07"
+ },
+ {
+  "subject": "Maren Karim",
+  "relation": "mentored_by",
+  "object": "Callum Achterberg",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Tobias Moss",
+  "relation": "works_for",
+  "object": "Lowell Textiles",
+  "valid_from": "2011-10-16",
+  "valid_to": null
+ },
+ {
+  "subject": "Marholt",
+  "relation": "in_province",
+  "object": "Lower Venn",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Blackmere Instruments",
+  "relation": "based_in",
+  "object": "Kelstow",
+  "valid_from": "2019-03-24",
+  "valid_to": "2023-03-24"
+ },
+ {
+  "subject": "Quillon Foundry",
+  "relation": "owned_by",
+  "object": "Blackmere Instruments",
+  "valid_from": "2009-06-06",
+  "valid_to": null
+ },
+ {
+  "subject": "Odette Farrow",
+  "relation": "works_for",
+  "object": "Quillon Glassworks",
+  "valid_from": "2012-12-24",
+  "valid_to": "2018-08-22"
+ },
+ {
+  "subject": "Sanna Thorne",
+  "relation": "works_for",
+  "object": "Orrery Mills",
+  "valid_from": "2010-02-01",
+  "valid_to": null
+ },
+ {
+  "subject": "Pell Textiles",
+  "relation": "based_in",
+  "object": "Ashstow",
+  "valid_from": "2011-12-18",
+  "valid_to": "2018-12-09"
+ },
+ {
+  "subject": "Dora Dimas",
+  "relation": "mentored_by",
+  "object": "Dora Hallam",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Harrow Textiles",
+  "relation": "owned_by",
+  "object": "Blackmere Textiles",
+  "valid_from": "2010-11-06",
+  "valid_to": "2012-12-07"
+ },
+ {
+  "subject": "Odette Dimas",
+  "relation": "works_for",
+  "object": "Cinder Instruments",
+  "valid_from": "2024-03-01",
+  "valid_to": null
+ },
+ {
+  "subject": "Ines Vasko",
+  "relation": "works_for",
+  "object": "Lowell Textiles",
+  "valid_from": "2016-04-16",
+  "valid_to": "2022-07-17"
+ },
+ {
+  "subject": "Callum Lindqvist",
+  "relation": "works_for",
+  "object": "Tamsin Mills",
+  "valid_from": "2011-02-23",
+  "valid_to": "2015-09-25"
+ },
+ {
+  "subject": "Odette Okereke",
+  "relation": "works_for",
+  "object": "Harrow Shipping",
+  "valid_from": "2009-12-18",
+  "valid_to": "2015-07-19"
+ },
+ {
+  "subject": "Quillon Instruments",
+  "relation": "based_in",
+  "object": "Marbridge",
+  "valid_from": "2013-04-20",
+  "valid_to": "2018-01-27"
+ },
+ {
+  "subject": "Brigid Lindqvist",
+  "relation": "works_for",
+  "object": "Varden Instruments",
+  "valid_from": "2008-06-27",
+  "valid_to": null
+ },
+ {
+  "subject": "Tobias Achterberg",
+  "relation": "works_for",
+  "object": "Lowell Foundry",
+  "valid_from": "2015-04-14",
+  "valid_to": null
+ },
+ {
+  "subject": "Brigid Hallam",
+  "relation": "works_for",
+  "object": "Sorrel Glassworks",
+  "valid_from": "2016-03-10",
+  "valid_to": null
+ },
+ {
+  "subject": "Tobias Thorne",
+  "relation": "works_for",
+  "object": "Blackmere Glassworks",
+  "valid_from": "2008-05-23",
+  "valid_to": "2012-12-27"
+ },
+ {
+  "subject": "Blackmere Shipping",
+  "relation": "based_in",
+  "object": "Ashholt",
+  "valid_from": "2015-01-16",
+  "valid_to": null
+ },
+ {
+  "subject": "Lowell Instruments",
+  "relation": "based_in",
+  "object": "Penstow",
+  "valid_from": "2017-06-21",
+  "valid_to": null
+ },
+ {
+  "subject": "Tobias Karim",
+  "relation": "works_for",
+  "object": "Sorrel Glassworks",
+  "valid_from": "2008-05-07",
+  "valid_to": "2012-10-09"
+ },
+ {
+  "subject": "Maren Farrow",
+  "relation": "works_for",
+  "object": "Cinder Foundry",
+  "valid_from": "2008-04-11",
+  "valid_to": null
+ },
+ {
+  "subject": "Orrery Textiles",
+  "relation": "based_in",
+  "object": "Dunmouth",
+  "valid_from": "2009-05-28",
+  "valid_to": "2011-07-23"
+ },
+ {
+  "subject": "Callum Dimas",
+  "relation": "works_for",
+  "object": "Orrery Mills",
+  "valid_from": "2010-04-20",
+  "valid_to": "2014-07-15"
+ },
+ {
+  "subject": "Callum Dimas",
+  "relation": "works_for",
+  "object": "Lowell Instruments",
+  "valid_from": "2014-07-16",
+  "valid_to": "2020-05-08"
+ },
+ {
+  "subject": "Tobias Achterberg",
+  "relation": "works_for",
+  "object": "Cinder Foundry",
+  "valid_from": "2011-11-18",
+  "valid_to": "2015-04-13"
+ },
+ {
+  "subject": "Dunwick",
+  "relation": "in_province",
+  "object": "The Saltings",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Harrow Shipping",
+  "relation": "owned_by",
+  "object": "Cinder Foundry",
+  "valid_from": "2011-07-15",
+  "valid_to": null
+ },
+ {
+  "subject": "Maren Vasko",
+  "relation": "works_for",
+  "object": "Tamsin Shipping",
+  "valid_from": "2014-12-17",
+  "valid_to": "2017-04-11"
+ },
+ {
+  "subject": "Odette Hallam",
+  "relation": "works_for",
+  "object": "Cinder Glassworks",
+  "valid_from": "2017-01-08",
+  "valid_to": "2022-06-06"
+ },
+ {
+  "subject": "Orrery Glassworks",
+  "relation": "owned_by",
+  "object": "Pell Mills",
+  "valid_from": "2010-05-31",
+  "valid_to": null
+ },
+ {
+  "subject": "Ines Lindqvist",
+  "relation": "works_for",
+  "object": "Orrery Glassworks",
+  "valid_from": "2010-07-21",
+  "valid_to": null
+ },
+ {
+  "subject": "Sanna Hallam",
+  "relation": "works_for",
+  "object": "Lowell Glassworks",
+  "valid_from": "2014-04-11",
+  "valid_to": "2018-01-05"
+ },
+ {
+  "subject": "Callum Moss",
+  "relation": "works_for",
+  "object": "Harrow Shipping",
+  "valid_from": "2023-08-07",
+  "valid_to": null
+ },
+ {
+  "subject": "Anselm Farrow",
+  "relation": "works_for",
+  "object": "Varden Shipping",
+  "valid_from": "2009-03-07",
+  "valid_to": "2012-01-14"
+ },
+ {
+  "subject": "Maren Dimas",
+  "relation": "works_for",
+  "object": "Harrow Mills",
+  "valid_from": "2011-09-02",
+  "valid_to": "2014-03-18"
+ },
+ {
+  "subject": "Tobias Karim",
+  "relation": "mentored_by",
+  "object": "Leopold Moss",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Leopold Hallam",
+  "relation": "works_for",
+  "object": "Blackmere Shipping",
+  "valid_from": "2016-08-15",
+  "valid_to": "2019-10-18"
+ },
+ {
+  "subject": "Piet Dimas",
+  "relation": "works_for",
+  "object": "Blackmere Textiles",
+  "valid_from": "2015-01-01",
+  "valid_to": "2021-03-21"
+ },
+ {
+  "subject": "Blackmere Instruments",
+  "relation": "owned_by",
+  "object": "Cinder Glassworks",
+  "valid_from": "2011-10-02",
+  "valid_to": "2016-08-14"
+ },
+ {
+  "subject": "Tamsin Shipping",
+  "relation": "owned_by",
+  "object": "Pell Mills",
+  "valid_from": "2010-11-01",
+  "valid_to": null
+ },
+ {
+  "subject": "Tobias Lindqvist",
+  "relation": "works_for",
+  "object": "Cinder Instruments",
+  "valid_from": "2011-12-07",
+  "valid_to": "2014-10-09"
+ },
+ {
+  "subject": "Harrow Glassworks",
+  "relation": "based_in",
+  "object": "Dunbridge",
+  "valid_from": "2009-06-12",
+  "valid_to": "2013-12-21"
+ },
+ {
+  "subject": "Lowell Glassworks",
+  "relation": "based_in",
+  "object": "Torstow",
+  "valid_from": "2010-07-15",
+  "valid_to": null
+ },
+ {
+  "subject": "Sorrel Mills",
+  "relation": "based_in",
+  "object": "Penmouth",
+  "valid_from": "2009-03-04",
+  "valid_to": "2012-04-25"
+ },
+ {
+  "subject": "Lowell Foundry",
+  "relation": "based_in",
+  "object": "Kelmouth",
+  "valid_from": "2022-05-03",
+  "valid_to": null
+ },
+ {
+  "subject": "Anselm Dimas",
+  "relation": "works_for",
+  "object": "Varden Mills",
+  "valid_from": "2013-05-27",
+  "valid_to": null
+ },
+ {
+  "subject": "Penmouth",
+  "relation": "in_province",
+  "object": "Brannock",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Orrery Shipping",
+  "relation": "owned_by",
+  "object": "Cinder Mills",
+  "valid_from": "2008-01-04",
+  "valid_to": "2010-04-26"
+ },
+ {
+  "subject": "Rufus Hallam",
+  "relation": "works_for",
+  "object": "Blackmere Shipping",
+  "valid_from": "2011-07-22",
+  "valid_to": "2015-06-19"
+ },
+ {
+  "subject": "Tobias Moss",
+  "relation": "mentored_by",
+  "object": "Callum Thorne",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Dora Vasko",
+  "relation": "works_for",
+  "object": "Blackmere Glassworks",
+  "valid_from": "2008-11-17",
+  "valid_to": null
+ },
+ {
+  "subject": "Callum Hallam",
+  "relation": "works_for",
+  "object": "Orrery Instruments",
+  "valid_from": "2017-03-19",
+  "valid_to": "2023-04-12"
+ },
+ {
+  "subject": "Brigid Thorne",
+  "relation": "works_for",
+  "object": "Lowell Instruments",
+  "valid_from": "2015-08-06",
+  "valid_to": "2021-11-01"
+ },
+ {
+  "subject": "Odette Dimas",
+  "relation": "works_for",
+  "object": "Blackmere Foundry",
+  "valid_from": "2011-06-06",
+  "valid_to": "2016-01-23"
+ },
+ {
+  "subject": "Sorrel Shipping",
+  "relation": "based_in",
+  "object": "Dunbridge",
+  "valid_from": "2010-11-22",
+  "valid_to": "2016-07-21"
+ },
+ {
+  "subject": "Sanna Moss",
+  "relation": "works_for",
+  "object": "Harrow Instruments",
+  "valid_from": "2010-12-18",
+  "valid_to": null
+ },
+ {
+  "subject": "Torbridge",
+  "relation": "in_province",
+  "object": "Ostrava Reach",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Quillon Instruments",
+  "relation": "based_in",
+  "object": "Marholt",
+  "valid_from": "2008-04-19",
+  "valid_to": "2013-04-19"
+ },
+ {
+  "subject": "Anselm Hallam",
+  "relation": "works_for",
+  "object": "Harrow Glassworks",
+  "valid_from": "2011-03-26",
+  "valid_to": "2015-06-03"
+ },
+ {
+  "subject": "Odette Dimas",
+  "relation": "mentored_by",
+  "object": "Callum Dimas",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Anselm Moss",
+  "relation": "works_for",
+  "object": "Orrery Textiles",
+  "valid_from": "2008-04-10",
+  "valid_to": null
+ },
+ {
+  "subject": "Orrery Instruments",
+  "relation": "based_in",
+  "object": "Torholt",
+  "valid_from": "2008-12-26",
+  "valid_to": "2014-10-24"
+ },
+ {
+  "subject": "Tobias Dimas",
+  "relation": "works_for",
+  "object": "Sorrel Foundry",
+  "valid_from": "2010-09-25",
+  "valid_to": null
+ },
+ {
+  "subject": "Odette Vasko",
+  "relation": "works_for",
+  "object": "Lowell Glassworks",
+  "valid_from": "2008-08-18",
+  "valid_to": "2011-06-30"
+ },
+ {
+  "subject": "Maren Vasko",
+  "relation": "works_for",
+  "object": "Sorrel Mills",
+  "valid_from": "2017-04-12",
+  "valid_to": "2022-05-04"
+ },
+ {
+  "subject": "Ines Thorne",
+  "relation": "works_for",
+  "object": "Orrery Mills",
+  "valid_from": "2016-04-01",
+  "valid_to": "2022-05-17"
+ },
+ {
+  "subject": "Tamsin Foundry",
+  "relation": "based_in",
+  "object": "Wexbridge",
+  "valid_from": "2010-06-06",
+  "valid_to": "2013-07-03"
+ },
+ {
+  "subject": "Varden Shipping",
+  "relation": "owned_by",
+  "object": "Sorrel Glassworks",
+  "valid_from": "2011-04-22",
+  "valid_to": "2014-07-26"
+ },
+ {
+  "subject": "Maren Achterberg",
+  "relation": "works_for",
+  "object": "Harrow Textiles",
+  "valid_from": "2018-12-04",
+  "valid_to": "2023-01-17"
+ },
+ {
+  "subject": "Tobias Karim",
+  "relation": "works_for",
+  "object": "Varden Instruments",
+  "valid_from": "2014-09-03",
+  "valid_to": null
+ },
+ {
+  "subject": "Lowell Mills",
+  "relation": "based_in",
+  "object": "Dunstow",
+  "valid_from": "2009-02-11",
+  "valid_to": "2013-01-23"
+ },
+ {
+  "subject": "Harrow Instruments",
+  "relation": "based_in",
+  "object": "Wexwick",
+  "valid_from": "2008-02-22",
+  "valid_to": "2012-03-12"
+ },
+ {
+  "subject": "Orrery Shipping",
+  "relation": "based_in",
+  "object": "Torstow",
+  "valid_from": "2011-11-26",
+  "valid_to": null
+ },
+ {
+  "subject": "Dora Achterberg",
+  "relation": "works_for",
+  "object": "Tamsin Shipping",
+  "valid_from": "2012-02-03",
+  "valid_to": "2018-07-10"
+ },
+ {
+  "subject": "Anselm Okereke",
+  "relation": "works_for",
+  "object": "Orrery Foundry",
+  "valid_from": "2019-05-01",
+  "valid_to": "2022-06-28"
+ },
+ {
+  "subject": "Lowell Mills",
+  "relation": "based_in",
+  "object": "Ashholt",
+  "valid_from": "2013-01-24",
+  "valid_to": "2019-10-06"
+ },
+ {
+  "subject": "Leopold Dimas",
+  "relation": "mentored_by",
+  "object": "Sanna Moss",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Rufus Thorne",
+  "relation": "works_for",
+  "object": "Orrery Mills",
+  "valid_from": "2010-10-26",
+  "valid_to": "2014-03-07"
+ },
+ {
+  "subject": "Callum Moss",
+  "relation": "works_for",
+  "object": "Sorrel Textiles",
+  "valid_from": "2016-07-11",
+  "valid_to": "2020-02-26"
+ },
+ {
+  "subject": "Quillon Shipping",
+  "relation": "owned_by",
+  "object": "Lowell Instruments",
+  "valid_from": "2012-12-27",
+  "valid_to": null
+ },
+ {
+  "subject": "Sanna Hallam",
+  "relation": "works_for",
+  "object": "Tamsin Mills",
+  "valid_from": "2023-01-05",
+  "valid_to": null
+ },
+ {
+  "subject": "Anselm Vasko",
+  "relation": "works_for",
+  "object": "Orrery Textiles",
+  "valid_from": "2008-07-13",
+  "valid_to": null
+ },
+ {
+  "subject": "Tamsin Mills",
+  "relation": "owned_by",
+  "object": "Cinder Glassworks",
+  "valid_from": "2011-05-21",
+  "valid_to": null
+ },
+ {
+  "subject": "Ines Okereke",
+  "relation": "mentored_by",
+  "object": "Sanna Lindqvist",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Pell Glassworks",
+  "relation": "owned_by",
+  "object": "Cinder Textiles",
+  "valid_from": "2009-02-23",
+  "valid_to": null
+ },
+ {
+  "subject": "Halbridge",
+  "relation": "in_province",
+  "object": "Carrowmark",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Odette Dimas",
+  "relation": "works_for",
+  "object": "Blackmere Textiles",
+  "valid_from": "2016-08-20",
+  "valid_to": "2019-07-17"
+ },
+ {
+  "subject": "Maren Moss",
+  "relation": "works_for",
+  "object": "Varden Mills",
+  "valid_from": "2016-01-24",
+  "valid_to": "2021-12-02"
+ },
+ {
+  "subject": "Sorrel Shipping",
+  "relation": "based_in",
+  "object": "Wexbridge",
+  "valid_from": "2020-12-09",
+  "valid_to": null
+ },
+ {
+  "subject": "Pell Mills",
+  "relation": "based_in",
+  "object": "Dunholt",
+  "valid_from": "2010-11-01",
+  "valid_to": "2017-10-09"
+ },
+ {
+  "subject": "Rufus Dimas",
+  "relation": "mentored_by",
+  "object": "Tobias Achterberg",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Sanna Hallam",
+  "relation": "works_for",
+  "object": "Cinder Glassworks",
+  "valid_from": "2019-11-21",
+  "valid_to": "2023-01-04"
+ },
+ {
+  "subject": "Sanna Farrow",
+  "relation": "mentored_by",
+  "object": "Brigid Farrow",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Torwick",
+  "relation": "in_province",
+  "object": "Lower Venn",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Varden Mills",
+  "relation": "based_in",
+  "object": "Torstow",
+  "valid_from": "2008-03-31",
+  "valid_to": null
+ },
+ {
+  "subject": "Penholt",
+  "relation": "in_province",
+  "object": "Carrowmark",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Piet Lindqvist",
+  "relation": "mentored_by",
+  "object": "Callum Okereke",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Tamsin Foundry",
+  "relation": "based_in",
+  "object": "Kelholt",
+  "valid_from": "2013-07-04",
+  "valid_to": null
+ },
+ {
+  "subject": "Tobias Okereke",
+  "relation": "mentored_by",
+  "object": "Rufus Vasko",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Tobias Vasko",
+  "relation": "works_for",
+  "object": "Blackmere Glassworks",
+  "valid_from": "2016-01-27",
+  "valid_to": "2019-07-01"
+ },
+ {
+  "subject": "Leopold Karim",
+  "relation": "works_for",
+  "object": "Varden Foundry",
+  "valid_from": "2010-05-08",
+  "valid_to": "2017-06-06"
+ },
+ {
+  "subject": "Callum Thorne",
+  "relation": "works_for",
+  "object": "Sorrel Foundry",
+  "valid_from": "2020-03-21",
+  "valid_to": "2022-12-09"
+ },
+ {
+  "subject": "Rufus Achterberg",
+  "relation": "works_for",
+  "object": "Cinder Glassworks",
+  "valid_from": "2015-12-26",
+  "valid_to": null
+ },
+ {
+  "subject": "Anselm Thorne",
+  "relation": "works_for",
+  "object": "Lowell Textiles",
+  "valid_from": "2019-01-16",
+  "valid_to": "2023-02-27"
+ },
+ {
+  "subject": "Leopold Moss",
+  "relation": "mentored_by",
+  "object": "Brigid Farrow",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Dunstow",
+  "relation": "in_province",
+  "object": "The Saltings",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Dora Okereke",
+  "relation": "works_for",
+  "object": "Varden Glassworks",
+  "valid_from": "2017-05-14",
+  "valid_to": null
+ },
+ {
+  "subject": "Varden Mills",
+  "relation": "owned_by",
+  "object": "Quillon Mills",
+  "valid_from": "2010-10-29",
+  "valid_to": "2015-12-01"
+ },
+ {
+  "subject": "Ines Moss",
+  "relation": "mentored_by",
+  "object": "Rufus Lindqvist",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Leopold Karim",
+  "relation": "mentored_by",
+  "object": "Callum Lindqvist",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Ines Moss",
+  "relation": "works_for",
+  "object": "Varden Shipping",
+  "valid_from": "2021-11-20",
+  "valid_to": null
+ },
+ {
+  "subject": "Harrow Textiles",
+  "relation": "owned_by",
+  "object": "Sorrel Mills",
+  "valid_from": "2019-05-07",
+  "valid_to": null
+ },
+ {
+  "subject": "Sanna Karim",
+  "relation": "works_for",
+  "object": "Quillon Mills",
+  "valid_from": "2014-06-16",
+  "valid_to": "2020-07-15"
+ },
+ {
+  "subject": "Pell Mills",
+  "relation": "based_in",
+  "object": "Marbridge",
+  "valid_from": "2017-10-10",
+  "valid_to": null
+ },
+ {
+  "subject": "Ines Dimas",
+  "relation": "works_for",
+  "object": "Lowell Instruments",
+  "valid_from": "2009-06-06",
+  "valid_to": "2012-07-20"
+ },
+ {
+  "subject": "Piet Okereke",
+  "relation": "works_for",
+  "object": "Tamsin Mills",
+  "valid_from": "2011-10-02",
+  "valid_to": "2015-01-28"
+ },
+ {
+  "subject": "Penwick",
+  "relation": "in_province",
+  "object": "Ostrava Reach",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Harrow Mills",
+  "relation": "based_in",
+  "object": "Kelwick",
+  "valid_from": "2008-03-31",
+  "valid_to": null
+ },
+ {
+  "subject": "Dora Moss",
+  "relation": "works_for",
+  "object": "Orrery Mills",
+  "valid_from": "2013-08-29",
+  "valid_to": null
+ },
+ {
+  "subject": "Callum Farrow",
+  "relation": "works_for",
+  "object": "Varden Textiles",
+  "valid_from": "2022-01-14",
+  "valid_to": null
+ },
+ {
+  "subject": "Ashbridge",
+  "relation": "in_province",
+  "object": "Ostrava Reach",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Quillon Shipping",
+  "relation": "based_in",
+  "object": "Penmouth",
+  "valid_from": "2010-07-09",
+  "valid_to": null
+ },
+ {
+  "subject": "Piet Karim",
+  "relation": "works_for",
+  "object": "Sorrel Glassworks",
+  "valid_from": "2011-07-04",
+  "valid_to": "2015-02-15"
+ },
+ {
+  "subject": "Tobias Vasko",
+  "relation": "works_for",
+  "object": "Harrow Textiles",
+  "valid_from": "2010-07-18",
+  "valid_to": "2014-08-07"
+ },
+ {
+  "subject": "Dunholt",
+  "relation": "in_province",
+  "object": "Upper Thessaly Vale",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Cinder Instruments",
+  "relation": "based_in",
+  "object": "Halwick",
+  "valid_from": "2008-05-20",
+  "valid_to": "2015-06-25"
+ },
+ {
+  "subject": "Orrery Instruments",
+  "relation": "owned_by",
+  "object": "Varden Foundry",
+  "valid_from": "2009-04-24",
+  "valid_to": null
+ },
+ {
+  "subject": "Tamsin Glassworks",
+  "relation": "owned_by",
+  "object": "Varden Glassworks",
+  "valid_from": "2010-09-05",
+  "valid_to": null
+ },
+ {
+  "subject": "Dora Achterberg",
+  "relation": "works_for",
+  "object": "Tamsin Mills",
+  "valid_from": "2009-07-15",
+  "valid_to": "2012-02-02"
+ },
+ {
+  "subject": "Orrery Instruments",
+  "relation": "based_in",
+  "object": "Dunwick",
+  "valid_from": "2014-10-25",
+  "valid_to": null
+ },
+ {
+  "subject": "Ines Thorne",
+  "relation": "works_for",
+  "object": "Varden Shipping",
+  "valid_from": "2011-08-09",
+  "valid_to": "2015-06-22"
+ },
+ {
+  "subject": "Sanna Okereke",
+  "relation": "works_for",
+  "object": "Lowell Instruments",
+  "valid_from": "2011-12-23",
+  "valid_to": "2015-01-25"
+ },
+ {
+  "subject": "Piet Okereke",
+  "relation": "works_for",
+  "object": "Pell Mills",
+  "valid_from": "2020-07-27",
+  "valid_to": "2022-12-20"
+ },
+ {
+  "subject": "Harrow Shipping",
+  "relation": "based_in",
+  "object": "Torbridge",
+  "valid_from": "2013-11-20",
+  "valid_to": null
+ },
+ {
+  "subject": "Varden Shipping",
+  "relation": "owned_by",
+  "object": "Tamsin Mills",
+  "valid_from": "2014-07-27",
+  "valid_to": "2021-02-22"
+ },
+ {
+  "subject": "Dora Karim",
+  "relation": "works_for",
+  "object": "Blackmere Textiles",
+  "valid_from": "2021-06-17",
+  "valid_to": null
+ },
+ {
+  "subject": "Tobias Hallam",
+  "relation": "works_for",
+  "object": "Pell Glassworks",
+  "valid_from": "2010-02-21",
+  "valid_to": null
+ },
+ {
+  "subject": "Callum Lindqvist",
+  "relation": "works_for",
+  "object": "Harrow Instruments",
+  "valid_from": "2019-05-13",
+  "valid_to": null
+ },
+ {
+  "subject": "Brigid Farrow",
+  "relation": "works_for",
+  "object": "Pell Foundry",
+  "valid_from": "2016-01-25",
+  "valid_to": "2019-09-19"
+ },
+ {
+  "subject": "Cinder Textiles",
+  "relation": "owned_by",
+  "object": "Pell Foundry",
+  "valid_from": "2008-08-18",
+  "valid_to": null
+ },
+ {
+  "subject": "Piet Karim",
+  "relation": "works_for",
+  "object": "Blackmere Foundry",
+  "valid_from": "2015-02-16",
+  "valid_to": "2021-12-06"
+ },
+ {
+  "subject": "Odette Hallam",
+  "relation": "works_for",
+  "object": "Sorrel Glassworks",
+  "valid_from": "2008-02-23",
+  "valid_to": "2011-07-02"
+ },
+ {
+  "subject": "Lowell Textiles",
+  "relation": "based_in",
+  "object": "Dunholt",
+  "valid_from": "2011-05-12",
+  "valid_to": null
+ },
+ {
+  "subject": "Odette Hallam",
+  "relation": "mentored_by",
+  "object": "Maren Farrow",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Blackmere Instruments",
+  "relation": "based_in",
+  "object": "Penstow",
+  "valid_from": "2008-08-17",
+  "valid_to": "2014-05-17"
+ },
+ {
+  "subject": "Anselm Achterberg",
+  "relation": "works_for",
+  "object": "Blackmere Textiles",
+  "valid_from": "2015-07-07",
+  "valid_to": null
+ },
+ {
+  "subject": "Piet Okereke",
+  "relation": "works_for",
+  "object": "Quillon Foundry",
+  "valid_from": "2022-12-21",
+  "valid_to": null
+ },
+ {
+  "subject": "Callum Hallam",
+  "relation": "works_for",
+  "object": "Pell Instruments",
+  "valid_from": "2024-09-17",
+  "valid_to": null
+ },
+ {
+  "subject": "Wexholt",
+  "relation": "in_province",
+  "object": "Carrowmark",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Rufus Karim",
+  "relation": "mentored_by",
+  "object": "Maren Achterberg",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Harrow Glassworks",
+  "relation": "owned_by",
+  "object": "Blackmere Shipping",
+  "valid_from": "2010-08-31",
+  "valid_to": "2015-04-01"
+ },
+ {
+  "subject": "Anselm Dimas",
+  "relation": "mentored_by",
+  "object": "Maren Farrow",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Maren Okereke",
+  "relation": "works_for",
+  "object": "Pell Instruments",
+  "valid_from": "2008-10-25",
+  "valid_to": null
+ },
+ {
+  "subject": "Ines Achterberg",
+  "relation": "works_for",
+  "object": "Harrow Glassworks",
+  "valid_from": "2021-10-22",
+  "valid_to": null
+ },
+ {
+  "subject": "Dora Okereke",
+  "relation": "works_for",
+  "object": "Sorrel Mills",
+  "valid_from": "2011-08-21",
+  "valid_to": "2016-07-14"
+ },
+ {
+  "subject": "Lowell Foundry",
+  "relation": "based_in",
+  "object": "Penmouth",
+  "valid_from": "2011-06-05",
+  "valid_to": "2015-09-24"
+ },
+ {
+  "subject": "Leopold Vasko",
+  "relation": "mentored_by",
+  "object": "Tobias Vasko",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Dora Dimas",
+  "relation": "works_for",
+  "object": "Cinder Mills",
+  "valid_from": "2016-12-17",
+  "valid_to": "2022-02-03"
+ },
+ {
+  "subject": "Odette Farrow",
+  "relation": "mentored_by",
+  "object": "Anselm Thorne",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Maren Lindqvist",
+  "relation": "works_for",
+  "object": "Pell Shipping",
+  "valid_from": "2008-06-03",
+  "valid_to": null
+ },
+ {
+  "subject": "Pell Shipping",
+  "relation": "based_in",
+  "object": "Marstow",
+  "valid_from": "2010-07-17",
+  "valid_to": "2014-08-02"
+ },
+ {
+  "subject": "Cinder Mills",
+  "relation": "owned_by",
+  "object": "Harrow Foundry",
+  "valid_from": "2019-11-13",
+  "valid_to": "2023-01-11"
+ },
+ {
+  "subject": "Ines Vasko",
+  "relation": "works_for",
+  "object": "Blackmere Instruments",
+  "valid_from": "2008-12-18",
+  "valid_to": "2015-01-27"
+ },
+ {
+  "subject": "Pell Textiles",
+  "relation": "based_in",
+  "object": "Marholt",
+  "valid_from": "2018-12-10",
+  "valid_to": null
+ },
+ {
+  "subject": "Leopold Moss",
+  "relation": "works_for",
+  "object": "Blackmere Shipping",
+  "valid_from": "2020-01-13",
+  "valid_to": null
+ },
+ {
+  "subject": "Tamsin Mills",
+  "relation": "based_in",
+  "object": "Halholt",
+  "valid_from": "2010-09-16",
+  "valid_to": "2013-11-26"
+ },
+ {
+  "subject": "Sanna Okereke",
+  "relation": "works_for",
+  "object": "Quillon Mills",
+  "valid_from": "2015-01-26",
+  "valid_to": "2021-08-15"
+ },
+ {
+  "subject": "Ines Karim",
+  "relation": "works_for",
+  "object": "Varden Mills",
+  "valid_from": "2009-01-04",
+  "valid_to": null
+ },
+ {
+  "subject": "Brigid Hallam",
+  "relation": "mentored_by",
+  "object": "Maren Farrow",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Tobias Okereke",
+  "relation": "works_for",
+  "object": "Blackmere Shipping",
+  "valid_from": "2009-06-30",
+  "valid_to": null
+ },
+ {
+  "subject": "Leopold Vasko",
+  "relation": "works_for",
+  "object": "Blackmere Glassworks",
+  "valid_from": "2019-05-01",
+  "valid_to": "2023-08-16"
+ },
+ {
+  "subject": "Dora Okereke",
+  "relation": "mentored_by",
+  "object": "Maren Farrow",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Maren Hallam",
+  "relation": "works_for",
+  "object": "Sorrel Instruments",
+  "valid_from": "2013-02-09",
+  "valid_to": "2018-05-22"
+ },
+ {
+  "subject": "Callum Moss",
+  "relation": "mentored_by",
+  "object": "Anselm Lindqvist",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Ines Dimas",
+  "relation": "mentored_by",
+  "object": "Sanna Farrow",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Callum Thorne",
+  "relation": "works_for",
+  "object": "Varden Glassworks",
+  "valid_from": "2009-08-22",
+  "valid_to": "2011-10-28"
+ },
+ {
+  "subject": "Ines Farrow",
+  "relation": "works_for",
+  "object": "Cinder Foundry",
+  "valid_from": "2012-03-23",
+  "valid_to": "2014-10-26"
+ },
+ {
+  "subject": "Sanna Dimas",
+  "relation": "works_for",
+  "object": "Sorrel Shipping",
+  "valid_from": "2012-08-17",
+  "valid_to": null
+ },
+ {
+  "subject": "Leopold Hallam",
+  "relation": "mentored_by",
+  "object": "Odette Hallam",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Odette Achterberg",
+  "relation": "mentored_by",
+  "object": "Leopold Moss",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Brigid Moss",
+  "relation": "mentored_by",
+  "object": "Sanna Okereke",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Piet Moss",
+  "relation": "mentored_by",
+  "object": "Leopold Dimas",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Sanna Karim",
+  "relation": "works_for",
+  "object": "Pell Instruments",
+  "valid_from": "2008-03-09",
+  "valid_to": "2014-06-15"
+ },
+ {
+  "subject": "Ines Moss",
+  "relation": "works_for",
+  "object": "Sorrel Textiles",
+  "valid_from": "2009-08-13",
+  "valid_to": "2014-08-15"
+ },
+ {
+  "subject": "Piet Thorne",
+  "relation": "works_for",
+  "object": "Orrery Glassworks",
+  "valid_from": "2009-02-08",
+  "valid_to": null
+ },
+ {
+  "subject": "Dora Okereke",
+  "relation": "works_for",
+  "object": "Orrery Mills",
+  "valid_from": "2008-09-19",
+  "valid_to": "2011-08-20"
+ },
+ {
+  "subject": "Blackmere Foundry",
+  "relation": "based_in",
+  "object": "Ashholt",
+  "valid_from": "2015-04-26",
+  "valid_to": null
+ },
+ {
+  "subject": "Ines Dimas",
+  "relation": "works_for",
+  "object": "Orrery Glassworks",
+  "valid_from": "2019-07-08",
+  "valid_to": null
+ },
+ {
+  "subject": "Maren Hallam",
+  "relation": "mentored_by",
+  "object": "Piet Karim",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Blackmere Textiles",
+  "relation": "owned_by",
+  "object": "Sorrel Foundry",
+  "valid_from": "2008-07-21",
+  "valid_to": null
+ },
+ {
+  "subject": "Odette Karim",
+  "relation": "works_for",
+  "object": "Lowell Textiles",
+  "valid_from": "2008-12-19",
+  "valid_to": null
+ },
+ {
+  "subject": "Ines Achterberg",
+  "relation": "mentored_by",
+  "object": "Sanna Moss",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Anselm Okereke",
+  "relation": "works_for",
+  "object": "Lowell Mills",
+  "valid_from": "2011-08-28",
+  "valid_to": "2017-01-20"
+ },
+ {
+  "subject": "Tamsin Mills",
+  "relation": "owned_by",
+  "object": "Cinder Foundry",
+  "valid_from": "2009-06-11",
+  "valid_to": "2011-05-20"
+ },
+ {
+  "subject": "Pell Shipping",
+  "relation": "owned_by",
+  "object": "Harrow Foundry",
+  "valid_from": "2011-04-02",
+  "valid_to": null
+ },
+ {
+  "subject": "Odette Lindqvist",
+  "relation": "mentored_by",
+  "object": "Piet Okereke",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Kelstow",
+  "relation": "in_province",
+  "object": "Ostrava Reach",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Orrery Textiles",
+  "relation": "based_in",
+  "object": "Penwick",
+  "valid_from": "2018-04-25",
+  "valid_to": null
+ },
+ {
+  "subject": "Lowell Textiles",
+  "relation": "owned_by",
+  "object": "Tamsin Foundry",
+  "valid_from": "2008-04-26",
+  "valid_to": null
+ },
+ {
+  "subject": "Ashstow",
+  "relation": "in_province",
+  "object": "The Saltings",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Ines Farrow",
+  "relation": "mentored_by",
+  "object": "Rufus Farrow",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Maren Moss",
+  "relation": "works_for",
+  "object": "Varden Shipping",
+  "valid_from": "2009-11-08",
+  "valid_to": "2014-07-21"
+ },
+ {
+  "subject": "Rufus Okereke",
+  "relation": "works_for",
+  "object": "Lowell Textiles",
+  "valid_from": "2010-05-16",
+  "valid_to": "2014-04-21"
+ },
+ {
+  "subject": "Tobias Thorne",
+  "relation": "works_for",
+  "object": "Harrow Glassworks",
+  "valid_from": "2022-11-12",
+  "valid_to": null
+ },
+ {
+  "subject": "Maren Dimas",
+  "relation": "works_for",
+  "object": "Pell Textiles",
+  "valid_from": "2017-06-07",
+  "valid_to": "2020-01-12"
+ },
+ {
+  "subject": "Rufus Dimas",
+  "relation": "works_for",
+  "object": "Sorrel Foundry",
+  "valid_from": "2008-11-11",
+  "valid_to": null
+ },
+ {
+  "subject": "Varden Instruments",
+  "relation": "based_in",
+  "object": "Penholt",
+  "valid_from": "2011-10-22",
+  "valid_to": null
+ },
+ {
+  "subject": "Ines Karim",
+  "relation": "mentored_by",
+  "object": "Callum Vasko",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Callum Karim",
+  "relation": "works_for",
+  "object": "Pell Shipping",
+  "valid_from": "2008-03-14",
+  "valid_to": "2010-08-03"
+ },
+ {
+  "subject": "Rufus Achterberg",
+  "relation": "mentored_by",
+  "object": "Dora Vasko",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Odette Achterberg",
+  "relation": "works_for",
+  "object": "Orrery Glassworks",
+  "valid_from": "2016-07-13",
+  "valid_to": "2018-12-27"
+ },
+ {
+  "subject": "Odette Thorne",
+  "relation": "works_for",
+  "object": "Pell Mills",
+  "valid_from": "2008-01-25",
+  "valid_to": null
+ },
+ {
+  "subject": "Brigid Vasko",
+  "relation": "works_for",
+  "object": "Harrow Foundry",
+  "valid_from": "2009-06-22",
+  "valid_to": "2013-11-17"
+ },
+ {
+  "subject": "Piet Karim",
+  "relation": "mentored_by",
+  "object": "Odette Achterberg",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Brigid Achterberg",
+  "relation": "mentored_by",
+  "object": "Odette Okereke",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Cinder Mills",
+  "relation": "owned_by",
+  "object": "Lowell Instruments",
+  "valid_from": "2008-01-25",
+  "valid_to": "2014-09-25"
+ },
+ {
+  "subject": "Ines Thorne",
+  "relation": "works_for",
+  "object": "Cinder Textiles",
+  "valid_from": "2022-05-18",
+  "valid_to": null
+ },
+ {
+  "subject": "Varden Shipping",
+  "relation": "based_in",
+  "object": "Torbridge",
+  "valid_from": "2008-09-16",
+  "valid_to": null
+ },
+ {
+  "subject": "Dora Thorne",
+  "relation": "works_for",
+  "object": "Varden Shipping",
+  "valid_from": "2017-07-23",
+  "valid_to": null
+ },
+ {
+  "subject": "Odette Farrow",
+  "relation": "works_for",
+  "object": "Tamsin Foundry",
+  "valid_from": "2019-10-28",
+  "valid_to": null
+ },
+ {
+  "subject": "Leopold Okereke",
+  "relation": "works_for",
+  "object": "Pell Foundry",
+  "valid_from": "2010-11-30",
+  "valid_to": null
+ },
+ {
+  "subject": "Dora Dimas",
+  "relation": "works_for",
+  "object": "Orrery Textiles",
+  "valid_from": "2022-02-04",
+  "valid_to": null
+ },
+ {
+  "subject": "Blackmere Mills",
+  "relation": "based_in",
+  "object": "Penwick",
+  "valid_from": "2010-05-03",
+  "valid_to": null
+ },
+ {
+  "subject": "Piet Vasko",
+  "relation": "mentored_by",
+  "object": "Odette Achterberg",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Piet Hallam",
+  "relation": "works_for",
+  "object": "Orrery Glassworks",
+  "valid_from": "2016-06-08",
+  "valid_to": null
+ },
+ {
+  "subject": "Brigid Farrow",
+  "relation": "works_for",
+  "object": "Cinder Foundry",
+  "valid_from": "2020-07-16",
+  "valid_to": "2023-03-18"
+ },
+ {
+  "subject": "Leopold Hallam",
+  "relation": "works_for",
+  "object": "Cinder Shipping",
+  "valid_from": "2023-07-17",
+  "valid_to": null
+ },
+ {
+  "subject": "Varden Foundry",
+  "relation": "based_in",
+  "object": "Penholt",
+  "valid_from": "2008-05-09",
+  "valid_to": null
+ },
+ {
+  "subject": "Callum Hallam",
+  "relation": "works_for",
+  "object": "Orrery Textiles",
+  "valid_from": "2011-11-20",
+  "valid_to": "2017-03-18"
+ },
+ {
+  "subject": "Leopold Dimas",
+  "relation": "works_for",
+  "object": "Blackmere Textiles",
+  "valid_from": "2015-09-11",
+  "valid_to": null
+ },
+ {
+  "subject": "Blackmere Glassworks",
+  "relation": "based_in",
+  "object": "Wexholt",
+  "valid_from": "2011-06-30",
+  "valid_to": null
+ },
+ {
+  "subject": "Maren Vasko",
+  "relation": "works_for",
+  "object": "Tamsin Instruments",
+  "valid_from": "2008-06-14",
+  "valid_to": "2014-12-16"
+ },
+ {
+  "subject": "Anselm Thorne",
+  "relation": "works_for",
+  "object": "Cinder Foundry",
+  "valid_from": "2023-02-28",
+  "valid_to": null
+ },
+ {
+  "subject": "Leopold Thorne",
+  "relation": "works_for",
+  "object": "Quillon Glassworks",
+  "valid_from": "2021-01-06",
+  "valid_to": null
+ },
+ {
+  "subject": "Pell Glassworks",
+  "relation": "based_in",
+  "object": "Halmouth",
+  "valid_from": "2008-01-11",
+  "valid_to": null
+ },
+ {
+  "subject": "Odette Lindqvist",
+  "relation": "works_for",
+  "object": "Lowell Mills",
+  "valid_from": "2008-11-07",
+  "valid_to": "2014-05-08"
+ },
+ {
+  "subject": "Maren Dimas",
+  "relation": "works_for",
+  "object": "Cinder Instruments",
+  "valid_from": "2024-12-14",
+  "valid_to": null
+ },
+ {
+  "subject": "Dora Karim",
+  "relation": "works_for",
+  "object": "Varden Textiles",
+  "valid_from": "2017-06-04",
+  "valid_to": "2020-07-04"
+ },
+ {
+  "subject": "Blackmere Textiles",
+  "relation": "based_in",
+  "object": "Dunholt",
+  "valid_from": "2011-11-22",
+  "valid_to": null
+ },
+ {
+  "subject": "Leopold Karim",
+  "relation": "works_for",
+  "object": "Varden Mills",
+  "valid_from": "2022-04-29",
+  "valid_to": null
+ },
+ {
+  "subject": "Maren Achterberg",
+  "relation": "works_for",
+  "object": "Cinder Mills",
+  "valid_from": "2011-10-28",
+  "valid_to": "2018-12-03"
+ },
+ {
+  "subject": "Piet Achterberg",
+  "relation": "mentored_by",
+  "object": "Brigid Lindqvist",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Cinder Mills",
+  "relation": "owned_by",
+  "object": "Orrery Foundry",
+  "valid_from": "2023-01-12",
+  "valid_to": null
+ },
+ {
+  "subject": "Dora Lindqvist",
+  "relation": "works_for",
+  "object": "Cinder Instruments",
+  "valid_from": "2018-10-20",
+  "valid_to": null
+ },
+ {
+  "subject": "Piet Thorne",
+  "relation": "mentored_by",
+  "object": "Brigid Lindqvist",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Maren Vasko",
+  "relation": "works_for",
+  "object": "Harrow Mills",
+  "valid_from": "2022-05-05",
+  "valid_to": null
+ },
+ {
+  "subject": "Blackmere Foundry",
+  "relation": "owned_by",
+  "object": "Tamsin Glassworks",
+  "valid_from": "2010-06-27",
+  "valid_to": "2015-09-15"
+ },
+ {
+  "subject": "Lowell Instruments",
+  "relation": "based_in",
+  "object": "Halholt",
+  "valid_from": "2010-10-04",
+  "valid_to": "2017-06-20"
+ },
+ {
+  "subject": "Callum Thorne",
+  "relation": "works_for",
+  "object": "Pell Mills",
+  "valid_from": "2022-12-10",
+  "valid_to": null
+ },
+ {
+  "subject": "Ines Farrow",
+  "relation": "works_for",
+  "object": "Lowell Textiles",
+  "valid_from": "2015-11-12",
+  "valid_to": "2022-02-20"
+ },
+ {
+  "subject": "Callum Farrow",
+  "relation": "works_for",
+  "object": "Quillon Glassworks",
+  "valid_from": "2016-06-04",
+  "valid_to": "2021-03-16"
+ },
+ {
+  "subject": "Wexmouth",
+  "relation": "in_province",
+  "object": "Brannock",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Varden Mills",
+  "relation": "owned_by",
+  "object": "Blackmere Glassworks",
+  "valid_from": "2015-12-02",
+  "valid_to": "2019-08-31"
+ },
+ {
+  "subject": "Orrery Foundry",
+  "relation": "based_in",
+  "object": "Penwick",
+  "valid_from": "2011-03-12",
+  "valid_to": null
+ },
+ {
+  "subject": "Dora Moss",
+  "relation": "mentored_by",
+  "object": "Sanna Moss",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Brigid Achterberg",
+  "relation": "works_for",
+  "object": "Varden Glassworks",
+  "valid_from": "2016-03-12",
+  "valid_to": "2021-11-07"
+ },
+ {
+  "subject": "Tamsin Mills",
+  "relation": "based_in",
+  "object": "Ashmouth",
+  "valid_from": "2019-10-16",
+  "valid_to": null
+ },
+ {
+  "subject": "Tamsin Instruments",
+  "relation": "owned_by",
+  "object": "Varden Glassworks",
+  "valid_from": "2014-05-24",
+  "valid_to": null
+ },
+ {
+  "subject": "Sanna Lindqvist",
+  "relation": "works_for",
+  "object": "Orrery Mills",
+  "valid_from": "2022-11-26",
+  "valid_to": null
+ },
+ {
+  "subject": "Leopold Farrow",
+  "relation": "works_for",
+  "object": "Tamsin Shipping",
+  "valid_from": "2008-03-17",
+  "valid_to": null
+ },
+ {
+  "subject": "Rufus Moss",
+  "relation": "works_for",
+  "object": "Lowell Foundry",
+  "valid_from": "2012-02-27",
+  "valid_to": null
+ },
+ {
+  "subject": "Maren Hallam",
+  "relation": "works_for",
+  "object": "Blackmere Shipping",
+  "valid_from": "2023-08-10",
+  "valid_to": null
+ },
+ {
+  "subject": "Dunbridge",
+  "relation": "in_province",
+  "object": "Lower Venn",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Tamsin Shipping",
+  "relation": "based_in",
+  "object": "Torholt",
+  "valid_from": "2021-09-09",
+  "valid_to": null
+ },
+ {
+  "subject": "Halstow",
+  "relation": "in_province",
+  "object": "Ostrava Reach",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Varden Textiles",
+  "relation": "owned_by",
+  "object": "Sorrel Foundry",
+  "valid_from": "2009-05-23",
+  "valid_to": null
+ },
+ {
+  "subject": "Callum Farrow",
+  "relation": "mentored_by",
+  "object": "Anselm Okereke",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Wexbridge",
+  "relation": "in_province",
+  "object": "The Saltings",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Piet Dimas",
+  "relation": "works_for",
+  "object": "Pell Instruments",
+  "valid_from": "2021-03-22",
+  "valid_to": null
+ },
+ {
+  "subject": "Anselm Lindqvist",
+  "relation": "works_for",
+  "object": "Blackmere Mills",
+  "valid_from": "2017-10-10",
+  "valid_to": "2022-11-29"
+ },
+ {
+  "subject": "Rufus Hallam",
+  "relation": "works_for",
+  "object": "Harrow Mills",
+  "valid_from": "2024-11-18",
+  "valid_to": null
+ },
+ {
+  "subject": "Tobias Vasko",
+  "relation": "mentored_by",
+  "object": "Tobias Dimas",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Odette Hallam",
+  "relation": "works_for",
+  "object": "Lowell Glassworks",
+  "valid_from": "2011-07-03",
+  "valid_to": "2015-08-02"
+ },
+ {
+  "subject": "Brigid Farrow",
+  "relation": "works_for",
+  "object": "Quillon Shipping",
+  "valid_from": "2008-09-17",
+  "valid_to": "2015-06-05"
+ },
+ {
+  "subject": "Maren Dimas",
+  "relation": "works_for",
+  "object": "Quillon Instruments",
+  "valid_from": "2020-01-13",
+  "valid_to": "2023-05-06"
+ },
+ {
+  "subject": "Sanna Dimas",
+  "relation": "mentored_by",
+  "object": "Anselm Dimas",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Rufus Hallam",
+  "relation": "works_for",
+  "object": "Varden Shipping",
+  "valid_from": "2015-06-20",
+  "valid_to": "2019-07-07"
+ },
+ {
+  "subject": "Blackmere Foundry",
+  "relation": "owned_by",
+  "object": "Pell Glassworks",
+  "valid_from": "2015-09-16",
+  "valid_to": null
+ },
+ {
+  "subject": "Sorrel Instruments",
+  "relation": "based_in",
+  "object": "Marmouth",
+  "valid_from": "2009-01-16",
+  "valid_to": "2012-09-09"
+ },
+ {
+  "subject": "Ines Thorne",
+  "relation": "mentored_by",
+  "object": "Callum Hallam",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Rufus Vasko",
+  "relation": "works_for",
+  "object": "Cinder Instruments",
+  "valid_from": "2010-12-10",
+  "valid_to": "2015-12-24"
+ },
+ {
+  "subject": "Anselm Thorne",
+  "relation": "mentored_by",
+  "object": "Brigid Vasko",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Leopold Karim",
+  "relation": "works_for",
+  "object": "Quillon Mills",
+  "valid_from": "2017-06-07",
+  "valid_to": "2022-04-28"
+ },
+ {
+  "subject": "Blackmere Instruments",
+  "relation": "owned_by",
+  "object": "Sorrel Foundry",
+  "valid_from": "2008-11-27",
+  "valid_to": "2011-10-01"
+ },
+ {
+  "subject": "Brigid Lindqvist",
+  "relation": "mentored_by",
+  "object": "Sanna Okereke",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Piet Farrow",
+  "relation": "mentored_by",
+  "object": "Tobias Farrow",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Cinder Textiles",
+  "relation": "based_in",
+  "object": "Marwick",
+  "valid_from": "2011-07-04",
+  "valid_to": null
+ },
+ {
+  "subject": "Anselm Hallam",
+  "relation": "works_for",
+  "object": "Cinder Shipping",
+  "valid_from": "2021-07-01",
+  "valid_to": null
+ },
+ {
+  "subject": "Orrery Shipping",
+  "relation": "owned_by",
+  "object": "Quillon Foundry",
+  "valid_from": "2010-04-27",
+  "valid_to": null
+ },
+ {
+  "subject": "Sanna Okereke",
+  "relation": "mentored_by",
+  "object": "Brigid Farrow",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Sorrel Mills",
+  "relation": "based_in",
+  "object": "Torbridge",
+  "valid_from": "2012-04-26",
+  "valid_to": "2018-03-10"
+ },
+ {
+  "subject": "Marstow",
+  "relation": "in_province",
+  "object": "Ostrava Reach",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Rufus Thorne",
+  "relation": "mentored_by",
+  "object": "Leopold Dimas",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Orrery Textiles",
+  "relation": "owned_by",
+  "object": "Varden Foundry",
+  "valid_from": "2011-08-11",
+  "valid_to": null
+ },
+ {
+  "subject": "Dora Thorne",
+  "relation": "works_for",
+  "object": "Orrery Foundry",
+  "valid_from": "2010-12-15",
+  "valid_to": "2017-07-22"
+ },
+ {
+  "subject": "Brigid Okereke",
+  "relation": "works_for",
+  "object": "Tamsin Shipping",
+  "valid_from": "2011-06-02",
+  "valid_to": null
+ },
+ {
+  "subject": "Sorrel Instruments",
+  "relation": "based_in",
+  "object": "Marstow",
+  "valid_from": "2012-09-10",
+  "valid_to": null
+ },
+ {
+  "subject": "Tobias Hallam",
+  "relation": "mentored_by",
+  "object": "Callum Vasko",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Sorrel Instruments",
+  "relation": "owned_by",
+  "object": "Lowell Mills",
+  "valid_from": "2008-07-07",
+  "valid_to": null
+ },
+ {
+  "subject": "Callum Thorne",
+  "relation": "works_for",
+  "object": "Blackmere Glassworks",
+  "valid_from": "2015-03-15",
+  "valid_to": "2020-03-20"
+ },
+ {
+  "subject": "Piet Okereke",
+  "relation": "mentored_by",
+  "object": "Leopold Okereke",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Piet Lindqvist",
+  "relation": "works_for",
+  "object": "Orrery Textiles",
+  "valid_from": "2008-03-31",
+  "valid_to": null
+ },
+ {
+  "subject": "Rufus Vasko",
+  "relation": "works_for",
+  "object": "Sorrel Mills",
+  "valid_from": "2018-05-04",
+  "valid_to": null
+ },
+ {
+  "subject": "Sanna Lindqvist",
+  "relation": "mentored_by",
+  "object": "Dora Hallam",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Tobias Achterberg",
+  "relation": "mentored_by",
+  "object": "Dora Okereke",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Brigid Achterberg",
+  "relation": "works_for",
+  "object": "Sorrel Mills",
+  "valid_from": "2011-05-07",
+  "valid_to": "2016-03-11"
+ },
+ {
+  "subject": "Sanna Vasko",
+  "relation": "mentored_by",
+  "object": "Anselm Dimas",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Callum Dimas",
+  "relation": "works_for",
+  "object": "Orrery Foundry",
+  "valid_from": "2020-12-26",
+  "valid_to": null
+ },
+ {
+  "subject": "Kelholt",
+  "relation": "in_province",
+  "object": "Lower Venn",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Odette Hallam",
+  "relation": "works_for",
+  "object": "Varden Textiles",
+  "valid_from": "2022-06-07",
+  "valid_to": null
+ },
+ {
+  "subject": "Brigid Karim",
+  "relation": "works_for",
+  "object": "Tamsin Shipping",
+  "valid_from": "2009-03-23",
+  "valid_to": null
+ },
+ {
+  "subject": "Rufus Karim",
+  "relation": "works_for",
+  "object": "Harrow Mills",
+  "valid_from": "2020-07-11",
+  "valid_to": "2023-03-15"
+ },
+ {
+  "subject": "Ines Dimas",
+  "relation": "works_for",
+  "object": "Pell Mills",
+  "valid_from": "2013-03-27",
+  "valid_to": "2019-07-07"
+ },
+ {
+  "subject": "Ines Okereke",
+  "relation": "works_for",
+  "object": "Sorrel Textiles",
+  "valid_from": "2014-05-16",
+  "valid_to": null
+ },
+ {
+  "subject": "Leopold Vasko",
+  "relation": "works_for",
+  "object": "Harrow Mills",
+  "valid_from": "2016-01-22",
+  "valid_to": "2019-04-30"
+ },
+ {
+  "subject": "Dora Farrow",
+  "relation": "works_for",
+  "object": "Harrow Instruments",
+  "valid_from": "2009-01-21",
+  "valid_to": null
+ },
+ {
+  "subject": "Maren Thorne",
+  "relation": "works_for",
+  "object": "Tamsin Instruments",
+  "valid_from": "2012-09-27",
+  "valid_to": null
+ },
+ {
+  "subject": "Ashholt",
+  "relation": "in_province",
+  "object": "Upper Thessaly Vale",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Leopold Dimas",
+  "relation": "works_for",
+  "object": "Harrow Textiles",
+  "valid_from": "2008-05-21",
+  "valid_to": "2014-01-20"
+ },
+ {
+  "subject": "Wexstow",
+  "relation": "in_province",
+  "object": "The Saltings",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Callum Achterberg",
+  "relation": "works_for",
+  "object": "Sorrel Textiles",
+  "valid_from": "2009-02-06",
+  "valid_to": null
+ },
+ {
+  "subject": "Blackmere Shipping",
+  "relation": "owned_by",
+  "object": "Harrow Shipping",
+  "valid_from": "2009-02-14",
+  "valid_to": "2013-08-12"
+ },
+ {
+  "subject": "Dora Thorne",
+  "relation": "mentored_by",
+  "object": "Brigid Thorne",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Anselm Karim",
+  "relation": "works_for",
+  "object": "Harrow Glassworks",
+  "valid_from": "2013-08-06",
+  "valid_to": null
+ },
+ {
+  "subject": "Ashwick",
+  "relation": "in_province",
+  "object": "Brannock",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Harrow Instruments",
+  "relation": "owned_by",
+  "object": "Sorrel Foundry",
+  "valid_from": "2010-08-08",
+  "valid_to": null
+ },
+ {
+  "subject": "Odette Okereke",
+  "relation": "mentored_by",
+  "object": "Maren Thorne",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Pell Instruments",
+  "relation": "based_in",
+  "object": "Wexholt",
+  "valid_from": "2011-03-25",
+  "valid_to": "2014-11-27"
+ },
+ {
+  "subject": "Sanna Farrow",
+  "relation": "works_for",
+  "object": "Lowell Shipping",
+  "valid_from": "2018-03-01",
+  "valid_to": null
+ },
+ {
+  "subject": "Brigid Hallam",
+  "relation": "works_for",
+  "object": "Varden Mills",
+  "valid_from": "2009-10-27",
+  "valid_to": "2014-12-04"
+ },
+ {
+  "subject": "Ines Hallam",
+  "relation": "mentored_by",
+  "object": "Maren Vasko",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Maren Hallam",
+  "relation": "works_for",
+  "object": "Varden Foundry",
+  "valid_from": "2008-02-27",
+  "valid_to": "2013-02-08"
+ },
+ {
+  "subject": "Varden Textiles",
+  "relation": "based_in",
+  "object": "Dunbridge",
+  "valid_from": "2010-12-19",
+  "valid_to": null
+ },
+ {
+  "subject": "Odette Farrow",
+  "relation": "works_for",
+  "object": "Orrery Mills",
+  "valid_from": "2008-01-13",
+  "valid_to": "2012-12-23"
+ },
+ {
+  "subject": "Sanna Lindqvist",
+  "relation": "works_for",
+  "object": "Harrow Shipping",
+  "valid_from": "2010-08-14",
+  "valid_to": "2017-08-12"
+ },
+ {
+  "subject": "Rufus Moss",
+  "relation": "mentored_by",
+  "object": "Leopold Okereke",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Dora Moss",
+  "relation": "works_for",
+  "object": "Sorrel Mills",
+  "valid_from": "2009-01-06",
+  "valid_to": "2013-08-28"
+ },
+ {
+  "subject": "Sanna Thorne",
+  "relation": "mentored_by",
+  "object": "Odette Vasko",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Lowell Mills",
+  "relation": "based_in",
+  "object": "Marholt",
+  "valid_from": "2019-10-07",
+  "valid_to": null
+ },
+ {
+  "subject": "Blackmere Foundry",
+  "relation": "based_in",
+  "object": "Dunholt",
+  "valid_from": "2009-10-23",
+  "valid_to": "2015-04-25"
+ },
+ {
+  "subject": "Pell Foundry",
+  "relation": "based_in",
+  "object": "Halwick",
+  "valid_from": "2010-12-25",
+  "valid_to": null
+ },
+ {
+  "subject": "Cinder Glassworks",
+  "relation": "based_in",
+  "object": "Marstow",
+  "valid_from": "2010-01-11",
+  "valid_to": null
+ },
+ {
+  "subject": "Tamsin Mills",
+  "relation": "based_in",
+  "object": "Marmouth",
+  "valid_from": "2013-11-27",
+  "valid_to": "2016-11-03"
+ },
+ {
+  "subject": "Cinder Mills",
+  "relation": "based_in",
+  "object": "Ashstow",
+  "valid_from": "2009-02-27",
+  "valid_to": null
+ },
+ {
+  "subject": "Tobias Thorne",
+  "relation": "works_for",
+  "object": "Pell Foundry",
+  "valid_from": "2012-12-28",
+  "valid_to": "2018-09-18"
+ },
+ {
+  "subject": "Piet Farrow",
+  "relation": "works_for",
+  "object": "Quillon Shipping",
+  "valid_from": "2021-05-07",
+  "valid_to": null
+ },
+ {
+  "subject": "Sorrel Mills",
+  "relation": "based_in",
+  "object": "Kelholt",
+  "valid_from": "2018-03-11",
+  "valid_to": null
+ },
+ {
+  "subject": "Odette Moss",
+  "relation": "mentored_by",
+  "object": "Maren Okereke",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Halmouth",
+  "relation": "in_province",
+  "object": "Lower Venn",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Rufus Thorne",
+  "relation": "works_for",
+  "object": "Cinder Foundry",
+  "valid_from": "2023-04-08",
+  "valid_to": null
+ },
+ {
+  "subject": "Dora Karim",
+  "relation": "works_for",
+  "object": "Quillon Mills",
+  "valid_from": "2015-02-06",
+  "valid_to": "2017-06-03"
+ },
+ {
+  "subject": "Leopold Moss",
+  "relation": "works_for",
+  "object": "Lowell Glassworks",
+  "valid_from": "2013-08-12",
+  "valid_to": "2020-01-12"
+ },
+ {
+  "subject": "Rufus Karim",
+  "relation": "works_for",
+  "object": "Sorrel Instruments",
+  "valid_from": "2024-11-30",
+  "valid_to": null
+ },
+ {
+  "subject": "Dora Hallam",
+  "relation": "works_for",
+  "object": "Pell Glassworks",
+  "valid_from": "2009-04-03",
+  "valid_to": null
+ },
+ {
+  "subject": "Anselm Achterberg",
+  "relation": "works_for",
+  "object": "Sorrel Shipping",
+  "valid_from": "2009-12-06",
+  "valid_to": "2015-07-06"
+ },
+ {
+  "subject": "Rufus Okereke",
+  "relation": "works_for",
+  "object": "Varden Textiles",
+  "valid_from": "2021-05-27",
+  "valid_to": null
+ },
+ {
+  "subject": "Piet Okereke",
+  "relation": "works_for",
+  "object": "Quillon Glassworks",
+  "valid_from": "2016-01-15",
+  "valid_to": "2020-07-26"
+ },
+ {
+  "subject": "Torholt",
+  "relation": "in_province",
+  "object": "The Saltings",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Sorrel Foundry",
+  "relation": "based_in",
+  "object": "Dunholt",
+  "valid_from": "2010-09-29",
+  "valid_to": "2017-08-20"
+ },
+ {
+  "subject": "Blackmere Instruments",
+  "relation": "owned_by",
+  "object": "Harrow Foundry",
+  "valid_from": "2018-01-13",
+  "valid_to": null
+ },
+ {
+  "subject": "Sorrel Foundry",
+  "relation": "based_in",
+  "object": "Marmouth",
+  "valid_from": "2008-07-15",
+  "valid_to": "2010-09-28"
+ },
+ {
+  "subject": "Rufus Thorne",
+  "relation": "works_for",
+  "object": "Varden Glassworks",
+  "valid_from": "2015-11-22",
+  "valid_to": "2017-11-08"
+ },
+ {
+  "subject": "Tamsin Textiles",
+  "relation": "owned_by",
+  "object": "Pell Instruments",
+  "valid_from": "2010-05-03",
+  "valid_to": null
+ },
+ {
+  "subject": "Rufus Okereke",
+  "relation": "works_for",
+  "object": "Tamsin Instruments",
+  "valid_from": "2019-05-17",
+  "valid_to": "2021-05-26"
+ },
+ {
+  "subject": "Ashmouth",
+  "relation": "in_province",
+  "object": "The Saltings",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Anselm Farrow",
+  "relation": "works_for",
+  "object": "Sorrel Mills",
+  "valid_from": "2012-01-15",
+  "valid_to": null
+ },
+ {
+  "subject": "Rufus Hallam",
+  "relation": "mentored_by",
+  "object": "Brigid Lindqvist",
+  "valid_from": null,
+  "valid_to": null
+ },
+ {
+  "subject": "Sanna Farrow",
+  "relation": "works_for",
+  "object": "Orrery Textiles",
+  "valid_from": "2011-03-13",
+  "valid_to": "2016-10-06"
+ }
+]

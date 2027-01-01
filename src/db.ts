@@ -315,16 +315,16 @@ export class Store {
   insertEvalQuestion(
     goal: Atom,
     expected: Bindings[],
-    opts: Partial<Pick<EvalQuestion, "split" | "question" | "aliases" | "acceptable">> = {},
+    opts: Partial<Pick<EvalQuestion, "at" | "split" | "question" | "aliases" | "acceptable">> = {},
   ): number {
-    const { split = "train", question = null, aliases = {}, acceptable = [] } = opts;
+    const { at = null, split = "train", question = null, aliases = {}, acceptable = [] } = opts;
     const res = this.db
       .prepare("INSERT INTO eval_questions (goal, expected, split, grading) VALUES (?, ?, ?, ?)")
       .run(
         JSON.stringify(goal),
         JSON.stringify(expected),
         split,
-        JSON.stringify({ question, aliases, acceptable }),
+        JSON.stringify({ at, question, aliases, acceptable }),
       );
     return Number(res.lastInsertRowid);
   }
@@ -345,6 +345,7 @@ export class Store {
         id: r.id,
         goal: JSON.parse(r.goal) as Atom,
         expected: JSON.parse(r.expected) as Bindings[],
+        at: grading.at ?? null,
         split: r.split,
         question: grading.question ?? null,
         aliases: grading.aliases ?? {},

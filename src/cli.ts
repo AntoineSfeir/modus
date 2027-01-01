@@ -218,6 +218,7 @@ async function main(): Promise<void> {
         const raw = JSON.parse(readFileSync(evalsPath, "utf8")) as Array<{
           goal: string;
           question?: string;
+          at?: string;
           split?: string;
           expected: (Record<string, string> & { aliases?: string[] })[];
           acceptable?: string[];
@@ -236,6 +237,7 @@ async function main(): Promise<void> {
           store.insertEvalQuestion(parseGoal(q.goal), expected, {
             split: parseSplit(q.split ?? "train"),
             question: q.question ?? null,
+            at: q.at ?? null,
             aliases,
             acceptable: q.acceptable ?? [],
           });

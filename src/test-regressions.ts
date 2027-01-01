@@ -6,6 +6,7 @@
 import assert from "node:assert/strict";
 import { Store } from "./db.js";
 import { evolve } from "./evolve/evolve.js";
+import { benchmark } from "./evolve/benchmark.js";
 import { grade } from "./evolve/grade.js";
 import type { CandidateRule } from "./evolve/mine.js";
 import { Chainer } from "./reason/chainer.js";
@@ -275,6 +276,18 @@ withStore((s) => {
   assert.deepEqual(score("Omaha", "omaha"), { found: 1, expected: 2, spurious: 0 }, "no double credit");
   assert.deepEqual(score("Lincoln"), { found: 0, expected: 2, spurious: 0 }, "acceptable is neutral");
   assert.deepEqual(score("Boston"), { found: 0, expected: 2, spurious: 1 });
+});
+
+// A dated question is scored as of its date, and may have no right answer.
+withStore((s) => {
+  addFact(s, "ann works_for acme", { to: "2015-12-31" });
+  addFact(s, "ann works_for bolt", { from: "2016-01-01" });
+  const ask = (at: string, expected: string[]) =>
+    s.insertEvalQuestion(atom("ann works_for ?a"), expected.map((a) => ({ "?a": a })), { at });
+  ask("2014-06-01", ["acme"]);
+  ask("2018-06-01", ["bolt"]);
+  const r = benchmark(s, s.evalQuestions(), []);
+  assert.deepEqual([r.correct, r.expectedTotal, r.spurious], [2, 2, 0], "as-of questions");
 });
 
 // ── Entity types ─────────────────────────────────────────────────────────────

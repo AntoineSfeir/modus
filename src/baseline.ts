@@ -94,7 +94,7 @@ export function compare(store: Store, questions: EvalQuestion[], files: string[]
     scoreLine(
       "modus",
       questions.map((q) =>
-        grade(q, chainer.query(q.goal).map((a) => a.bindings), (n) => store.resolveEntity(n)),
+        grade(q, chainer.query(q.goal, { at: q.at }).map((a) => a.bindings), (n) => store.resolveEntity(n)),
       ),
     ),
   );

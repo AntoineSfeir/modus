@@ -40,7 +40,7 @@ export function benchmark(
 
   for (const q of questions) {
     const chainer = new Chainer(store, rules);
-    const answers = chainer.query(q.goal);
+    const answers = chainer.query(q.goal, { at: q.at });
     if (chainer.truncated) result.truncated = true;
     const g = grade(q, answers.map((a) => a.bindings), (n) => store.resolveEntity(n));
     result.correct += g.found;
