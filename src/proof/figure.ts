@@ -107,7 +107,9 @@ export function isTrue(f: Fact, s: Sketch): boolean {
   const flat = near(cross(sub(b, a), sub(c, a)));
   if (f.kind === "triangle") return !flat;
   if (f.kind === "line") return flat;
-  return flat && (f.kind === "ray" ? dot(sub(b, a), sub(c, a)) > 0 : dot(sub(a, b), sub(c, b)) < 0);
+  // Points in the same place aren't between anything, or in any direction.
+  if (f.kind === "ray") return flat && !near(distance(a, b)) && !near(distance(a, c)) && dot(sub(b, a), sub(c, a)) > 0;
+  return flat && !near(distance(a, b)) && !near(distance(b, c)) && dot(sub(a, b), sub(c, b)) < 0;
 }
 
 /** How far off each thing that has to be exact is. */

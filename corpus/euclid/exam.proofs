@@ -1,0 +1,116 @@
+# An exam, written down before modus had tried any of it, and before it could
+# practise. No proofs here. Two copies of modus take it: one that only knows
+# what it has proved of Euclid so far, and one that has practised as well.
+#
+# How it's judged, decided beforehand:
+#   - 60 seconds for each theorem, and the same search and rules for both copies
+#   - each one is taken by itself: what's here can't be used to prove the rest
+#   - practice never sees this file, and isn't tuned after the exam has been taken
+#   - both start from found.proofs and more.proofs
+#   - if practice came up with one of these itself, that counts, but it's said
+#   - practice has helped only if that copy proves more of them
+#
+# Propositions 35, 37, 38, 39 and 41 are Euclid's. The others are well known.
+# M is where diagonals cross, as in 34.
+
+theorem I.35: Parallelograms on the same base and between the same parallels are equal.
+  for A B C D E F M N
+  given AB is parallel to DC, AD is parallel to BC, EB is parallel to FC, EF is parallel to BC, A-M-C, B-M-D, E-N-C, B-N-F, A-D-E, D-E-F
+  show area ABC + area ACD = area EBC + area ECF
+  proof
+
+theorem I.37: Triangles on the same base and between the same parallels are equal.
+  for A B C D
+  given AD is parallel to BC
+  show area ABC = area BCD
+  proof
+
+theorem I.38: Triangles on equal bases and between the same parallels are equal.
+  for A B C D E F
+  given AD is parallel to BC, B-C-E, C-E-F, BC = EF, A is not D
+  show area ABC = area DEF
+  proof
+
+theorem I.39: Equal triangles on the same base and the same side are between the same parallels.
+  for A B C D M
+  given triangle ABC, area ABC = area BCD, A-M-C, B-M-D
+  show AD is parallel to BC
+  proof
+
+theorem I.41: A parallelogram is double a triangle on the same base and between the same parallels.
+  for A B C D E M
+  given AB is parallel to DC, AD is parallel to BC, A-M-C, B-M-D, A-D-E
+  show area ABC + area ACD = area BCE + area BCE
+  proof
+
+theorem midpoints: The line joining the middles of two sides is parallel to the third.
+  for A B C D E
+  given triangle ABC, A-D-B, AD = DB, A-E-C, AE = EC
+  show DE is parallel to BC
+  proof
+
+theorem half the third side: And it's half as long.
+  for A B C D E
+  given triangle ABC, A-D-B, AD = DB, A-E-C, AE = EC
+  show BC = DE + DE
+  proof
+
+theorem diagonals: The diagonals of a parallelogram cut each other in half.
+  for A B C D M
+  given AB is parallel to CD, AC is parallel to BD, A-M-D, B-M-C
+  show AM = MD, BM = MC
+  proof
+
+theorem diagonals the other way: If two lines cut each other in half, their ends make a parallelogram.
+  for A B C D M
+  given triangle ABC, A-M-D, B-M-C, AM = MD, BM = MC
+  show AB is parallel to CD, AC is parallel to BD
+  proof
+
+theorem half circle: An angle in a half circle is right.
+  for A B C O
+  given triangle ABC, B-O-C, OA = OB, OB = OC
+  show angle BAC = right
+  proof
+
+theorem half circle the other way: In a right triangle, the middle of the longest side is as far from every corner.
+  for A B C M
+  given triangle ABC, angle BAC = right, B-M-C, BM = MC
+  show AM = BM
+  proof
+
+theorem heights: In a triangle with two equal sides, the heights to them are equal.
+  for A B C D E
+  given triangle ABC, AB = AC, A-D-C, A-E-B, angle BDC = right, angle BEC = right
+  show BD = CE
+  proof
+
+theorem rhombus: If all four sides are equal, the diagonals cross at right angles.
+  for A B C D M
+  given triangle ABC, AB = BD, BD = DC, DC = CA, A-M-D, B-M-C
+  show angle AMB = right
+  proof
+
+theorem longest side: The side across from a right angle is the longest.
+  for A B C
+  given triangle ABC, angle BAC = right
+  show BC > AB, BC > AC
+  proof
+
+theorem right triangles: Two right triangles with the longest side and one other equal are equal.
+  for A B C D E F
+  given triangle ABC, triangle DEF, angle ABC = right, angle DEF = right, AC = DF, AB = DE
+  show BC = EF
+  proof
+
+theorem same distance: A point as far from both sides of an angle is on the line that halves it.
+  for A B C P
+  given triangle ABC, triangle APB, triangle APC, angle ABP = right, angle ACP = right, PB = PC
+  show angle BAP = angle CAP
+  proof
+
+theorem four corners: The angles of a four-sided figure add up to four right angles.
+  for A B C D M
+  given triangle ABC, A-M-C, B-M-D
+  show angle BAD + angle ABC + angle BCD + angle ADC = 4 right
+  proof
