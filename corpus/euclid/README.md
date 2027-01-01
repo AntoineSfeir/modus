@@ -98,6 +98,12 @@ and they were refused.
 and one of those relies on another it couldn't prove. With two things fixed since,
 it finds 4, but they no longer count as unseen. See `next.proofs`.
 
+**Then parallel lines.** Propositions 27 to 34 were also written down before it
+tried them, and this time it proved 7 of 10 on the first try. 3 of those stand on
+their own, and 4 rely on proposition 27, which it couldn't prove. Most needed
+little or nothing drawn. See `parallels.proofs`, which also says what had to be
+worded differently from Euclid.
+
 What it was still given: the theorems, their order, and the list of axioms, all
 chosen by a person who knew the proofs. Combining steps that had worked together
 into one was tried too. It found nothing more, so it was left out.

@@ -7,6 +7,13 @@
 #   - it may use earlier ones here even if it didn't prove them, but those count
 #     separately
 #
+# Result, first try: 7 of 10.
+#   - proved outright: both parts of 29, and 34
+#   - proved, relying on 27, which it couldn't prove: both parts of 28, 31 and 33
+#   - not found: 27, 30 and 32
+# Most needed little or nothing drawn. 29 needed the idea of supposing one angle is
+# bigger, and 31 needed something drawn.
+#
 # "AB is parallel to CD" means that the two lines never meet, as Euclid says.
 #
 # What had to be put differently:
