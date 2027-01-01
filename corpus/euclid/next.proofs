@@ -7,6 +7,10 @@
 #     didn't prove them, but those count separately
 #   - 22 is left out: with these axioms it would need a new one that says the same thing
 #
+# Result, with the search unchanged: 2 of 6. It proved 21, which needed nothing
+# drawn beyond what's given away below, and 25, which relies on 24. It didn't
+# find 23, 24 or either part of 26.
+#
 # 21 needs a way to say "D is inside the triangle". Saying that the line from B
 # through D reaches AC at E also gives away the line Euclid draws.
 
