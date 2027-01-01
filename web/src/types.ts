@@ -72,6 +72,40 @@ export interface MissingPremises {
 export interface GraphNode {
   id: string;
   degree: number;
+  /** Other names it goes by. */
+  also: string[];
+  /** What it says or is, in its source's words. */
+  statement: string | null;
+}
+
+export interface Example {
+  question: string;
+  note?: string;
+  goal?: string;
+  /** A fact to imagine away instead of a question to ask. */
+  imagine?: string;
+  /** A thing to look at. */
+  look?: string;
+}
+
+/** How this set of knowledge introduces itself. */
+export interface Collection {
+  title: string;
+  intro: string;
+  layout?: "layers";
+  examples: Example[];
+  proofs?: Record<string, CheckedProof[]>;
+}
+
+export interface CheckedProof {
+  name: string;
+  kind: "axiom" | "unstated" | "theorem";
+  says: string;
+  note?: string;
+  given: string[];
+  show: string[];
+  uses: { name: string; kind: "axiom" | "unstated" | "theorem"; says: string; entity: string | null }[];
+  reasons: { says: string; because: string; from: number[] }[];
 }
 
 export interface GraphLink {
@@ -122,4 +156,61 @@ export interface DocFocus {
   path: string;
   start: number;
   end: number;
+}
+
+// ── Looking things up ───────────────────────────────────────────────────────
+
+export interface Need {
+  subject: string;
+  relation: string;
+}
+
+/** What would be asked first, with and without web pages. */
+export interface Needs {
+  wikidata: Need[];
+  web: Need[];
+  /** False when there's no key for the model that reads pages. */
+  canRead: boolean;
+}
+
+export interface LookupStep {
+  need: Need;
+  result:
+    | { kind: "found"; entity: string; facts: { object: string; source: string; quote: string; extractor: string }[] }
+    | { kind: "ambiguous"; choices: { id: string; description: string }[] }
+    | { kind: "nothing"; why: string };
+}
+
+/** What actually went out. */
+export interface Sent {
+  wikidata: string[];
+  wikipedia: string[];
+  rejected: string[];
+  usage: { input: number; output: number; pages: number };
+}
+
+export type LearnLine =
+  | { type: "looking"; need: Need }
+  | ({ type: "step" } & LookupStep)
+  | { type: "done"; proved: boolean; steps: number; unfinished: boolean; sent: Sent }
+  | { type: "error"; error: string; sent: Sent };
+
+// ── What if ─────────────────────────────────────────────────────────────────
+
+export type Change = { remove: Atom } | { source: string };
+
+export interface Impact {
+  lost: (Atom & { confidence: number })[];
+  gained: (Atom & { confidence: number })[];
+  weakened: (Atom & { before: number; after: number })[];
+  incomplete: boolean;
+}
+
+export interface SourceInfo {
+  source: string;
+  facts: number;
+  extractors: string[];
+  /** What its facts are about, if they're all about one thing. */
+  about: string | null;
+  retracted: boolean;
 }

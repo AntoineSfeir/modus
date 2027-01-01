@@ -12,7 +12,7 @@
     "dev": "tsx src/cli.ts",
     "server": "tsx src/server.ts",
     "ui": "npm --prefix web run dev",
-    "test": "tsx src/test.ts && tsx src/test-regressions.ts && tsx src/test-model.ts && tsx src/test-senses.ts && tsx src/test-learn.ts"
+    "test": "tsx src/test.ts && tsx src/test-regressions.ts && tsx src/test-model.ts && tsx src/test-senses.ts && tsx src/test-learn.ts && tsx src/test-api.ts && tsx src/test-proof.ts"
   },
   "engines": {
     "node": ">=20"

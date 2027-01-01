@@ -1,5 +1,5 @@
 import Database from "better-sqlite3";
-import type {
+import type { About,
   Atom,
   Bindings,
   Constraint,
@@ -68,6 +68,12 @@ CREATE TABLE IF NOT EXISTS retractions (
   source_doc TEXT PRIMARY KEY,
   reason     TEXT,
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+-- What this knowledge is about, for showing to people. One row at most.
+CREATE TABLE IF NOT EXISTS about (
+  id   INTEGER PRIMARY KEY CHECK (id = 1),
+  info TEXT NOT NULL                  -- JSON
 );
 
 -- Relations with nothing missing, so that no record means "no".
@@ -183,6 +189,22 @@ export class Store {
           "ON CONFLICT(name) DO UPDATE SET canonical = excluded.canonical",
       )
       .run(a, c);
+  }
+
+  /** Other names for things: alias → canonical name. */
+  aliases(): [alias: string, canonical: string][] {
+    return (
+      this.db.prepare("SELECT name, canonical FROM entities WHERE name <> canonical ORDER BY name").all() as { name: string; canonical: string }[]
+    ).map((r) => [r.name, r.canonical]);
+  }
+
+  setAbout(info: About): void {
+    this.db.prepare("INSERT INTO about (id, info) VALUES (1, ?) ON CONFLICT(id) DO UPDATE SET info = excluded.info").run(JSON.stringify(info));
+  }
+
+  about(): About | null {
+    const row = this.db.prepare("SELECT info FROM about WHERE id = 1").get() as { info: string } | undefined;
+    return row ? (JSON.parse(row.info) as About) : null;
   }
 
   insertFact(f: Omit<Fact, "id" | "createdAt">): number {
@@ -396,6 +418,20 @@ export class Store {
         created_at: string;
       }>
     ).map((r) => ({ sourceDoc: r.source_doc, reason: r.reason, createdAt: r.created_at }));
+  }
+
+  /** Everywhere facts came from, including sources that have been undone. */
+  sources(): { source: string; facts: number; extractors: string[]; about: string | null; retracted: boolean }[] {
+    return (
+      this.db
+        .prepare(
+          "SELECT source_doc AS source, COUNT(*) AS facts, GROUP_CONCAT(DISTINCT extractor) AS extractors, " +
+            "CASE WHEN COUNT(DISTINCT subject) = 1 THEN MIN(subject) END AS about, " +
+            "source_doc IN (SELECT source_doc FROM retractions) AS retracted " +
+            "FROM facts WHERE source_doc IS NOT NULL GROUP BY source_doc ORDER BY source_doc",
+        )
+        .all() as { source: string; facts: number; extractors: string; about: string | null; retracted: number }[]
+    ).map((r) => ({ ...r, extractors: r.extractors.split(","), retracted: r.retracted === 1 }));
   }
 
   hasSource(doc: string): boolean {

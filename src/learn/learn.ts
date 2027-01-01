@@ -15,6 +15,13 @@ export interface Learned {
   unfinished: boolean;
 }
 
+export interface Watch {
+  onStart?: (need: Atom) => void;
+  onStep?: (step: Learned["steps"][number]) => void;
+  /** Stops before the next lookup. */
+  signal?: AbortSignal;
+}
+
 /**
  * @param canLookUp whether a relation can be looked up at all
  * @param lookUp    how to look one up; separate so it can be tested offline
@@ -24,6 +31,7 @@ export async function learn(
   goal: Atom,
   canLookUp: (relation: string) => boolean,
   lookUp: (name: string, relation: string) => Promise<Lookup>,
+  { onStart, onStep, signal }: Watch = {},
 ): Promise<Learned> {
   const steps: Learned["steps"] = [];
   const tried = new Set<string>();
@@ -34,12 +42,18 @@ export async function learn(
     // Each fact learned can change what's needed next, so go one at a time.
     const need = needs(store, goal, canLookUp).find((n) => !tried.has(key(n)));
     if (!need) return { answers, steps, unfinished: false };
-    if (steps.length >= MAX_LOOKUPS) return { answers, steps, unfinished: true };
+    if (steps.length >= MAX_LOOKUPS || signal?.aborted) return { answers, steps, unfinished: true };
     tried.add(key(need));
-    const result = await lookUp(need.subject, need.relation);
+    onStart?.(need);
+    let result = await lookUp(need.subject, need.relation);
+    if (result.kind === "found") {
+      // A source the user has stopped trusting doesn't come back this way.
+      const undone = new Set(store.retractions().map((r) => r.sourceDoc));
+      const facts = result.facts.filter((f) => !undone.has(f.source));
+      result = facts.length > 0 ? { ...result, facts } : { kind: "nothing", why: "only a source you've stopped using says so" };
+    }
     steps.push({ need, result });
-    if (result.kind !== "found") continue;
-    for (const f of result.facts) {
+    for (const f of result.kind === "found" ? result.facts : []) {
       store.insertFact({
         subject: need.subject,
         relation: need.relation,
@@ -54,5 +68,6 @@ export async function learn(
         validTo: f.interval.to,
       });
     }
+    onStep?.({ need, result });
   }
 }

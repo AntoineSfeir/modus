@@ -196,3 +196,36 @@ export interface DomainConfig {
     complete?: boolean;
   }[];
 }
+
+/** How a set of knowledge introduces itself. */
+export interface About {
+  title: string;
+  intro: string;
+  /** "layers" draws what rests on what in order; otherwise things float freely. */
+  layout?: "layers";
+  examples: {
+    question: string;
+    note?: string;
+    /** Something to ask... */
+    goal?: string;
+    /** ...or a fact to imagine away... */
+    imagine?: string;
+    /** ...or a thing to look at. */
+    look?: string;
+  }[];
+  /** What was proved about each thing, by name. */
+  proofs?: Record<string, CheckedProof[]>;
+}
+
+export interface CheckedProof {
+  name: string;
+  /** axiom: stated in the source. unstated: relied on there without being stated. */
+  kind: "axiom" | "unstated" | "theorem";
+  says: string;
+  note?: string;
+  given: string[];
+  show: string[];
+  /** The entity is the thing in the graph that it's about, if there is one. */
+  uses: { name: string; kind: "axiom" | "unstated" | "theorem"; says: string; entity: string | null }[];
+  reasons: { says: string; because: string; from: number[] }[];
+}

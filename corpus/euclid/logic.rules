@@ -1,0 +1,20 @@
+# What rests on what, in any set of proofs that cite each other.
+
+direct:      ?p rests_on ?q :- ?p cites ?q
+through:     ?p rests_on ?a :- ?p rests_on ?q, ?q cites ?a
+
+postulate:   ?a assumption yes :- ?a type postulate
+notion:      ?a assumption yes :- ?a type notion
+definition:  ?a assumption yes :- ?a type definition
+
+# A theorem stands only while everything beneath it is accepted.
+falls:       ?p loses_its_proof yes :- ?p rests_on ?a, ?a assumption yes, not ?a accepted yes
+stands:      ?p proved yes :- ?p type proposition, not ?p loses_its_proof yes
+
+free_of:     ?p does_not_need ?a :- ?p type proposition, ?a type postulate, not ?p rests_on ?a
+
+supports:    ?a holds_up ?p :- ?p rests_on ?a
+how_many:    ?a theorems_resting_on_it ?n :- ?a type postulate, count(?a holds_up ?p) = ?n
+
+# Euclid's citations are taken to be all he relies on.
+complete: cites, type, accepted, rests_on, assumption, loses_its_proof, holds_up

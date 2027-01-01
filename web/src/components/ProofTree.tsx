@@ -1,18 +1,22 @@
-import type { DocFocus, ProofNode } from "../types";
+import type { Atom, DocFocus, ProofNode } from "../types";
+import { About, useSay } from "../things";
+import Evidence from "./Evidence";
 
 interface Props {
   node: ProofNode;
   depth?: number;
   onOpenSource: (focus: DocFocus) => void;
   activeSource: DocFocus | null;
+  /** Ask what would change if a fact weren't true. */
+  onImagine?: (fact: Atom) => void;
 }
 
 /**
  * Recursive proof-tree inspector. Rule applications nest with guide lines;
  * fact leaves carry their evidence quote and open the source at the exact span.
  */
-export default function ProofTree({ node, depth = 0, onOpenSource, activeSource }: Props) {
-  const goal = `${node.goal.subject} ${node.goal.relation} ${node.goal.object}`;
+export default function ProofTree({ node, depth = 0, onOpenSource, activeSource, onImagine }: Props) {
+  const goal = useSay()(node.goal);
   const conf = node.confidence.toFixed(2);
 
   if (node.fact) {
@@ -35,27 +39,23 @@ export default function ProofTree({ node, depth = 0, onOpenSource, activeSource 
                 </span>
               )}
             </div>
-            {hasSource ? (
+            {f.relation !== "type" && <About name={f.object} className="mt-0.5" />}
+            <Evidence
+              path={f.sourceDoc}
+              quote={f.evidenceQuote}
+              start={f.spanStart}
+              end={f.spanEnd}
+              extractor={f.extractor}
+              active={isActive}
+              onOpenSource={onOpenSource}
+            />
+            {onImagine && (
               <button
-                onClick={() =>
-                  onOpenSource({ path: f.sourceDoc!, start: f.spanStart!, end: f.spanEnd! })
-                }
-                className={`mt-1 block w-full rounded-md border-l-2 px-2.5 py-1.5 text-left text-[12px] leading-snug transition-colors ${
-                  isActive
-                    ? "border-select bg-select/10 text-fg"
-                    : "border-line bg-raised/70 text-muted hover:border-select/70 hover:text-fg"
-                }`}
-                title={`Open ${f.sourceDoc} at the cited passage`}
+                onClick={() => onImagine({ subject: f.subject, relation: f.relation, object: f.object })}
+                className="mt-1 text-[10.5px] text-dim underline-offset-2 transition-colors hover:text-fg hover:underline"
               >
-                <span className="font-serif italic">“{f.evidenceQuote}”</span>
-                <span className="mt-0.5 block text-[10px] text-dim">
-                  {f.sourceDoc?.split("/").pop()} · {f.extractor}
-                </span>
+                what if this weren’t true?
               </button>
-            ) : (
-              <div className="mt-0.5 text-[11px] text-dim">
-                asserted ({f.extractor})
-              </div>
             )}
           </div>
         </div>
@@ -90,6 +90,7 @@ export default function ProofTree({ node, depth = 0, onOpenSource, activeSource 
             depth={depth + 1}
             onOpenSource={onOpenSource}
             activeSource={activeSource}
+            onImagine={onImagine}
           />
         ))}
       </div>

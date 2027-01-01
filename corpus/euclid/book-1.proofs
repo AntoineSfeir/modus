@@ -1,0 +1,253 @@
+# The start of Euclid's Elements, Book I, written so that modus can check it.
+#
+#   A-B-C          B is between A and C
+#   ray ABC        from A, B and C are in the same direction
+#   line ABC       A, B and C are in one line
+#   triangle ABC   they aren't
+#
+# A proof says what to draw and which cases there are. modus works out the rest.
+# "axiom": Euclid states it. "unstated": he relies on it without saying so.
+
+axiom Post. 2: A straight line can be extended.
+  for A B
+  given A is not B
+  make C
+  show A-B-C
+
+unstated circles meet: Two circles, each through the other's centre, meet.
+  for A B
+  given A is not B
+  make C
+  show AC = AB, BC = AB
+
+theorem I.1: On a given line, an equilateral triangle can be made.
+  for A B
+  given A is not B
+  make C
+  show triangle ABC, AC = AB, BC = AB
+  proof
+  C = circles meet (A B)
+
+unstated line meets circle: A line from the centre of a circle meets the circle.
+  for O A P
+  given O is not A, O is not P
+  make X
+  show ray OAX, OX = OP
+
+theorem I.2: From a given point, a line can be drawn equal to a given line.
+  for A B C
+  given A is not B, B is not C
+  make L
+  show AL = BC
+  proof
+  D = I.1 (A B)
+  E = Post. 2 (D B)
+  G = line meets circle (B E C)
+  L = line meets circle (D A G)
+
+theorem I.3: From the longer of two lines, a part equal to the shorter can be cut off.
+  for A B C D
+  given C is not D, A is not C, AB > CD
+  make E
+  show A-E-B, AE = CD
+  proof
+  L = I.2 (A C D)
+  E = line meets circle (A B L)
+
+# Euclid's proof picks one triangle up and puts it on the other. Nothing he
+# states allows that, and modern versions take this as an axiom.
+unstated I.4: If two sides and the angle between them are equal, so is everything else.
+  for A B C D E F
+  given triangle ABC, triangle DEF, AB = DE, AC = DF, angle BAC = angle EDF
+  show BC = EF, angle ABC = angle DEF, angle ACB = angle DFE, area ABC = area DEF
+
+theorem I.5: In a triangle with two equal sides, the angles at the base are equal.
+  for A B C
+  given triangle ABC, AB = AC
+  show angle ABC = angle ACB
+  proof
+
+theorem I.6: If two angles of a triangle are equal, so are the sides opposite them.
+  for A B C
+  given triangle ABC, angle ABC = angle ACB
+  show AB = AC
+  proof
+  split AB vs AC
+    if AB > AC
+      D = I.3 (B A C A)
+    if AC > AB
+      D = I.3 (C A B A)
+
+# I.8 moves a triangle too. Here the copy goes on the other side of the line,
+# which saves needing I.7.
+unstated moving a triangle: A triangle can be copied onto an equal line, on either side.
+  for A B C D E F
+  given triangle ABC, triangle DEF, AB = DE
+  make G M
+  show triangle DEG, DG = AC, EG = BC, angle GDE = angle CAB, angle GED = angle CBA
+  show angle DGE = angle ACB, area DEG = area ABC, F-M-G, line DEM
+
+theorem I.8: If all three sides of two triangles are equal, so are their angles.
+  for A B C D E F
+  given triangle ABC, triangle DEF, AB = DE, AC = DF, BC = EF
+  show angle BAC = angle EDF, angle ABC = angle DEF, angle ACB = angle DFE, area ABC = area DEF
+  proof
+  G M = moving a triangle (A B C D E F)
+  split M vs D
+    if M is not D
+      split M vs E
+        if M is not E
+          split order of DEM
+
+theorem I.11: A line can be drawn at right angles to another, from a point on it.
+  for A C B
+  given A-C-B
+  make F
+  show triangle ABF, angle ACF = right, angle BCF = right
+  proof
+  D = line meets circle (C A B)
+  F = I.1 (D B)
+
+unstated Pasch: A line that goes into a triangle through one side comes out through another.
+  for A B P E M
+  given triangle ABP, A-M-B, triangle ABE
+  make X
+  show line MEX, A-X-P or B-X-P or X is P
+
+theorem I.13: Where one line stands on another, the two angles add up to two right angles.
+  for A M B P
+  given A-M-B, triangle ABP
+  show angle AMP + angle BMP = 2 right
+  proof
+  D = line meets circle (M A B)
+  E = I.1 (D B)
+  X = Pasch (D B P E M)
+  split where X is so X is not M, triangle DBX
+  split X vs E so angle DMX = right, angle BMX = right
+    if X is not E
+      split order of MEX
+  split where X is
+    if D-X-P
+      Y = Pasch (D B X P M)
+      split where Y is so X-Y-B
+        if D-Y-X
+          split Y vs P
+      split Y vs P
+        if Y is not P
+          split order of MPY
+    if B-X-P
+      Y = Pasch (D B X P M)
+      split where Y is so D-Y-X
+        if B-Y-X
+          split Y vs P
+      split Y vs P
+        if Y is not P
+          split order of MPY
+
+theorem I.5 under the base: And if those sides are extended, the angles under the base are equal.
+  for A B C F G
+  given triangle ABC, AB = AC, A-B-F, A-C-G
+  show angle CBF = angle BCG
+  proof
+
+theorem I.15: Where two lines cross, the opposite angles are equal.
+  for A E B C D
+  given A-E-B, C-E-D, triangle ABC
+  show angle AEC = angle BED, angle AED = angle BEC
+  proof
+
+unstated circles meet twice: Two such circles meet on both sides of the line.
+  for A B P
+  given triangle ABP
+  make C M
+  show AC = AB, BC = AB, P-M-C, line ABM
+
+theorem I.10: A line can be cut in half.
+  for A B
+  given A is not B
+  make M
+  show A-M-B, AM = MB
+  proof
+  C = I.1 (A B)
+  D M = circles meet twice (A B C)
+  split M vs A so M is not A
+    if M is A
+      Z = Post. 2 (C B)
+  split M vs B so M is not B
+    if M is B
+      Z = Post. 2 (C A)
+  split order of ABM
+
+theorem I.9: An angle can be cut in half.
+  for A B C
+  given triangle ABC
+  make F
+  show angle BAF = angle CAF, angle BAF + angle CAF = angle BAC
+  proof
+  E = line meets circle (A C B)
+  F = I.10 (B E)
+
+theorem I.16 first part: An outside angle of a triangle is bigger than the far angle at the top.
+  for A B C D
+  given triangle ABC, B-C-D
+  show angle ACD > angle BAC
+  proof
+  E = I.10 (A C)
+  Z = Post. 2 (B E)
+  F = line meets circle (E Z B)
+  X = Pasch (B D A F C)
+  split where X is
+    if B-X-A
+      Y = Pasch (A B E C X)
+      split where Y is
+        if A-Y-E
+          split Y vs C
+        if B-Y-E
+          split Y vs F
+    if D-X-A
+      split X vs F
+        if X is not F
+          split order of CFX
+
+theorem I.16: An outside angle of a triangle is bigger than either of the far inside ones.
+  for A B C D
+  given triangle ABC, B-C-D
+  show angle ACD > angle BAC, angle ACD > angle ABC
+  proof
+  use I.16 first part (A B C D)
+  G = Post. 2 (A C)
+  use I.16 first part (B A C G)
+
+theorem I.17: Any two angles of a triangle add up to less than two right angles.
+  for A B C
+  given triangle ABC
+  show angle ABC + angle ACB < 2 right
+  proof
+  D = Post. 2 (B C)
+  use I.16 (A B C D)
+
+theorem I.18: In any triangle, the longer side is opposite the bigger angle.
+  for A B C
+  given triangle ABC, AC > AB
+  show angle ABC > angle ACB
+  proof
+  D = line meets circle (A C B)
+  use I.16 (B C D A)
+
+theorem I.19: In any triangle, the bigger angle is opposite the longer side.
+  for A B C
+  given triangle ABC, angle ABC > angle ACB
+  show AC > AB
+  proof
+  split AC vs AB
+    if AB > AC
+      use I.18 (A C B)
+
+theorem I.20: Any two sides of a triangle are together longer than the third.
+  for A B C
+  given triangle ABC
+  show AB + AC > BC
+  proof
+  Z = Post. 2 (B A)
+  D = line meets circle (A Z C)
+  use I.19 (B C D)

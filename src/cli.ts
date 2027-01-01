@@ -273,26 +273,11 @@ async function main(): Promise<void> {
         }
         if (rest.length === 0) throw new Error('usage: modus learn "<s> <r> <o>" [--web] [--page <url>] [--is "name=Q123"] [--map <relations.json>]');
         const goal = parseGoal(rest.join(" "));
-        const map = JSON.parse(readFileSync(flag(args, "--map") ?? "corpus/world/relations.json", "utf8")) as Record<string, string>;
-        const { Wikidata } = await import("./learn/wikidata.js");
+        const mapPath = flag(args, "--map");
+        const { lookupSources, worldRelations } = await import("./learn/lookup.js");
         const { learn } = await import("./learn/learn.js");
-        const wikidata = new Wikidata(undefined, pins);
-        const { LiveWorld, Web } = await import("./learn/web.js");
-        const world = new LiveWorld();
-        const reader = web || pages.length > 0 ? new Web(world, pages, pins) : null;
-        const concluded = new Set(store.activeRules().map((r) => r.head.relation));
-        // The database first; a page only for what it doesn't have.
-        const { answers, steps, unfinished } = await learn(
-          store,
-          goal,
-          (r) => map[r] !== undefined || (reader !== null && !concluded.has(r)),
-          async (name, relation) => {
-            const page = pins.get(name.toLowerCase())?.startsWith("http");
-            if (page && !reader) throw new Error(`"${name}" is tied to a web page, so add --web to read it`);
-            const known = map[relation] && pages.length === 0 && !page ? await wikidata.lookUp(name, map[relation]) : null;
-            return known && (known.kind !== "nothing" || !reader) ? known : reader!.lookUp(name, relation);
-          },
-        );
+        const sources = lookupSources(store, { web, pages, pins, ...(mapPath ? { map: worldRelations(mapPath) } : {}) });
+        const { answers, steps, unfinished } = await learn(store, goal, sources.canLookUp, sources.lookUp);
         for (const { need, result } of steps) {
           const asked = `${need.subject} ${need.relation}?`;
           if (result.kind === "found") console.log(`  looked up: ${asked}  →  ${result.facts.map((f) => f.object).join(", ")}   (${new URL(result.facts[0]!.source).host}${result.facts[0]!.extractor === "wikidata" ? "" : `, which describes it as: ${result.entity}`})`);
@@ -302,11 +287,12 @@ async function main(): Promise<void> {
             for (const c of result.choices) console.log(`    --is "${need.subject}=${c.id}"   ${c.description}`);
           }
         }
-        if (wikidata.asked.length > 0) console.log(`  (names sent to Wikidata: ${wikidata.asked.join(", ")})`);
-        for (const r of reader?.rejected ?? []) console.log(`  ✗ thrown out: ${r}`);
-        if (reader && reader.asked.length > 0) console.log(`  (searched Wikipedia for: ${reader.asked.join("; ")})`);
-        if (world.usage.pages > 0) {
-          console.log(`  (sent ${world.usage.pages} page(s) and the questions to Claude to read: ${world.usage.input} tokens in, ${world.usage.output} out)`);
+        const sent = sources.report();
+        if (sent.wikidata.length > 0) console.log(`  (names sent to Wikidata: ${sent.wikidata.join(", ")})`);
+        for (const r of sent.rejected) console.log(`  ✗ thrown out: ${r}`);
+        if (sent.wikipedia.length > 0) console.log(`  (searched Wikipedia for: ${sent.wikipedia.join("; ")})`);
+        if (sent.usage.pages > 0) {
+          console.log(`  (sent ${sent.usage.pages} page(s) and the questions to Claude to read: ${sent.usage.input} tokens in, ${sent.usage.output} out)`);
         }
         if (answers.length === 0) console.log(steps.length === 0 ? "Nothing to look up would help answer that." : "Still no proof.");
         if (unfinished) console.log("Stopped at the lookup limit; run it again to go further.");
@@ -521,6 +507,32 @@ async function main(): Promise<void> {
         break;
       }
 
+      case "demo": {
+        const [dir = "corpus/euclid"] = args;
+        const { loadCollection } = await import("./collection.js");
+        const { title, facts, gaps } = loadCollection(store, dir);
+        console.log(`${title}: ${facts} facts. Now run the server and the UI, or ask something.`);
+        for (const g of gaps) console.log(`  ? ${g}`);
+        break;
+      }
+
+      case "prove": {
+        const [name, file = "corpus/euclid/book-1.proofs"] = args;
+        const { readProofs } = await import("./proof/language.js");
+        const { checkAll } = await import("./proof/prove.js");
+        const results = checkAll(readProofs(readFileSync(file, "utf8"))).filter((r) => (name ? r.name === name : r.kind === "theorem"));
+        if (results.length === 0) throw new Error(`There's no ${name} in ${file}.`);
+        for (const r of results) {
+          console.log(`${r.ok ? "✓" : "✗"} ${r.name}: ${r.says}`);
+          if (!r.ok) console.log(`    ${r.problem}`);
+          else if (r.kind !== "theorem") console.log(`    taken as an axiom${r.kind === "unstated" ? ", because the source leans on it without justifying it" : ""}`);
+          else console.log(`    needs ${r.uses.join(", ") || "only what it's given"}`);
+          if (name) r.reasons.forEach((x, i) => console.log(`  ${String(i + 1).padStart(3)}. ${x.says}   ← ${x.because}${x.on ? ` (${x.on.join(" ")})` : ""}${x.from.length ? `, from ${x.from.map((f) => f + 1).join(", ")}` : ""}`));
+        }
+        if (results.some((r) => !r.ok)) process.exitCode = 1;
+        break;
+      }
+
       case "seed-demo": {
         const { seedDemo } = await import("./seed.js");
         const n = seedDemo(store, new URL("..", import.meta.url));
@@ -549,6 +561,8 @@ async function main(): Promise<void> {
             "  load-constraints <constraints.json>",
             "  retract <doc> [...docs] [--reason <text>]   (stop trusting a source; lists what falls with it)",
             "  restore <doc> [...docs]",
+            "  demo [folder]                   (load Euclid's Elements, Book I, or another folder with an about.json)",
+            "  prove [theorem] [file.proofs]   (check proofs, and show every reason for one of them)",
             "  concept <examples.json> <relation> [object] [--ignore <relation,...>]   (learn what examples have in common)",
             "  learn <goal> [--web] [--page <url>] [--is name=Q123]   (look up just the missing facts: Wikidata, then with --web, pages read by an LLM)",
             "  what-if [--remove <goal>] [--add <goal>] [--show <relation,...>]   (imagine a change; nothing is saved)",

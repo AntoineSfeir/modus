@@ -1,11 +1,18 @@
-import type { DocFocus, GraphLink, GraphPayload } from "../types";
+import type { Atom, CheckedProof, DocFocus, GraphLink, GraphPayload } from "../types";
+import { About, sayFact } from "../things";
+import Evidence from "./Evidence";
+import ProofPanel from "./ProofPanel";
 
 interface Props {
   entity: string;
+  /** What modus proved about it. */
+  proofs: CheckedProof[];
   graph: GraphPayload;
   onOpenSource: (focus: DocFocus) => void;
   onNavigate: (entity: string) => void;
   onClose: () => void;
+  /** Ask what would change if a fact weren't true. */
+  onImagine: (fact: Atom) => void;
 }
 
 function pretty(term: string): string {
@@ -17,14 +24,15 @@ function FactRow({
   direction,
   onOpenSource,
   onNavigate,
+  onImagine,
 }: {
   link: GraphLink;
   direction: "out" | "in";
   onOpenSource: (focus: DocFocus) => void;
   onNavigate: (entity: string) => void;
+  onImagine: (fact: Atom) => void;
 }) {
   const other = direction === "out" ? link.target : link.source;
-  const hasSource = link.sourceDoc !== null && link.spanStart !== null && link.spanEnd !== null;
   return (
     <div className="border-b border-hair px-4 py-2.5 last:border-b-0">
       <div className="flex items-baseline gap-1.5 text-[12.5px] leading-snug">
@@ -56,22 +64,14 @@ function FactRow({
           </span>
         </span>
       </div>
-      {hasSource ? (
-        <button
-          onClick={() =>
-            onOpenSource({ path: link.sourceDoc!, start: link.spanStart!, end: link.spanEnd! })
-          }
-          className="mt-1 block w-full rounded-md border-l-2 border-line bg-raised/70 px-2.5 py-1 text-left text-[11.5px] leading-snug text-muted transition-colors hover:border-select/70 hover:text-fg"
-          title={`Open ${link.sourceDoc} at the cited passage`}
-        >
-          <span className="font-serif italic">“{link.evidenceQuote}”</span>
-          <span className="mt-0.5 block text-[10px] text-dim">
-            {link.sourceDoc?.split("/").pop()}
-          </span>
-        </button>
-      ) : (
-        <div className="mt-0.5 text-[10.5px] text-dim">asserted without a document</div>
-      )}
+      <Evidence path={link.sourceDoc} quote={link.evidenceQuote} start={link.spanStart} end={link.spanEnd} onOpenSource={onOpenSource} />
+      <button
+        onClick={() => onImagine({ subject: link.source, relation: link.relation, object: link.target })}
+        aria-label={`What if it weren't true that ${sayFact({ subject: link.source, relation: link.relation, object: link.target })}?`}
+        className="mt-1 text-[10.5px] text-dim underline-offset-2 transition-colors hover:text-fg hover:underline"
+      >
+        what if this weren’t true?
+      </button>
     </div>
   );
 }
@@ -81,7 +81,7 @@ function FactRow({
  * it, with its evidence one click away. Entity names inside rows navigate,
  * so the panel doubles as a browser for walking the graph fact by fact.
  */
-export default function EntityPanel({ entity, graph, onOpenSource, onNavigate, onClose }: Props) {
+export default function EntityPanel({ entity, proofs, graph, onOpenSource, onNavigate, onClose, onImagine }: Props) {
   const out = graph.links.filter((l) => l.source === entity);
   const inc = graph.links.filter((l) => l.target === entity);
   const isEvent = entity.startsWith("show:") || entity.startsWith("event:");
@@ -108,6 +108,10 @@ export default function EntityPanel({ entity, graph, onOpenSource, onNavigate, o
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto">
+        <About name={entity} className="border-b border-hair px-4 py-2.5 text-[12.5px]" />
+        {proofs.length > 0 && (
+          <ProofPanel key={entity} proofs={proofs} cites={out.filter((l) => l.relation === "cites").map((l) => l.target)} onNavigate={onNavigate} />
+        )}
         {out.length > 0 && (
           <div>
             <div className="border-b border-hair bg-raised/40 px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-dim">
@@ -120,6 +124,7 @@ export default function EntityPanel({ entity, graph, onOpenSource, onNavigate, o
                 direction="out"
                 onOpenSource={onOpenSource}
                 onNavigate={onNavigate}
+                onImagine={onImagine}
               />
             ))}
           </div>
@@ -136,6 +141,7 @@ export default function EntityPanel({ entity, graph, onOpenSource, onNavigate, o
                 direction="in"
                 onOpenSource={onOpenSource}
                 onNavigate={onNavigate}
+                onImagine={onImagine}
               />
             ))}
           </div>
