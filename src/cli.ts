@@ -235,6 +235,44 @@ async function main(): Promise<void> {
         break;
       }
 
+      case "learn": {
+        const pins = new Map<string, string>();
+        const rest: string[] = [];
+        for (let i = 0; i < args.length; i++) {
+          if (args[i] === "--is") {
+            const m = /^(.+)=(Q\d+)$/.exec(args[++i] ?? "");
+            if (!m) throw new Error('--is takes "name=Q123"');
+            pins.set(m[1]!.toLowerCase(), m[2]!);
+          } else if (args[i] === "--map") i++;
+          else rest.push(args[i]!);
+        }
+        if (rest.length === 0) throw new Error('usage: modus learn "<s> <r> <o>" [--is "name=Q123"] [--map <relations.json>]');
+        const goal = parseGoal(rest.join(" "));
+        const map = JSON.parse(readFileSync(flag(args, "--map") ?? "corpus/world/relations.json", "utf8")) as Record<string, string>;
+        const { Wikidata } = await import("./learn/wikidata.js");
+        const { learn } = await import("./learn/learn.js");
+        const wikidata = new Wikidata(undefined, pins);
+        const { answers, steps, unfinished } = await learn(store, goal, new Map(Object.entries(map)), (n, p) => wikidata.lookUp(n, p));
+        for (const { need, result } of steps) {
+          const asked = `${need.subject} ${need.relation}?`;
+          if (result.kind === "found") console.log(`  looked up: ${asked}  →  ${result.facts.map((f) => f.object).join(", ")}`);
+          else if (result.kind === "nothing") console.log(`  looked up: ${asked}  →  ${result.why}`);
+          else {
+            console.log(`  "${need.subject}" could mean several things, so nothing was stored. Say which with --is:`);
+            for (const c of result.choices) console.log(`    --is "${need.subject}=${c.id}"   ${c.description}`);
+          }
+        }
+        if (wikidata.asked.length > 0) console.log(`  (names sent to Wikidata: ${wikidata.asked.join(", ")})`);
+        if (answers.length === 0) console.log(steps.length === 0 ? "Nothing to look up would help answer that." : "Still no proof.");
+        if (unfinished) console.log("Stopped at the lookup limit; run it again to go further.");
+        for (const a of answers) {
+          const bound = Object.entries(a.bindings).map(([v, x]) => `${v} = ${x}`).join(", ");
+          console.log(`\nAnswer${bound ? `: ${bound}` : ""}  (confidence ${a.confidence.toFixed(2)})`);
+          console.log(renderProof(a.proof, 1));
+        }
+        break;
+      }
+
       case "what-if": {
         const goals = (name: string) =>
           args.flatMap((a, i) => (args[i - 1] === name ? [parseGoal(a)] : []));
@@ -466,6 +504,7 @@ async function main(): Promise<void> {
             "  load-constraints <constraints.json>",
             "  retract <doc> [...docs] [--reason <text>]   (stop trusting a source; lists what falls with it)",
             "  restore <doc> [...docs]",
+            "  learn <goal> [--is name=Q123]   (look up just the missing facts in Wikidata; sends those names online)",
             "  what-if [--remove <goal>] [--add <goal>] [--show <relation,...>]   (imagine a change; nothing is saved)",
             "  complete <relation> [...relations]   (nothing is missing from these, so silence means no)",
             "  retractions",

@@ -1,0 +1,77 @@
+/** Tests for looking up missing facts, against a pretend Wikidata. */
+
+import assert from "node:assert/strict";
+import { Store } from "./db.js";
+import { parseGoal } from "./goal.js";
+import { learn } from "./learn/learn.js";
+import { needs } from "./learn/needs.js";
+import { Wikidata } from "./learn/wikidata.js";
+import { parseRules } from "./reason/rulefile.js";
+
+const item = (id: string) => ({ snaktype: "value", datavalue: { type: "wikibase-entityid", value: { id } } });
+const time = (t: string, precision: number) => ({ snaktype: "value", datavalue: { type: "time", value: { time: t, precision } } });
+const entry = (label: string, claims: Record<string, unknown[]> = {}, description = "") => ({
+  labels: { en: { value: label } }, descriptions: { en: { value: description } },
+  claims: Object.fromEntries(Object.entries(claims).map(([p, list]) => [p, list.map((s) => ({ id: "s", rank: "normal", ...(s as object) }))])),
+});
+const entries: Record<string, ReturnType<typeof entry>> = {
+  Q1: entry("Swans", { P740: [{ mainsnak: item("Q10") }] }, "a band"),
+  Q2: entry("Swans", { P740: [{ mainsnak: item("Q11") }] }, "a football club"),
+  Q3: entry("Swans", {}, "a genus of birds"),
+  Q4: entry("Wire", { P740: [{ mainsnak: item("Q10") }, { mainsnak: item("Q11"), rank: "deprecated" }] }, "a band"),
+  Q10: entry("Oldtown", { P17: [{ mainsnak: item("Q20"), qualifiers: { P582: [time("+1990-00-00T00:00:00Z", 9)] } }, { mainsnak: item("Q21"), qualifiers: { P580: [time("+1991-02-00T00:00:00Z", 10)] } }] }),
+  Q11: entry("Elsewhere"), Q20: entry("Oldland"), Q21: entry("Newland"),
+};
+const calls: URL[] = [];
+const fake = async (raw: string) => {
+  const url = new URL(raw);
+  calls.push(url);
+  const q = url.searchParams;
+  if (q.get("action") === "wbsearchentities") {
+    const text = q.get("search")!.toLowerCase();
+    return { search: Object.entries(entries).filter(([, e]) => e.labels.en.value.toLowerCase().startsWith(text)).map(([id, e]) => ({ id, match: { text: e.labels.en.value } })) };
+  }
+  return { entities: Object.fromEntries(q.get("ids")!.split("|").map((id) => [id, entries[id]])) };
+};
+const properties = new Map([["formed_in", "P740"], ["country", "P17"]]);
+const fresh = () => {
+  const s = new Store(":memory:");
+  for (const r of parseRules("from: ?b from_country ?c :- ?b formed_in ?t, ?t country ?c").rules) s.insertRule({ ...r, origin: "hand", status: "active" });
+  return s;
+};
+
+{
+  const s = fresh();
+  const goal = parseGoal("wire from_country ?c");
+  assert.deepEqual(needs(s, goal, (r) => properties.has(r)).map((n) => `${n.subject} ${n.relation}`), ["wire formed_in"]);
+  const w = new Wikidata(fake, new Map(), 0);
+  const r = await learn(s, goal, properties, (n, p) => w.lookUp(n, p));
+  assert.deepEqual(r.steps.map((x) => `${x.need.subject} ${x.need.relation}`), ["wire formed_in", "oldtown country"], "one fact leads to the next");
+  assert.deepEqual(r.answers.map((a) => a.bindings["?c"]).sort(), ["newland", "oldland"]);
+  const dates = Object.fromEntries(r.answers.map((a) => [a.bindings["?c"], a.interval]));
+  assert.deepEqual(dates, { oldland: { from: null, to: "1990-12-31" }, newland: { from: "1991-02-01", to: null } });
+  assert.deepEqual(w.asked, ["wire"], "places a statement points at needn't be searched for by name");
+  const before = calls.length;
+  await learn(s, goal, properties, (n, p) => w.lookUp(n, p));
+  assert.equal(calls.length, before, "what has been learned isn't looked up again");
+}
+{
+  const s = fresh();
+  const w = new Wikidata(fake, new Map(), 0);
+  const r = await learn(s, parseGoal("swans from_country ?c"), properties, (n, p) => w.lookUp(n, p));
+  assert.equal(r.answers.length, 0);
+  assert.equal(s.factCount(), 0, "an ambiguous name stores nothing");
+  const result = r.steps[0]!.result;
+  assert.deepEqual(result.kind === "ambiguous" && result.choices.map((c) => c.id), ["Q1", "Q2"], "birds aren't formed anywhere");
+  const pinned = new Wikidata(fake, new Map([["swans", "Q1"]]), 0);
+  assert.equal((await learn(s, parseGoal("swans from_country ?c"), properties, (n, p) => pinned.lookUp(n, p))).answers.length, 2);
+}
+{
+  const s = fresh();
+  const w = new Wikidata(fake, new Map(), 0);
+  const r = await learn(s, parseGoal("wir from_country ?c"), properties, (n, p) => w.lookUp(n, p));
+  assert.equal(r.steps[0]!.result.kind, "nothing", "a name that only starts the same is not a match");
+  assert.deepEqual(r.answers, []);
+}
+
+console.log("All learning tests passed.");

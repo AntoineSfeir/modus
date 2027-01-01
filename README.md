@@ -40,6 +40,23 @@ A third test planted false reports and withdrew sources. All three systems again
 
 modus reads some sources directly, with no language model. From an architect's building model it works out how rooms connect and proves which have a way out, counts exits, and shows what blocking a door would do. On two real buildings its exit counts match an independent program for all 290 rooms. It concludes "there is no way out" only where the records are declared complete, and says "can't tell" next to a gap. [Details](corpus/buildings/README.md).
 
+Tables work too: `sense file.csv` or `sense file.md`. For PDFs, convert them to markdown first, for example with [mdgest](https://mdgest.dev), which runs entirely in your browser. Prose still needs `ingest`, which uses a language model.
+
+## Looking up what it doesn't know
+
+When a proof is missing a fact, `learn` works out which one, looks up just that in Wikidata, stores it with a link, and tries again. Starting from no facts at all:
+
+```
+$ npx tsx src/cli.ts load-rules corpus/world/world.rules
+$ npx tsx src/cli.ts learn "radiohead home_capital ?x"
+  looked up: radiohead formed_in?  →  Abingdon-on-Thames
+  looked up: abingdon-on-thames country?  →  United Kingdom
+  looked up: united kingdom capital?  →  London
+Answer: ?x = london  (confidence 0.51)
+```
+
+No language model is involved, and a name that could mean several things is never guessed. It only goes online when you run `learn`, and it sends the names it looks up to Wikidata.
+
 ## Quick start
 
 ```bash

@@ -1,0 +1,6 @@
+# A few general rules, so that looking up one fact can lead to the next.
+band_country:    ?b from_country ?c :- ?b formed_in ?t, ?t country ?c
+person_country:  ?p from_country ?c :- ?p born_in ?t, ?t country ?c
+home_capital:    ?x home_capital ?k :- ?x from_country ?c, ?c capital ?k
+architect_home:  ?b designer_from ?c :- ?b architect ?a, ?a from_country ?c
+founder_home:    ?o founder_from ?c :- ?o founded_by ?f, ?f from_country ?c
