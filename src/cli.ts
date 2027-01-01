@@ -17,6 +17,8 @@ import { Store } from "./db.js";
 import { Chainer, renderProof } from "./reason/chainer.js";
 import { extractDocument, loadSchema, storeTriples, TripleFileSchema } from "./extract.js";
 import { parseGoal } from "./goal.js";
+import { literalText, validateRule } from "./reason/literal.js";
+import { parseRules, type RuleDraft } from "./reason/rulefile.js";
 import type { DomainConfig, Rule, Split } from "./types.js";
 
 function parseSplit(value: string | undefined): Split {
@@ -92,9 +94,12 @@ async function main(): Promise<void> {
       case "load-rules": {
         const [rulesPath] = args;
         if (!rulesPath) throw new Error("usage: modus load-rules <rules.json>");
-        const raw = JSON.parse(readFileSync(rulesPath, "utf8")) as Array<
-          Pick<Rule, "name" | "head" | "body" | "confidence">
-        >;
+        const text = readFileSync(rulesPath, "utf8");
+        const { rules: raw, complete } = rulesPath.endsWith(".json")
+          ? { rules: JSON.parse(text) as RuleDraft[], complete: [] }
+          : parseRules(text);
+        raw.forEach(validateRule);
+        for (const relation of complete) store.setComplete(relation);
         for (const r of raw) {
           store.insertRule({
             name: r.name,
@@ -106,6 +111,7 @@ async function main(): Promise<void> {
           });
         }
         console.log(`Loaded ${raw.length} rules.`);
+        for (const p of new Chainer(store).problems) console.log(`  ✗ ${p}`);
         break;
       }
 
@@ -125,6 +131,11 @@ async function main(): Promise<void> {
         }
         if (answers.length === 0) {
           console.log(`No proof found${at ? ` as of ${at}` : ""}. (modus doesn't guess.)`);
+          for (const relation of chainer.unknown) {
+            console.log(
+              `  It depends on something being absent from "${relation}", and those records aren't known to be complete.`,
+            );
+          }
           const missing = chainer.abduce(goal, { at });
           for (const m of missing) {
             console.log(
@@ -193,8 +204,8 @@ async function main(): Promise<void> {
         if (docs.length === 0) throw new Error("usage: modus retract <doc> [...docs] [--reason <text>]");
         const unknown = docs.filter((d) => !store.hasSource(d));
         if (unknown.length > 0) throw new Error(`No facts come from: ${unknown.join(", ")}`);
-        const { retractionImpact } = await import("./reason/impact.js");
-        const { lost, weakened, incomplete } = retractionImpact(store, () => {
+        const { impactOf } = await import("./reason/impact.js");
+        const { lost, weakened, incomplete } = impactOf(store, () => {
           for (const d of docs) {
             console.log(`Retracted ${d} (${store.retractSource(d, reason)} facts)`);
           }
@@ -207,6 +218,30 @@ async function main(): Promise<void> {
         }
         console.log(`${lost.length} conclusions lost, ${weakened.length} weakened.`);
         if (incomplete) console.log("Warning: a search hit its limit, so this list may be missing some.");
+        break;
+      }
+
+      case "what-if": {
+        const goals = (name: string) =>
+          args.flatMap((a, i) => (args[i - 1] === name ? [parseGoal(a)] : []));
+        const [remove, add] = [goals("--remove"), goals("--add")];
+        if (remove.length + add.length === 0) {
+          throw new Error('usage: modus what-if [--remove "<s> <r> <o>"] [--add "<s> <r> <o>"] [--show <relation,...>]');
+        }
+        const { whatIf } = await import("./reason/impact.js");
+        const result = whatIf(store, { remove, add }, flag(args, "--show")?.split(","));
+        const line = (c: { subject: string; relation: string; object: string }) => `${c.subject} ${c.relation} ${c.object}`;
+        for (const c of result.gained) console.log(`  + ${line(c)}`);
+        for (const c of result.lost) console.log(`  − ${line(c)}`);
+        console.log(`Imagined only: ${result.gained.length} would become true, ${result.lost.length} would stop being true.`);
+        if (result.incomplete) console.log("Warning: a search hit its limit, so this list may be missing some.");
+        break;
+      }
+
+      case "complete": {
+        if (args.length === 0) throw new Error("usage: modus complete <relation> [...relations]");
+        for (const r of args) store.setComplete(r);
+        console.log(`Treating as complete: ${args.join(", ")}. If one of these has no record, the answer is now "no".`);
         break;
       }
 
@@ -377,7 +412,7 @@ async function main(): Promise<void> {
         const events = store.lineage();
         for (const r of rules) {
           const bodyStr = r.body
-            .map((a) => `${a.subject} ${a.relation} ${a.object}`)
+            .map(literalText)
             .join(" ∧ ");
           console.log(
             `${r.status === "active" ? "●" : "○"} ${r.name} [${r.status}, ${r.origin}] ${r.head.subject} ${r.head.relation} ${r.head.object} :- ${bodyStr}`,
@@ -410,12 +445,14 @@ async function main(): Promise<void> {
             "  ingest <domain.json> <doc> [...docs]",
             "  import-triples <domain.json> <triples.json>  (verify and store triples extracted elsewhere)",
             "  load-schema <domain.json>   (what kinds of entity each relation connects)",
-            "  load-rules <rules.json>",
+            "  load-rules <file.rules | rules.json>",
             '  ask "<s> <r> <o>" [--at YYYY-MM-DD]   (?terms are variables; --at = as of a date)',
             "  check            (contradiction sweep over functional constraints)",
             "  load-constraints <constraints.json>",
             "  retract <doc> [...docs] [--reason <text>]   (stop trusting a source; lists what falls with it)",
             "  restore <doc> [...docs]",
+            "  what-if [--remove <goal>] [--add <goal>] [--show <relation,...>]   (imagine a change; nothing is saved)",
+            "  complete <relation> [...relations]   (nothing is missing from these, so silence means no)",
             "  retractions",
             "  facts",
             "  alias <name> <canonical>",

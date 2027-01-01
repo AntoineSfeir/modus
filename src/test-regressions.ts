@@ -11,7 +11,7 @@ import { grade } from "./evolve/grade.js";
 import type { CandidateRule } from "./evolve/mine.js";
 import { Chainer } from "./reason/chainer.js";
 import { sweep } from "./reason/consistency.js";
-import { retractionImpact } from "./reason/impact.js";
+import { impactOf, whatIf } from "./reason/impact.js";
 import { TypeSystem } from "./reason/types.js";
 import type { Atom } from "./types.js";
 
@@ -323,12 +323,12 @@ withStore((s) => {
   addRule(s, "where", "?p works_in ?t", ["?p works_for ?c", "?c based_in ?t"]);
   const provable = () => new Chainer(s).query(atom("ann works_in ?t")).length;
 
-  const first = retractionImpact(s, () => s.retractSource("d1"));
+  const first = impactOf(s, () => s.retractSource("d1"));
   assert.equal(provable(), 1, "a second source keeps the conclusion");
   assert.deepEqual(first.lost, []);
   assert.ok(first.weakened.some((c) => c.relation === "works_in"), "but it is less certain");
 
-  const second = retractionImpact(s, () => s.retractSource("d2"));
+  const second = impactOf(s, () => s.retractSource("d2"));
   assert.equal(provable(), 0, "nothing supports it now");
   assert.deepEqual(second.lost.map((c) => c.relation).sort(), ["works_for", "works_in"]);
 

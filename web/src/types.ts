@@ -27,11 +27,18 @@ export interface Atom {
   object: string;
 }
 
+export interface Literal extends Atom {
+  not?: boolean;
+  aggregate?: string;
+  of?: string;
+  as?: string;
+}
+
 export interface Rule {
   id: number;
   name: string;
   head: Atom;
-  body: Atom[];
+  body: Literal[];
   confidence: number;
   origin: string;
   status: string;
@@ -46,6 +53,8 @@ export interface ProofNode {
   fact?: Fact;
   rule?: Rule;
   children?: ProofNode[];
+  /** A comparison, calculation, count, or absence, described in words. */
+  computed?: string;
 }
 
 export interface Answer {

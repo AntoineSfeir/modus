@@ -12,6 +12,7 @@
  */
 
 import { Chainer, intersect, isVar } from "./chainer.js";
+import { isBuiltin } from "./literal.js";
 import type { Store } from "../db.js";
 import type { Contradiction, ProofNode, Rule, SweepResult } from "../types.js";
 
@@ -44,7 +45,7 @@ export function sweep(store: Store, rules: Rule[] = store.activeRules()): SweepR
   }
   // A rule can also conclude something about an entity named only in the rule.
   for (const r of rules) {
-    for (const a of [r.head, ...r.body]) {
+    for (const a of [r.head, ...r.body.filter((l) => !isBuiltin(l))]) {
       for (const term of [a.subject, a.object]) {
         if (!isVar(term)) entities.add(store.resolveEntity(term));
       }

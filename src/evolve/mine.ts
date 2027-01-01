@@ -10,7 +10,7 @@
  */
 
 import type { TypeSystem } from "../reason/types.js";
-import type { Atom, Rule } from "../types.js";
+import type { Atom, Literal, Rule } from "../types.js";
 
 export type CandidateRule = Pick<Rule, "name" | "head" | "body" | "confidence"> & {
   /** "custom" for LLM rules, which keep whatever structure they were given. */
@@ -21,7 +21,7 @@ export type CandidateRule = Pick<Rule, "name" | "head" | "body" | "confidence"> 
 const MINED_CONFIDENCE = 0.8;
 
 /** Positional variable normalization so structurally equal rules compare equal. */
-export function signature(head: Atom, body: Atom[]): string {
+export function signature(head: Atom, body: Literal[]): string {
   const map = new Map<string, string>();
   const norm = (t: string) => {
     if (!t.startsWith("?")) return t;
@@ -29,7 +29,9 @@ export function signature(head: Atom, body: Atom[]): string {
     return map.get(t)!;
   };
   const atom = (a: Atom) => `${norm(a.subject)}|${a.relation}|${norm(a.object)}`;
-  return [atom(head), ...body.map(atom)].join(";;");
+  const literal = (l: Literal) =>
+    atom(l) + (l.not ? "|not" : "") + (l.aggregate ? `|${l.aggregate}|${l.of ?? ""}` : "") + (l.as ? `|${norm(l.as)}` : "");
+  return [atom(head), ...body.map(literal)].join(";;");
 }
 
 /**

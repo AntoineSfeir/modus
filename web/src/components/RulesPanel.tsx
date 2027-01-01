@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { fetchLineage } from "../api";
-import type { Atom, LineageEvent, Rule } from "../types";
+import type { Atom, Literal, LineageEvent, Rule } from "../types";
 
 interface Props {
   onClose: () => void;
@@ -46,6 +46,11 @@ function EventRow({ e }: { e: LineageEvent }) {
       )}
     </div>
   );
+}
+
+function literalStr(l: Literal): string {
+  if (l.aggregate) return `${l.aggregate}(${atomStr(l)}${l.of ? `, ${l.of}` : ""}) = ${l.as}`;
+  return `${l.not ? "not " : ""}${atomStr(l)}${l.as ? ` = ${l.as}` : ""}`;
 }
 
 /**
@@ -139,7 +144,7 @@ export default function RulesPanel({ onClose }: Props) {
                   {r.body.map((b, i) => (
                     <span key={i}>
                       {i > 0 && <span className="text-dim"> ∧ </span>}
-                      {atomStr(b)}
+                      {literalStr(b)}
                     </span>
                   ))}
                   <span className="ml-2 tabular-nums text-dim">[{r.confidence.toFixed(2)}]</span>

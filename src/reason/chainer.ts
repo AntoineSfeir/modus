@@ -6,6 +6,10 @@
  * no LLM calls, no heuristics, no mutation. Given the same facts and rules,
  * it always produces the same answers and the same proofs.
  *
+ * Recursive rules, and rules that compare, calculate, count, or rely on
+ * absence, are worked out to the end by the saturating engine in model.ts;
+ * their conclusions arrive here as finished proofs.
+ *
  * Temporal semantics: every fact carries a validity interval (null-bounded =
  * unbounded). A rule application is valid only where its premises' intervals
  * overlap; a proof's interval is the intersection of its leaves'. An `at`
@@ -24,6 +28,9 @@ import type {
 } from "../types.js";
 import type { Store } from "../db.js";
 import { combineProofs } from "./confidence.js";
+import { ALWAYS, contains, intersect } from "./interval.js";
+import { isExtended, isVar } from "./literal.js";
+import { Model } from "./model.js";
 import { TypeSystem } from "./types.js";
 
 const MAX_DEPTH = 8;
@@ -43,27 +50,7 @@ const MAX_ABDUCTION_STATES = 50;
 const MAX_EXPANSIONS = 20_000;
 const MAX_ASSUMPTIONS = 2;
 
-export function isVar(term: string): boolean {
-  return term.startsWith("?");
-}
-
-// ── Intervals ────────────────────────────────────────────────────────────────
-
-export const ALWAYS: Interval = { from: null, to: null };
-
-/** Intersect two validity intervals; null if they don't overlap. */
-export function intersect(a: Interval, b: Interval): Interval | null {
-  const from = a.from === null ? b.from : b.from === null ? a.from : a.from > b.from ? a.from : b.from;
-  const to = a.to === null ? b.to : b.to === null ? a.to : a.to < b.to ? a.to : b.to;
-  if (from !== null && to !== null && from > to) return null;
-  return { from, to };
-}
-
-export function contains(i: Interval, date: string): boolean {
-  if (i.from !== null && date < i.from) return false;
-  if (i.to !== null && date > i.to) return false;
-  return true;
-}
+export { ALWAYS, contains, intersect, isVar };
 
 // ── Unification ──────────────────────────────────────────────────────────────
 
@@ -131,7 +118,7 @@ export interface QueryOptions {
 }
 
 function proofHash(node: ProofNode): string {
-  const own = node.fact ? `f${node.fact.id}` : node.assumed ? `a` : `r${node.rule?.id}`;
+  const own = node.fact ? `f${node.fact.id}` : node.computed ? `c${node.computed}` : node.assumed ? `a` : `r${node.rule?.id}`;
   const kids = (node.children ?? []).map(proofHash).join(",");
   return kids ? `${own}(${kids})` : own;
 }
@@ -168,6 +155,8 @@ export class Chainer {
   /** Store lookups repeated within one query; cleared when the next begins. */
   private factCache = new Map<string, Fact[]>();
   private entityCache = new Map<string, string>();
+  private model: Model | null = null;
+  private modelVersion = "";
 
   /**
    * True if the last query or abduction stopped at a resource limit, so its
@@ -175,7 +164,26 @@ export class Chainer {
    * by definition and do not set this.
    */
   get truncated(): boolean {
-    return this.hitLimit;
+    return this.hitLimit || (this.model?.truncated ?? false);
+  }
+
+  /** Relations whose absence mattered somewhere but can't be assumed: not known to be complete. */
+  get unknown(): string[] {
+    return [...(this.model?.unknown ?? [])].sort();
+  }
+
+  /** Rules that can't be used, and why. */
+  get problems(): string[] {
+    return this.currentModel().problems;
+  }
+
+  private currentModel(): Model {
+    const version = this.store.version();
+    if (!this.model || this.modelVersion !== version) {
+      this.model = new Model(this.store, this.rules);
+      this.modelVersion = version;
+    }
+    return this.model;
   }
 
   /** Rules default to the store's active set; pass a set explicitly to score candidates. */
@@ -321,6 +329,7 @@ export class Chainer {
     this.expansions = 0;
     this.hitLimit = false;
     this.maxStates = maxStates;
+    this.currentModel();
     this.factCache.clear();
     this.entityCache.clear();
   }
@@ -366,8 +375,31 @@ export class Chainer {
       });
     }
 
-    // 2. Rules whose head unifies with the goal.
+    // 2. Conclusions the saturating engine has already worked out.
+    const model = this.model!;
+    const abducing = this.assumptionBudget > 0;
+    const handled = isVar(current.relation)
+      ? model.handledRelations
+      : model.handles(current.relation)
+        ? [current.relation]
+        : [];
+    for (const relation of handled) {
+      for (const proof of model.derived(relation, current.subject, current.object)) {
+        if (this.at !== null && !contains(proof.interval, this.at)) continue;
+        const b = unifyAtom(current, proof.goal, bindings);
+        if (b === null) continue;
+        if (results.length >= this.maxStates) {
+          this.hitLimit = true;
+          return results;
+        }
+        results.push({ bindings: b, proof, assumptions: [] });
+      }
+    }
+
+    // 3. Rules whose head unifies with the goal.
     for (const rule of this.rules) {
+      // Finished above. Abduction still tries them, to see what they lack.
+      if (model.handles(rule.head.relation) && !(abducing && !rule.body.some(isExtended))) continue;
       if (
         rule.head.relation !== current.relation &&
         !isVar(rule.head.relation) &&
@@ -477,6 +509,15 @@ export function renderProof(node: ProofNode, indent = 0): string {
       : "";
   if (node.assumed) {
     return `${pad}? ${goalStr}  [assumed — not established]`;
+  }
+  if (node.computed) {
+    const shown = (node.children ?? []).slice(0, 8);
+    const more = (node.children?.length ?? 0) - shown.length;
+    return [
+      `${pad}✓ ${node.computed}${when}`,
+      ...shown.map((c) => renderProof(c, indent + 1)),
+      ...(more > 0 ? [`${pad}  …and ${more} more`] : []),
+    ].join("\n");
   }
   if (node.fact) {
     const f: Fact = node.fact;

@@ -70,6 +70,11 @@ CREATE TABLE IF NOT EXISTS retractions (
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
+-- Relations with nothing missing, so that no record means "no".
+CREATE TABLE IF NOT EXISTS complete_relations (
+  relation TEXT PRIMARY KEY
+);
+
 CREATE TABLE IF NOT EXISTS relation_types (
   relation TEXT PRIMARY KEY,
   subject  TEXT NOT NULL,             -- JSON string[]; empty = any type
@@ -404,6 +409,34 @@ export class Store {
           "ON CONFLICT(relation) DO UPDATE SET subject = excluded.subject, object = excluded.object",
       )
       .run(sig.name, JSON.stringify(sig.subject), JSON.stringify(sig.object));
+  }
+
+  setComplete(relation: string, complete = true): void {
+    this.db
+      .prepare(
+        complete
+          ? "INSERT OR IGNORE INTO complete_relations (relation) VALUES (?)"
+          : "DELETE FROM complete_relations WHERE relation = ?",
+      )
+      .run(relation);
+  }
+
+  /** Declared complete, and no retracted source has left a hole in it. */
+  isComplete(relation: string): boolean {
+    return (
+      this.db.prepare("SELECT 1 FROM complete_relations WHERE relation = ?").get(relation) !== undefined &&
+      this.db
+        .prepare(
+          "SELECT 1 FROM facts WHERE relation = ? AND source_doc IN (SELECT source_doc FROM retractions) LIMIT 1",
+        )
+        .get(relation) === undefined
+    );
+  }
+
+  /** Changes whenever the contents might have. */
+  version(): string {
+    const { n } = this.db.prepare("SELECT total_changes() AS n").get() as { n: number };
+    return `${n}:${this.db.pragma("data_version", { simple: true })}`;
   }
 
   relationTypes(): RelationSignature[] {

@@ -30,6 +30,8 @@ function collectEvidence(node: ProofNode, out: Evidence = new Map()): Evidence {
     const kids = node.children ?? [];
     out.set(`rule:${node.rule.id}:${atom(node)}<-${kids.map(atom).join(",")}`, node.rule.confidence);
     for (const kid of kids) collectEvidence(kid, out);
+  } else if (node.computed) {
+    for (const kid of node.children ?? []) collectEvidence(kid, out);
   }
   return out;
 }

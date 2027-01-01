@@ -39,12 +39,24 @@ export interface Atom {
   object: string;
 }
 
-/** A Horn rule: head :- body[0], body[1], ... */
+/** A rule premise: usually just an atom, sometimes its absence or a tally over it. */
+export interface Literal extends Atom {
+  /** Holds where the atom does NOT. Needs the relation's records to be complete. */
+  not?: boolean;
+  /** Goes over every distinct object of `subject relation ?`... */
+  aggregate?: "count" | "sum" | "min" | "max";
+  /** ...for sum/min/max, using the number each object has under this relation... */
+  of?: string;
+  /** ...and the result goes here. Also holds the result of arithmetic. */
+  as?: string;
+}
+
+/** A rule: head :- body[0], body[1], ... */
 export interface Rule {
   id: number;
   name: string;
   head: Atom;
-  body: Atom[];
+  body: Literal[];
   /** Rule confidence in [0, 1]; multiplied into proofs that use it. */
   confidence: number;
   /** Where this rule came from: "hand", "mined", or "llm". */
@@ -72,6 +84,8 @@ export interface ProofNode {
   /** ...or a rule application whose body atoms were themselves proven. */
   rule?: Rule;
   children?: ProofNode[];
+  /** ...or a comparison, calculation, count, or absence, described in words. */
+  computed?: string;
 }
 
 /** One complete answer to a query: final bindings plus the proof that justifies them. */
@@ -178,5 +192,7 @@ export interface DomainConfig {
     object?: string[];
     /** Only rules conclude this relation: typed, but never extracted. */
     derived?: boolean;
+    /** Everything true of it is recorded or derivable, so silence means "no". */
+    complete?: boolean;
   }[];
 }

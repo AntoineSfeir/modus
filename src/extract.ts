@@ -57,6 +57,7 @@ function extractable(domain: DomainConfig): DomainConfig["relations"] {
 /** Tell the store what kinds of entity each relation connects. */
 export function loadSchema(store: Store, domain: DomainConfig): void {
   for (const r of domain.relations) {
+    if (r.complete !== undefined) store.setComplete(r.name, r.complete);
     store.setRelationTypes({ name: r.name, subject: r.subject ?? [], object: r.object ?? [] });
   }
 }
