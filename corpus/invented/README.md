@@ -35,3 +35,41 @@ training includes each stepping stone to the longer chains. Every item uses full
 names, and a fact's start and end dates always appear together, so its lack of
 name matching and date merging isn't tested. For the LLMs: everything fits
 within one context window.
+
+## Result: a tie, at the ceiling
+
+| | Fully right | Wrong answers |
+|---|---|---|
+| modus | 63/63 | 0 |
+| LLM with every document | 63/63 | 0 |
+| LLM with file search | 63/63 | 0 |
+
+By the plan above this is a tie: the case for modus rests on its proofs, not on
+accuracy. Both gates scored the same on training, so `strict` was used.
+Extraction was perfect too: all 573 facts, with the right dates, and nothing
+extra.
+
+**The test failed to be hard.** Everyone got everything, so it says nothing
+about which system is better on problems that are actually difficult.
+
+- The news items come from a few dozen sentence patterns. The LLM with file
+  search noticed: it read every item, then wrote a script that parsed the
+  patterns into tables and joined them. Given regular enough text, a model with
+  a code tool can improvise much of what modus does.
+- 466 items is about 50,000 tokens, which a current model reads comfortably.
+- A log check found no agent opened the answer key.
+
+**Cost.** Extraction used about 510,000 tokens across eight agents; the LLM with
+every document used about 150,000 to answer all 63 questions (both include
+agent overhead). modus pays once and then answers for free, so it only comes
+out ahead when the same documents are queried many times.
+
+## Reproduce
+
+```bash
+export MODUS_DB=invented.db
+npx tsx src/cli.ts import-triples corpus/invented/domain.json corpus/invented/triples.json
+npx tsx src/cli.ts load-evals corpus/invented/evals.json
+npx tsx src/cli.ts evolve
+npx tsx src/cli.ts compare corpus/invented/runs/all-documents.json corpus/invented/runs/file-search.json
+```

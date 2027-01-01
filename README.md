@@ -32,6 +32,8 @@ Note gen 4: it uses `performed_in` in a rule body — a relation that only becam
 
 On 39 held-out multi-hop questions over 42 Wikipedia excerpts, modus finds 57 of 57 expected answers, the same as an LLM given all the documents, with a quoted proof for each. Its first attempt found 7. The [full write-up](corpus/labels/README.md) covers both, and what the test can't show.
 
+On a second test, over 466 news items from an invented world with the success criteria fixed in advance, modus and two LLM baselines all scored 63 of 63. So far modus **matches** an LLM that has the documents and has not beaten one; what it adds is a checkable proof. [Details](corpus/invented/README.md).
+
 ## Quick start
 
 ```bash
