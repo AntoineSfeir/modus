@@ -14,6 +14,7 @@ interface Props {
   /** Something new was stored. */
   onChanged: () => void;
   examples: Example[];
+  onLook: (thing: string) => void;
   /** Imagine a fact away: "subject relation object". */
   onImagine: (fact: string) => void;
 }
@@ -27,7 +28,7 @@ function pretty(term: string): string {
   return term.replaceAll("_", " ");
 }
 
-export default function AskPanel({ onAnswers, onSelect, answers, selected, revision, onChanged, examples, onImagine }: Props) {
+export default function AskPanel({ onAnswers, onSelect, answers, selected, revision, onChanged, examples, onImagine, onLook }: Props) {
   const say = useSay();
   const [vocab, setVocab] = useState<Vocab | null>(null);
   const [mode, setMode] = useState<"guided" | "expert">("guided");
@@ -286,6 +287,7 @@ export default function AskPanel({ onAnswers, onSelect, answers, selected, revis
                 key={ex.question}
                 onClick={() => {
                   if (ex.imagine) onImagine(ex.imagine);
+                  if (ex.look) onLook(ex.look);
                   if (ex.goal) {
                     setGoal(ex.goal);
                     void run(ex.goal, ex.question);

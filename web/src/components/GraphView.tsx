@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from "react";
 import ForceGraph2D, { type ForceGraphMethods } from "react-force-graph-2d";
-import type { GraphLink, GraphPayload } from "../types";
+import type { Collection, GraphLink, GraphPayload } from "../types";
 import type { ProofHighlight } from "../proof";
 import { layers } from "../layers";
 import { themeColors } from "../theme";
@@ -14,6 +14,8 @@ interface Props {
   theme: string;
   /** Things to show in red: what would fall in a what-if. */
   fallen: Set<string>;
+  /** Things modus has proved itself, which get a green ring. */
+  proofs?: Collection["proofs"];
   /** "layers" puts each thing after what it rests on. */
   layout?: "layers";
   /** Click an entity to inspect its facts. */
@@ -79,6 +81,7 @@ export default function GraphView({
   height,
   theme,
   fallen,
+  proofs,
   layout,
   onNodeClick,
   onLinkClick,
@@ -244,6 +247,13 @@ export default function GraphView({
         ctx.lineWidth = 2 / globalScale;
         ctx.strokeStyle = c.bg;
         ctx.stroke();
+        if (proofs?.[node.id]?.some((p) => p.kind === "theorem")) {
+          ctx.beginPath();
+          ctx.arc(node.x ?? 0, node.y ?? 0, r + 2 / globalScale, 0, 2 * Math.PI);
+          ctx.lineWidth = 1.5 / globalScale;
+          ctx.strokeStyle = c.proof;
+          ctx.stroke();
+        }
 
         const fontSize = 11 / globalScale;
         ctx.font = `${lit ? 600 : 400} ${fontSize}px "JetBrains Mono Variable", ui-monospace, monospace`;

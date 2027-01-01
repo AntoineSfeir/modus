@@ -4,6 +4,15 @@
   "layout": "layers",
   "sources": ["book-1.elements"],
   "rules": ["logic.rules"],
+  "proofs": {
+    "file": "book-1.proofs",
+    "names": ["I.", "proposition "],
+    "notes": {
+      "I.4": "Euclid proves this by picking one triangle up and laying it on the other. Nothing he states says that's allowed, so modus takes it as an axiom, as modern geometry does.",
+      "I.5": "Euclid draws two extra lines for this. modus didn't need them: it compares the triangle with its own mirror image, a proof credited to Pappus, about 600 years later.",
+      "I.6": "Euclid cites nothing for this one, so his text doesn't say what it relies on. modus worked it out."
+    }
+  },
   "names": {
     "pythagorean theorem": "proposition 47",
     "parallel postulate": "postulate 5",
@@ -15,6 +24,8 @@
   "examples": [
     { "question": "What if the parallel postulate were false?", "imagine": "postulate_5 accepted yes", "note": "watch which theorems fall" },
     { "question": "Why does Pythagoras need the parallel postulate?", "goal": "pythagorean_theorem rests_on parallel_postulate", "note": "follow the chain" },
+    { "question": "Prove that proposition 5 is true", "look": "proposition 5", "note": "modus finds a shorter proof than Euclid’s" },
+    { "question": "What does proposition 6 rely on?", "look": "proposition 6", "note": "Euclid doesn’t say" },
     { "question": "Which theorems don’t need it?", "goal": "?theorem does_not_need parallel_postulate", "note": "these hold in hyperbolic space too" },
     { "question": "What does Pythagoras use directly?", "goal": "pythagorean_theorem cites ?what" },
     { "question": "How much rests on each postulate?", "goal": "?postulate theorems_resting_on_it ?count" },

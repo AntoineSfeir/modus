@@ -1,9 +1,12 @@
-import type { Atom, DocFocus, GraphLink, GraphPayload } from "../types";
+import type { Atom, CheckedProof, DocFocus, GraphLink, GraphPayload } from "../types";
 import { About, sayFact } from "../things";
 import Evidence from "./Evidence";
+import ProofPanel from "./ProofPanel";
 
 interface Props {
   entity: string;
+  /** What modus proved about it. */
+  proofs: CheckedProof[];
   graph: GraphPayload;
   onOpenSource: (focus: DocFocus) => void;
   onNavigate: (entity: string) => void;
@@ -78,7 +81,7 @@ function FactRow({
  * it, with its evidence one click away. Entity names inside rows navigate,
  * so the panel doubles as a browser for walking the graph fact by fact.
  */
-export default function EntityPanel({ entity, graph, onOpenSource, onNavigate, onClose, onImagine }: Props) {
+export default function EntityPanel({ entity, proofs, graph, onOpenSource, onNavigate, onClose, onImagine }: Props) {
   const out = graph.links.filter((l) => l.source === entity);
   const inc = graph.links.filter((l) => l.target === entity);
   const isEvent = entity.startsWith("show:") || entity.startsWith("event:");
@@ -106,6 +109,9 @@ export default function EntityPanel({ entity, graph, onOpenSource, onNavigate, o
 
       <div className="min-h-0 flex-1 overflow-y-auto">
         <About name={entity} className="border-b border-hair px-4 py-2.5 text-[12.5px]" />
+        {proofs.length > 0 && (
+          <ProofPanel key={entity} proofs={proofs} cites={out.filter((l) => l.relation === "cites").map((l) => l.target)} onNavigate={onNavigate} />
+        )}
         {out.length > 0 && (
           <div>
             <div className="border-b border-hair bg-raised/40 px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-dim">

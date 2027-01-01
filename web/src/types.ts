@@ -84,6 +84,8 @@ export interface Example {
   goal?: string;
   /** A fact to imagine away instead of a question to ask. */
   imagine?: string;
+  /** A thing to look at. */
+  look?: string;
 }
 
 /** How this set of knowledge introduces itself. */
@@ -92,6 +94,18 @@ export interface Collection {
   intro: string;
   layout?: "layers";
   examples: Example[];
+  proofs?: Record<string, CheckedProof[]>;
+}
+
+export interface CheckedProof {
+  name: string;
+  kind: "axiom" | "unstated" | "theorem";
+  says: string;
+  note?: string;
+  given: string[];
+  show: string[];
+  uses: { name: string; kind: "axiom" | "unstated" | "theorem"; says: string; entity: string | null }[];
+  reasons: { says: string; because: string; from: number[] }[];
 }
 
 export interface GraphLink {

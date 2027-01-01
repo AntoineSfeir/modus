@@ -1,0 +1,138 @@
+/** Reads theorems and proofs written out as text. See corpus/euclid/book-1.proofs. */
+
+import { angle, area, difference, type Fact, length, opposite, RIGHT, type Split, type Theorem } from "./kernel.js";
+
+export type Step =
+  | { do: "use"; theorem: string; with: string[]; makes: string[]; line: number }
+  | { do: "split"; split: Split | { by: "where"; point: string }; so: Fact[]; cases: { when: Fact; steps: Step[] }[]; line: number };
+
+export interface Entry extends Theorem {
+  /** axiom: Euclid states it. unstated: he uses it without saying so. */
+  kind: "axiom" | "unstated" | "theorem";
+  says: string;
+  steps: Step[];
+  line: number;
+}
+
+const letters = (s: string, n: number): string[] => {
+  const p = s.replace(/\s/g, "");
+  if (!/^[A-Z]+$/.test(p) || p.length !== n) throw new Error(`expected ${n} points, not "${s.trim()}"`);
+  return [...p];
+};
+
+function side(text: string): string[] {
+  return text.split("+").flatMap((t) => {
+    const term = t.trim();
+    if (term === "0") return [];
+    const right = /^(\d*) ?right$/.exec(term);
+    if (right) return Array.from({ length: Number(right[1] || 1) }, () => RIGHT);
+    if (term.startsWith("angle ")) { const [a, v, b] = letters(term.slice(6), 3); return [angle(a!, v!, b!)]; }
+    if (term.startsWith("area ")) { const [a, b, c] = letters(term.slice(5), 3); return [area(a!, b!, c!)]; }
+    const [a, b] = letters(term, 2);
+    return [length(a!, b!)];
+  });
+}
+
+export function readFact(text: string): Fact {
+  const t = text.trim();
+  if (t.includes(" or ")) return { kind: "either", of: t.split(" or ").map(readFact) };
+  if (t === "absurd") return { kind: "absurd" };
+  const word = /^(triangle|line|ray) (.+)$/.exec(t);
+  if (word) return { kind: word[1] as "triangle", at: letters(word[2]!, 3) };
+  const points = /^([A-Z]) (is|is not) ([A-Z])$/.exec(t);
+  if (points) return { kind: points[2] === "is" ? "same" : "apart", at: [points[1]!, points[3]!] };
+  if (/^[A-Z]-[A-Z]-[A-Z]$/.test(t)) return { kind: "between", at: t.split("-") };
+  const sum = /^([^=<>]+)([=<>])([^=<>]+)$/.exec(t);
+  if (!sum) throw new Error(`can't read "${t}"`);
+  const d = difference(side(sum[1]!), side(sum[3]!));
+  return { kind: sum[2] === "=" ? "equal" : "more", sum: sum[2] === "<" ? opposite(d) : d };
+}
+
+const facts = (s: string): Fact[] => s.split(",").filter((x) => x.trim()).map(readFact);
+
+function readSplit(text: string): Extract<Step, { do: "split" }>["split"] {
+  const where = /^where ([A-Z]) is$/.exec(text);
+  if (where) return { by: "where", point: where[1]! };
+  const order = /^order of (.+)$/.exec(text);
+  if (order) return { by: "order", at: letters(order[1]!, 3) as [string, string, string] };
+  const [a, b] = text.split(" vs ");
+  if (!a || !b) throw new Error(`can't split on "${text}"`);
+  if (/^[A-Z]$/.test(a)) return { by: "place", at: [a, letters(b, 1)[0]!] };
+  return { by: "size", sum: difference(side(a), side(b)) };
+}
+
+export function readProofs(text: string): Entry[] {
+  const entries: Entry[] = [];
+  /** Where steps go, by how far they are indented. */
+  let open: { indent: number; steps: Step[] }[] = [];
+  text.split("\n").forEach((raw, i) => {
+    const line = raw.replace(/#.*/, "").trimEnd();
+    if (!line.trim()) return;
+    const indent = line.length - line.trimStart().length;
+    const t = line.trim();
+    try {
+      const head = /^(axiom|unstated|theorem) ([^:]+): (.+)$/.exec(t);
+      if (head) {
+        if (entries.some((e) => e.name === head[2])) throw new Error(`"${head[2]}" is already there`);
+        entries.push({ kind: head[1] as Entry["kind"], name: head[2]!, says: head[3]!, points: [], given: [], makes: [], show: [], steps: [], line: i + 1 });
+        open = [];
+        return;
+      }
+      const entry = entries.at(-1);
+      if (!entry) throw new Error("expected an axiom or a theorem");
+      if (open.length === 0) {
+        const part = /^(for|given|make|show|proof)\b ?(.*)$/.exec(t);
+        if (!part) throw new Error(`can't read "${t}"`);
+        const rest = part[2]!;
+        if (part[1] === "for") entry.points = rest.split(" ");
+        else if (part[1] === "make") entry.makes = rest.split(" ");
+        else if (part[1] === "given") entry.given.push(...facts(rest));
+        else if (part[1] === "show") entry.show.push(...facts(rest));
+        else open = [{ indent, steps: entry.steps }];
+        return;
+      }
+      while (open.length > 1 && indent <= open.at(-1)!.indent) open.pop();
+      const steps = open.at(-1)!.steps;
+      const when = /^if (.+)$/.exec(t);
+      if (when) {
+        const split = steps.at(-1);
+        if (split?.do !== "split") throw new Error("a case needs a split before it");
+        const made = { when: readFact(when[1]!), steps: [] };
+        split.cases.push(made);
+        open.push({ indent, steps: made.steps });
+        return;
+      }
+      const split = /^split (.+?)(?: so (.+))?$/.exec(t);
+      if (split) {
+        steps.push({ do: "split", split: readSplit(split[1]!), so: facts(split[2] ?? ""), cases: [], line: i + 1 });
+        return;
+      }
+      const use = /^(?:use |([A-Z ]+) = )(.+?) \(([A-Z ]+)\)$/.exec(t);
+      if (!use) throw new Error(`can't read "${t}"`);
+      steps.push({ do: "use", theorem: use[2]!, with: use[3]!.split(" "), makes: use[1]?.split(" ") ?? [], line: i + 1 });
+    } catch (err) {
+      throw new Error(`line ${i + 1}: ${(err as Error).message}`);
+    }
+  });
+  return entries;
+}
+
+/** A fact in words close to how they're written in the file. */
+export function sayFact(f: Fact): string {
+  if (f.kind === "absurd") return "a contradiction";
+  if (f.kind === "either") return f.of.map(sayFact).join(" or ");
+  if (f.kind === "apart") return `${f.at[0]} is not ${f.at[1]}`;
+  if (f.kind === "same") return `${f.at[0]} is ${f.at[1]}`;
+  if (f.kind === "between") return f.at.join("-");
+  if ("at" in f) return `${f.kind} ${f.at.join("")}`;
+  const say = (k: string) => {
+    const [kind, ...p] = k.split(" ");
+    return kind === "s" ? p.join("") : kind === "a" ? `angle ${p[1]}${p[0]}${p[2]}` : kind === "t" ? `area ${p.join("")}` : "right";
+  };
+  const part = (sign: number) =>
+    [...f.sum].filter(([, v]) => v.sign === sign).map(([k, v]) => {
+      const n = String(sign < 0 ? v.negative : v);
+      return n === "1" ? say(k) : `${n} ${say(k)}`;
+    }).join(" + ") || "0";
+  return `${part(1)} ${f.kind === "equal" ? "=" : ">"} ${part(-1)}`;
+}

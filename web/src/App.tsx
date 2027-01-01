@@ -348,6 +348,7 @@ export default function App() {
               revision={revision}
               onChanged={changed}
               examples={about?.examples ?? []}
+              onLook={(id) => setRightPane({ kind: "entity", id })}
               onImagine={(text) => {
                 const [subject = "", relation = "", object = ""] = text.split(" ");
                 imagine({ subject: subject.replaceAll("_", " "), relation, object: object.replaceAll("_", " ") });
@@ -408,6 +409,7 @@ export default function App() {
           {graph && graph.nodes.length > 0 && (
             <GraphView
               graph={graph}
+              proofs={about?.proofs}
               highlight={highlight}
               width={canvasSize.w}
               height={canvasSize.h}
@@ -432,7 +434,7 @@ export default function App() {
           {graph && graph.nodes.length > 0 && (
             <div className="pointer-events-none absolute bottom-3 left-4 font-sans text-[11px] text-dim">
               click an entity for its facts · click an edge for its source ·
-              pick an answer to light its proof ·{" "}
+              pick an answer to light its proof ·{about?.proofs ? " green ring: proved by modus ·" : ""}{" "}
               <span className="font-mono">/</span> to ask ·{" "}
               <span className="font-mono">esc</span> closes panes
             </div>
@@ -465,6 +467,7 @@ export default function App() {
           <aside className="slide-in w-[28rem] shrink-0 overflow-hidden rounded-xl border border-hair shadow-float">
             <EntityPanel
               entity={rightPane.id}
+              proofs={about?.proofs?.[rightPane.id] ?? []}
               graph={graph}
               onOpenSource={(focus) => setRightPane({ kind: "source", focus })}
               onNavigate={(id) => setRightPane({ kind: "entity", id })}

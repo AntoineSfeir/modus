@@ -21,12 +21,51 @@ exactly that, and a test checks it.
 
 ## What it isn't
 
-- **modus doesn't check the proofs or find new ones.** It works out what rests
-  on what, taking Euclid's word for each step. It wouldn't notice a bad one.
+- **The graph takes Euclid's word for each step.** It shows what rests on what.
+  The first theorems are also proved from scratch: see below.
 - **"Could no longer be proved" means by this route.** Another proof might exist.
 - **Only what's cited counts.** Proposition 6 cites nothing, so modus reports
   that it doesn't know what 6 relies on. Gaps found since, like the crossing
   circles assumed in proposition 1, aren't marked in the text either.
+
+## Checking the proofs
+
+`book-1.proofs` has 16 of the first 20 propositions in a form modus can check: 1, 2, 3, 5,
+6, 8, 9, 10, 11, 13 and 15 to 20. Each says what to draw and which cases there are.
+modus works out why it's true.
+
+```
+$ npx tsx src/cli.ts prove I.5
+✓ I.5: In a triangle with two equal sides, the angles at the base are equal.
+    needs I.4
+    1. triangle ABC   ← given
+    2. AB = AC   ← given
+    3. angle ABC = angle ACB   ← I.4 (A B C A C B), from 1, 2
+```
+
+What came of it:
+
+- **Proposition 5** takes Euclid two extra lines and several steps. modus
+  compares the triangle with its own mirror image, a proof credited to Pappus.
+- **Proposition 6** cites nothing. It needs propositions 3 and 4.
+- **Euclid uses things he never states.** They're marked `unstated` in the file:
+  that circles meet where they seem to, that a line from a circle's centre meets
+  it, that a line going into a triangle comes out (Pasch's axiom, from 1882), and
+  that a triangle can be moved without changing. Proposition 4 rests on that
+  last one, so it's taken as an axiom too.
+
+How far to trust it:
+
+- Everything goes through `src/proof/kernel.ts`, which refuses any step that
+  doesn't follow. Besides the axioms in the file, it takes for granted what
+  "between" means, that the parts of a line, angle or triangle add up, and that
+  all right angles are equal. Euclid leaves much of that to the picture.
+- `src/test-proof.ts` feeds it false theorems and broken proofs, which must all
+  fail, and measures its conclusions on random figures, which must all be true.
+- **A person wrote the drawing steps and cases**, some different from Euclid's.
+  modus finds the reasons, not yet the constructions.
+- Propositions 7, 12 and 14, and everything after 20, aren't done. 8 is proved
+  a different way from Euclid's, without 7.
 
 ## The text
 

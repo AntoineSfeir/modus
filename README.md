@@ -102,7 +102,8 @@ npm run ui                      # in another terminal: http://localhost:5173
 
 The demo is [Euclid's proofs](corpus/euclid/README.md), from the axioms to the
 Pythagorean theorem. Ask what would happen if the parallel postulate were false
-and watch which 19 theorems fall.
+and watch which 19 theorems fall. Green rings mark the ones modus has
+[proved for itself](corpus/euclid/README.md#checking-the-proofs).
 
 When a question has no proof, the app shows what it would ask and offers to look
 it up, in Wikidata for free, or by reading web pages with Claude (this needs
@@ -172,6 +173,7 @@ Every line is a claim, every leaf is a quote you can check.
 | `baseline closed\|open --out <answers.json>` | Ask an LLM the same questions, from memory or with the documents |
 | `compare [answers.json ...] [--split test]` | Score modus and baselines side by side |
 | `lineage` | Every rule's history: proposed → validated → activated (or rejected, with scores) |
+| `prove [theorem] [file]` | Check [proofs](corpus/euclid/README.md#checking-the-proofs), and show every reason for one |
 | `demo [folder]` | Load Euclid, or another folder with an `about.json`, into an empty database |
 | `seed-demo` | Offline demo facts with verified source spans |
 | `stats` | Fact/rule counts |

@@ -516,6 +516,23 @@ async function main(): Promise<void> {
         break;
       }
 
+      case "prove": {
+        const [name, file = "corpus/euclid/book-1.proofs"] = args;
+        const { readProofs } = await import("./proof/language.js");
+        const { checkAll } = await import("./proof/prove.js");
+        const results = checkAll(readProofs(readFileSync(file, "utf8"))).filter((r) => (name ? r.name === name : r.kind === "theorem"));
+        if (results.length === 0) throw new Error(`There's no ${name} in ${file}.`);
+        for (const r of results) {
+          console.log(`${r.ok ? "✓" : "✗"} ${r.name}: ${r.says}`);
+          if (!r.ok) console.log(`    ${r.problem}`);
+          else if (r.kind !== "theorem") console.log(`    taken as an axiom${r.kind === "unstated" ? ", because the source leans on it without justifying it" : ""}`);
+          else console.log(`    needs ${r.uses.join(", ") || "only what it's given"}`);
+          if (name) r.reasons.forEach((x, i) => console.log(`  ${String(i + 1).padStart(3)}. ${x.says}   ← ${x.because}${x.on ? ` (${x.on.join(" ")})` : ""}${x.from.length ? `, from ${x.from.map((f) => f + 1).join(", ")}` : ""}`));
+        }
+        if (results.some((r) => !r.ok)) process.exitCode = 1;
+        break;
+      }
+
       case "seed-demo": {
         const { seedDemo } = await import("./seed.js");
         const n = seedDemo(store, new URL("..", import.meta.url));
@@ -545,6 +562,7 @@ async function main(): Promise<void> {
             "  retract <doc> [...docs] [--reason <text>]   (stop trusting a source; lists what falls with it)",
             "  restore <doc> [...docs]",
             "  demo [folder]                   (load Euclid's Elements, Book I, or another folder with an about.json)",
+            "  prove [theorem] [file.proofs]   (check proofs, and show every reason for one of them)",
             "  concept <examples.json> <relation> [object] [--ignore <relation,...>]   (learn what examples have in common)",
             "  learn <goal> [--web] [--page <url>] [--is name=Q123]   (look up just the missing facts: Wikidata, then with --web, pages read by an LLM)",
             "  what-if [--remove <goal>] [--add <goal>] [--show <relation,...>]   (imagine a change; nothing is saved)",
