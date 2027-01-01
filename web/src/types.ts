@@ -72,6 +72,26 @@ export interface MissingPremises {
 export interface GraphNode {
   id: string;
   degree: number;
+  /** Other names it goes by. */
+  also: string[];
+  /** What it says or is, in its source's words. */
+  statement: string | null;
+}
+
+export interface Example {
+  question: string;
+  note?: string;
+  goal?: string;
+  /** A fact to imagine away instead of a question to ask. */
+  imagine?: string;
+}
+
+/** How this set of knowledge introduces itself. */
+export interface Collection {
+  title: string;
+  intro: string;
+  layout?: "layers";
+  examples: Example[];
 }
 
 export interface GraphLink {

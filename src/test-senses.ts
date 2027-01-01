@@ -1,5 +1,8 @@
 /** Tests for the senses, on a tiny hand-written building in millimetres. */
 
+import { loadCollection } from "./collection.js";
+import { senseElements } from "./senses/elements.js";
+import { whatIf } from "./reason/impact.js";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { Store } from "./db.js";
@@ -117,6 +120,33 @@ Intro | not a table
   ]);
   for (const f of r.facts) assert.equal(csv.slice(f.at, f.at + f.quote.length), f.quote);
   assert.deepEqual(r.gaps, ['a table: "nut" has no mass_kg']);
+}
+
+// ── Euclid ───────────────────────────────────────────────────────────────────
+{
+  const s = new Store(":memory:");
+  const { gaps } = loadCollection(s, "corpus/euclid");
+  assert.deepEqual(gaps, ["proposition 6: cites nothing, so what it relies on isn't known"]);
+  const text = readFileSync("corpus/euclid/book-1.elements", "utf8");
+  for (const f of s.allFacts()) assert.equal(text.slice(f.spanStart!, f.spanEnd!), f.evidenceQuote);
+
+  const ask = (goal: string) => new Chainer(s).query(parseGoal(goal));
+  const numbers = (goal: string) => ask(goal).map((a) => Number(Object.values(a.bindings)[0]!.replace("proposition ", ""))).sort((a, b) => a - b);
+  const all = Array.from({ length: 48 }, (_, i) => i + 1);
+  // Well known: these, and only these, are true without the parallel postulate.
+  const neutral = [...all.slice(0, 28), 31];
+  assert.deepEqual(numbers("?p does_not_need parallel_postulate"), neutral);
+  assert.equal(ask("pythagorean_theorem rests_on parallel_postulate").length, 1);
+  assert.deepEqual(numbers("?p proved yes"), all);
+  const fallen = whatIf(s, { remove: [parseGoal("postulate_5 accepted yes")] }, ["proved"]);
+  assert.deepEqual(fallen.lost.map((c) => Number(c.subject.split(" ")[1])).sort((a, b) => a - b), all.filter((n) => !neutral.includes(n)));
+  assert.deepEqual(fallen.gained, []);
+  assert.deepEqual(ask("postulate_5 theorems_resting_on_it ?n").map((a) => a.bindings["?n"]), ["19"]);
+  assert.throws(() => loadCollection(s, "corpus/euclid"), /already has facts/);
+
+  const odd = senseElements("## Postulate 1\n\nA.\n\n## Proposition 2\n\nB.\nSo; [Post. 1, I. 9] and [I. x] and [an aside].\n");
+  assert.deepEqual(odd.facts.filter((f) => f.relation === "cites").map((f) => [f.object, f.quote]), [["postulate 1", "B.\nSo; [Post. 1, I. 9]"]]);
+  assert.equal(odd.gaps.length, 2);
 }
 
 console.log("All sense tests passed.");

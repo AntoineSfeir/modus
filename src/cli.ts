@@ -507,6 +507,15 @@ async function main(): Promise<void> {
         break;
       }
 
+      case "demo": {
+        const [dir = "corpus/euclid"] = args;
+        const { loadCollection } = await import("./collection.js");
+        const { title, facts, gaps } = loadCollection(store, dir);
+        console.log(`${title}: ${facts} facts. Now run the server and the UI, or ask something.`);
+        for (const g of gaps) console.log(`  ? ${g}`);
+        break;
+      }
+
       case "seed-demo": {
         const { seedDemo } = await import("./seed.js");
         const n = seedDemo(store, new URL("..", import.meta.url));
@@ -535,6 +544,7 @@ async function main(): Promise<void> {
             "  load-constraints <constraints.json>",
             "  retract <doc> [...docs] [--reason <text>]   (stop trusting a source; lists what falls with it)",
             "  restore <doc> [...docs]",
+            "  demo [folder]                   (load Euclid's Elements, Book I, or another folder with an about.json)",
             "  concept <examples.json> <relation> [object] [--ignore <relation,...>]   (learn what examples have in common)",
             "  learn <goal> [--web] [--page <url>] [--is name=Q123]   (look up just the missing facts: Wikidata, then with --web, pages read by an LLM)",
             "  what-if [--remove <goal>] [--add <goal>] [--show <relation,...>]   (imagine a change; nothing is saved)",

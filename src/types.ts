@@ -196,3 +196,19 @@ export interface DomainConfig {
     complete?: boolean;
   }[];
 }
+
+/** How a set of knowledge introduces itself. */
+export interface About {
+  title: string;
+  intro: string;
+  /** "layers" draws what rests on what in order; otherwise things float freely. */
+  layout?: "layers";
+  examples: {
+    question: string;
+    note?: string;
+    /** Something to ask... */
+    goal?: string;
+    /** ...or a fact to imagine away. */
+    imagine?: string;
+  }[];
+}

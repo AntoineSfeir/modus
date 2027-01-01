@@ -2,6 +2,7 @@
  * The HTTP layer over the store and the reasoner, for the web app.
  *
  *   GET  /api/graph          nodes + links derived from stored facts
+ *   GET  /api/about          what this knowledge is, and questions to try
  *   GET  /api/rules          active rules
  *   GET  /api/lineage        every rule and how it came to be
  *   GET  /api/vocab          names and relations to suggest
@@ -94,7 +95,10 @@ async function body<T>(req: IncomingMessage, shape: z.ZodType<T>): Promise<T> {
 
 function buildGraph(store: Store) {
   const degree = new Map<string, number>();
+  const statements = new Map<string, string>();
   const links = store.allFacts().map((f) => {
+    // The passage that says what a thing is also describes it.
+    if (f.relation === "type" && f.evidenceQuote) statements.set(f.subject, f.evidenceQuote);
     degree.set(f.subject, (degree.get(f.subject) ?? 0) + 1);
     degree.set(f.object, (degree.get(f.object) ?? 0) + 1);
     return {
@@ -111,7 +115,10 @@ function buildGraph(store: Store) {
       validTo: f.validTo,
     };
   });
-  return { nodes: [...degree.entries()].map(([id, d]) => ({ id, degree: d })), links };
+  const also = new Map<string, string[]>();
+  for (const [alias, name] of store.aliases()) also.set(name, [...(also.get(name) ?? []), alias]);
+  const nodes = [...degree.entries()].map(([id, d]) => ({ id, degree: d, also: also.get(id) ?? [], statement: statements.get(id) ?? null }));
+  return { nodes, links };
 }
 
 export interface ApiOptions {
@@ -126,6 +133,7 @@ export function createApi(store: Store, { canRead, outside = {} }: ApiOptions): 
 
   const routes: Record<string, (req: IncomingMessage, res: ServerResponse, url: URL) => void | Promise<void>> = {
     "GET /api/graph": (_, res) => json(res, 200, buildGraph(store)),
+    "GET /api/about": (_, res) => json(res, 200, { about: store.about() }),
     "GET /api/rules": (_, res) => json(res, 200, { rules: store.activeRules() }),
     "GET /api/lineage": (_, res) => json(res, 200, { rules: store.allRules(), events: store.lineage() }),
     "GET /api/sources": (_, res) => json(res, 200, { sources: store.sources() }),
@@ -134,7 +142,7 @@ export function createApi(store: Store, { canRead, outside = {} }: ApiOptions): 
       const facts = store.allFacts();
       const relations = new Set([...facts.map((f) => f.relation), ...store.activeRules().map((r) => r.head.relation)]);
       json(res, 200, {
-        entities: [...new Set(facts.flatMap((f) => [f.subject, f.object]))].sort(),
+        entities: [...new Set([...facts.flatMap((f) => [f.subject, f.object]), ...store.aliases().map(([alias]) => alias)])].sort(),
         relations: [...relations].sort(),
         lookups: Object.keys(worldRelations()).filter((r) => !relations.has(r)).sort(),
         docs: [...new Set(facts.map((f) => f.sourceDoc).filter(Boolean))],

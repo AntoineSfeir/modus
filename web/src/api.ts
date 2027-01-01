@@ -1,6 +1,7 @@
 import type {
   Answer,
   Change,
+  Collection,
   GraphPayload,
   Impact,
   LearnLine,
@@ -24,6 +25,10 @@ export function fetchGraph(): Promise<GraphPayload> {
 
 export function fetchRules(): Promise<{ rules: Rule[] }> {
   return get<{ rules: Rule[] }>("/api/rules");
+}
+
+export function fetchAbout(): Promise<{ about: Collection | null }> {
+  return get("/api/about");
 }
 
 export interface Vocab {

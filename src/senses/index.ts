@@ -3,6 +3,7 @@
 import { readFileSync } from "node:fs";
 import { extname } from "node:path";
 import type { Store } from "../db.js";
+import { senseElements } from "./elements.js";
 import { senseIfc, type Sensed } from "./ifc.js";
 import { senseCsv, senseMarkdown } from "./table.js";
 
@@ -14,6 +15,7 @@ interface Sense {
 
 const SENSES: Record<string, Sense> = {
   ".ifc": { name: "ifc", encoding: "latin1", read: senseIfc },
+  ".elements": { name: "citations", encoding: "utf8", read: senseElements },
   ".csv": { name: "table", encoding: "utf8", read: senseCsv },
   ".md": { name: "table", encoding: "utf8", read: senseMarkdown },
 };

@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { fetchCheck, fetchGraph, fetchVocab } from "./api";
+import { fetchAbout, fetchCheck, fetchGraph, fetchVocab } from "./api";
 import { collectHighlight, type ProofHighlight } from "./proof";
 import { applyTheme, storedTheme, THEMES } from "./theme";
-import type { Answer, Change, DocFocus, GraphPayload } from "./types";
+import { Things } from "./things";
+import type { Answer, Atom, Change, Collection, DocFocus, GraphPayload } from "./types";
 import AskPanel from "./components/AskPanel";
 import CheckPanel from "./components/CheckPanel";
 import EntityPanel from "./components/EntityPanel";
@@ -69,10 +70,12 @@ function ThemePicker({
 }
 
 function Welcome({
+  about,
   docs,
   onBrowse,
   onDismiss,
 }: {
+  about: Collection | null;
   docs: string[];
   onBrowse: (path: string) => void;
   onDismiss: () => void;
@@ -108,7 +111,7 @@ function Welcome({
             </li>
           </ol>
           <p className="text-dim">
-            this demo was read from fictional music-press articles:
+            {about ? <><span className="text-fg">{about.title}.</span> {about.intro}</> : "what’s loaded now was read from:"}
           </p>
           <div className="flex flex-wrap gap-1.5">
             {docs.map((d) => (
@@ -151,6 +154,15 @@ export default function App() {
   const [checkIncomplete, setCheckIncomplete] = useState(false);
   // Goes up whenever facts are learned, undone, or restored.
   const [revision, setRevision] = useState(0);
+  const [about, setAbout] = useState<Collection | null>(null);
+  const [fallen, setFallen] = useState<Set<string>>(new Set());
+  const things = useMemo(() => new Map(graph?.nodes.map((n) => [n.id, n])), [graph]);
+  useEffect(() => {
+    fetchAbout()
+      .then((a) => setAbout(a.about))
+      .catch(() => setAbout(null));
+  }, []);
+  const imagine = (remove: Atom) => setRightPane({ kind: "impact", change: { remove } });
   const changed = () => setRevision((r) => r + 1);
 
   useEffect(() => {
@@ -229,6 +241,7 @@ export default function App() {
   const docFocus = rightPane?.kind === "source" ? rightPane.focus : null;
 
   return (
+    <Things.Provider value={things}>
     <div className="flex h-full flex-col">
       <header className="relative flex h-10 items-center gap-3 border-b border-hair bg-raised px-4">
         <div className="flex items-baseline gap-2">
@@ -334,6 +347,11 @@ export default function App() {
               onAnswers={setAnswers}
               revision={revision}
               onChanged={changed}
+              examples={about?.examples ?? []}
+              onImagine={(text) => {
+                const [subject = "", relation = "", object = ""] = text.split(" ");
+                imagine({ subject: subject.replaceAll("_", " "), relation, object: object.replaceAll("_", " ") });
+              }}
               onSelect={(a) => {
                 setSelected(a);
                 setRightPane((p) => (p?.kind === "source" ? null : p));
@@ -355,7 +373,7 @@ export default function App() {
                 node={selected.proof}
                 onOpenSource={(focus) => setRightPane({ kind: "source", focus })}
                 activeSource={docFocus}
-                onImagine={(remove) => setRightPane({ kind: "impact", change: { remove } })}
+                onImagine={imagine}
               />
             </div>
           )}
@@ -382,8 +400,8 @@ export default function App() {
               <div className="max-w-sm rounded-xl border border-hair bg-surface p-5 text-center font-sans text-xs leading-relaxed text-muted shadow-lift">
                 the graph is empty
                 <br />
-                <span className="text-dim">seed it:</span>{" "}
-                <span className="text-fg">npx tsx src/cli.ts seed-demo</span>
+                <span className="text-dim">load something:</span>{" "}
+                <span className="text-fg">npx tsx src/cli.ts demo</span>
               </div>
             </div>
           )}
@@ -394,6 +412,8 @@ export default function App() {
               width={canvasSize.w}
               height={canvasSize.h}
               theme={theme}
+              fallen={fallen}
+              layout={about?.layout}
               onNodeClick={(id) => setRightPane({ kind: "entity", id })}
               onLinkClick={(link) =>
                 link.sourceDoc !== null && link.spanStart !== null && link.spanEnd !== null
@@ -419,6 +439,7 @@ export default function App() {
           )}
           {!welcomed && graph && graph.nodes.length > 0 && (
             <Welcome
+              about={about}
               docs={docs}
               onBrowse={(path) => {
                 dismissWelcome();
@@ -447,6 +468,7 @@ export default function App() {
               graph={graph}
               onOpenSource={(focus) => setRightPane({ kind: "source", focus })}
               onNavigate={(id) => setRightPane({ kind: "entity", id })}
+              onImagine={imagine}
               onClose={() => setRightPane(null)}
             />
           </aside>
@@ -465,6 +487,7 @@ export default function App() {
           <aside className="slide-in w-[28rem] shrink-0 overflow-hidden rounded-xl border border-hair shadow-float">
             <ImpactPanel
               change={rightPane.change}
+              onFallen={setFallen}
               onChanged={() => {
                 changed();
                 setRightPane({ kind: "sources" });
@@ -483,5 +506,6 @@ export default function App() {
         )}
       </div>
     </div>
+    </Things.Provider>
   );
 }

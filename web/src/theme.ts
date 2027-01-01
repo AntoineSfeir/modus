@@ -66,6 +66,7 @@ export interface ThemeColorSet {
   muted: string;
   dim: string;
   proof: string;
+  danger: string;
   select: string;
   focus: string;
 }
@@ -83,6 +84,7 @@ export function themeColors(): ThemeColorSet {
     muted: read("--color-muted"),
     dim: read("--color-dim"),
     proof: read("--color-proof"),
+    danger: read("--color-danger"),
     select: read("--color-select"),
     focus: read("--color-focus"),
   };

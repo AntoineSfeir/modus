@@ -94,15 +94,15 @@ npm test          # offline smoke test, no API needed
 ### The UI
 
 ```bash
-npx tsx src/cli.ts seed-demo    # demo facts with verified source spans
-npx tsx src/cli.ts load-evals corpus/sample/evals.json
-npx tsx src/cli.ts evolve       # discover the inference rules from scratch
-npx tsx src/cli.ts load-rules corpus/sample/event-rules.json
-npx tsx src/cli.ts load-constraints corpus/sample/constraints.json
-npx tsx src/cli.ts load-rules corpus/world/world.rules   # so lookups can chain
+export MODUS_DB=euclid.db       # a new database, so nothing gets mixed
+npx tsx src/cli.ts demo         # Euclid's Elements, Book I
 npm run server                  # API on :4321
-npm run ui                      # Vite dev server on :5173
+npm run ui                      # in another terminal: http://localhost:5173
 ```
+
+The demo is [Euclid's proofs](corpus/euclid/README.md), from the axioms to the
+Pythagorean theorem. Ask what would happen if the parallel postulate were false
+and watch which 19 theorems fall.
 
 When a question has no proof, the app shows what it would ask and offers to look
 it up, in Wikidata for free, or by reading web pages with Claude (this needs
@@ -112,7 +112,7 @@ weren't true?** under any fact shows which conclusions rest on it, and
 **sources** lists everything facts came from, where you can stop using one and
 restore it later. The server answers only to this app on your own computer.
 
-Open http://localhost:5173 — a force-directed graph of the knowledge base, an
+The app is a graph of the knowledge base, an
 ask panel, and a proof-tree inspector. Select an answer and the proof's entities
 and edges light up in the graph; click any cited quote and the source document
 opens with the exact passage highlighted. Click any entity for everything the
@@ -122,7 +122,7 @@ control replays a question at a past date — only facts valid on that day may
 enter a proof. The header's consistency chip sweeps every functional constraint
 against the full deductive closure and opens the contradiction report, each
 conflict carrying the complete proof of both sides. Entity names use underscores
-in queries (`velvet_antenna based_in ?city`); relations keep theirs.
+in expert mode (`pythagorean_theorem rests_on parallel_postulate`); relations keep theirs.
 
 ![The entity inspector: every fact touching an entity, with its evidence](docs/screenshot-entity.png)
 
@@ -172,6 +172,7 @@ Every line is a claim, every leaf is a quote you can check.
 | `baseline closed\|open --out <answers.json>` | Ask an LLM the same questions, from memory or with the documents |
 | `compare [answers.json ...] [--split test]` | Score modus and baselines side by side |
 | `lineage` | Every rule's history: proposed → validated → activated (or rejected, with scores) |
+| `demo [folder]` | Load Euclid, or another folder with an `about.json`, into an empty database |
 | `seed-demo` | Offline demo facts with verified source spans |
 | `stats` | Fact/rule counts |
 

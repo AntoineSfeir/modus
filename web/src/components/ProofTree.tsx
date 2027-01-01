@@ -1,4 +1,5 @@
 import type { Atom, DocFocus, ProofNode } from "../types";
+import { About, useSay } from "../things";
 import Evidence from "./Evidence";
 
 interface Props {
@@ -15,7 +16,7 @@ interface Props {
  * fact leaves carry their evidence quote and open the source at the exact span.
  */
 export default function ProofTree({ node, depth = 0, onOpenSource, activeSource, onImagine }: Props) {
-  const goal = `${node.goal.subject} ${node.goal.relation} ${node.goal.object}`;
+  const goal = useSay()(node.goal);
   const conf = node.confidence.toFixed(2);
 
   if (node.fact) {
@@ -38,6 +39,7 @@ export default function ProofTree({ node, depth = 0, onOpenSource, activeSource,
                 </span>
               )}
             </div>
+            {f.relation !== "type" && <About name={f.object} className="mt-0.5" />}
             <Evidence
               path={f.sourceDoc}
               quote={f.evidenceQuote}

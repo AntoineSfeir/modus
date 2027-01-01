@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ask, fetchVocab, type Vocab } from "../api";
-import type { Answer, MissingPremises } from "../types";
+import { About, useSay } from "../things";
+import type { Answer, Example, MissingPremises } from "../types";
 import LookupPanel from "./LookupPanel";
 
 interface Props {
@@ -12,56 +13,10 @@ interface Props {
   revision: number;
   /** Something new was stored. */
   onChanged: () => void;
+  examples: Example[];
+  /** Imagine a fact away: "subject relation object". */
+  onImagine: (fact: string) => void;
 }
-
-interface Example {
-  question: string;
-  goal: string;
-  note?: string;
-}
-
-const EXAMPLES: Example[] = [
-  {
-    question: "Where is Velvet Antenna based?",
-    goal: "velvet_antenna based_in ?city",
-    note: "needs 3 chained facts",
-  },
-  {
-    question: "Which cities has Ramona Quave performed in?",
-    goal: "ramona_quave performed_in ?city",
-    note: "she never performed directly — her band did",
-  },
-  {
-    question: "Who is signed to Meridian Audio Group?",
-    goal: "?artist signed_to meridian_audio_group",
-    note: "follows an acquisition",
-  },
-  {
-    question: "Where has Hollow Palms performed?",
-    goal: "hollow_palms performed_in ?city",
-    note: "proved through a concert event",
-  },
-  {
-    question: "Where is Ramona Quave based?",
-    goal: "ramona_quave based_in ?city",
-    note: "unprovable — watch it name the missing evidence",
-  },
-  {
-    question: "Who manages Velvet Antenna?",
-    goal: "?who manages velvet_antenna",
-    note: "nothing supports an answer, so it says so",
-  },
-  {
-    question: "Where was Radiohead formed?",
-    goal: "radiohead formed_in ?where",
-    note: "not in the sources — it can offer to look it up",
-  },
-  {
-    question: "What year was Genesis formed?",
-    goal: "genesis formed_in_year ?year",
-    note: "it will ask which Genesis you mean",
-  },
-];
 
 function toTerm(value: string, variable: string): string {
   const name = value.trim().replace(/\s+/g, "_");
@@ -72,7 +27,8 @@ function pretty(term: string): string {
   return term.replaceAll("_", " ");
 }
 
-export default function AskPanel({ onAnswers, onSelect, answers, selected, revision, onChanged }: Props) {
+export default function AskPanel({ onAnswers, onSelect, answers, selected, revision, onChanged, examples, onImagine }: Props) {
+  const say = useSay();
   const [vocab, setVocab] = useState<Vocab | null>(null);
   const [mode, setMode] = useState<"guided" | "expert">("guided");
   const [examplesOpen, setExamplesOpen] = useState(true);
@@ -83,7 +39,7 @@ export default function AskPanel({ onAnswers, onSelect, answers, selected, revis
   const [obj, setObj] = useState<string>("");
 
   // Expert state
-  const [goal, setGoal] = useState(EXAMPLES[0]?.goal ?? "");
+  const [goal, setGoal] = useState("");
 
   const [busy, setBusy] = useState(false);
   const [asked, setAsked] = useState(false);
@@ -236,7 +192,7 @@ export default function AskPanel({ onAnswers, onSelect, answers, selected, revis
                 list="modus-relations"
                 value={rel}
                 onChange={(e) => setRel(e.target.value)}
-                placeholder="relation, like based in"
+                placeholder="relationship"
                 aria-label="Relation"
                 className={`${selectCls} text-select`}
               />
@@ -305,7 +261,7 @@ export default function AskPanel({ onAnswers, onSelect, answers, selected, revis
       </div>
 
       {/* Example questions (collapse after the first ask to give answers room) */}
-      <div className="border-b border-hair px-3 py-2.5">
+      {examples.length > 0 && <div className="border-b border-hair px-3 py-2.5">
         <button
           onClick={() => setExamplesOpen((o) => !o)}
           className="flex w-full items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-dim transition-colors hover:text-muted"
@@ -319,18 +275,21 @@ export default function AskPanel({ onAnswers, onSelect, answers, selected, revis
           try one
           {!examplesOpen && (
             <span className="font-sans font-normal normal-case tracking-normal">
-              · {EXAMPLES.length} example questions
+              · {examples.length} example questions
             </span>
           )}
         </button>
         {examplesOpen && (
           <div className="mt-1.5 space-y-1">
-            {EXAMPLES.map((ex) => (
+            {examples.map((ex) => (
               <button
-                key={ex.goal}
+                key={ex.question}
                 onClick={() => {
-                  setGoal(ex.goal);
-                  void run(ex.goal, ex.question);
+                  if (ex.imagine) onImagine(ex.imagine);
+                  if (ex.goal) {
+                    setGoal(ex.goal);
+                    void run(ex.goal, ex.question);
+                  }
                 }}
                 className="block w-full rounded-lg border border-transparent px-2 py-1 text-left transition-colors hover:border-hair hover:bg-raised/60"
               >
@@ -342,7 +301,7 @@ export default function AskPanel({ onAnswers, onSelect, answers, selected, revis
             ))}
           </div>
         )}
-      </div>
+      </div>}
 
       <div className="min-h-[108px] flex-1 overflow-y-auto p-3">
         {!asked && !busy && (
@@ -409,7 +368,7 @@ export default function AskPanel({ onAnswers, onSelect, answers, selected, revis
           const label =
             parts.length > 0
               ? parts.join(", ")
-              : `${pretty(a.proof.goal.subject)} ${pretty(a.proof.goal.relation)} ${pretty(a.proof.goal.object)}`;
+              : say(a.proof.goal);
           const isSel = a === selected;
           const conf = a.confidence;
           return (
@@ -425,7 +384,7 @@ export default function AskPanel({ onAnswers, onSelect, answers, selected, revis
             >
               <div className="flex items-baseline justify-between gap-2">
                 <span
-                  className={`truncate text-[13px] font-medium ${
+                  className={`min-w-0 break-words text-[13px] font-medium ${
                     isSel ? "text-fg" : "text-muted"
                   }`}
                 >
@@ -456,6 +415,9 @@ export default function AskPanel({ onAnswers, onSelect, answers, selected, revis
                   </span>
                 </span>
               </div>
+              {parts.map((p) => (
+                <About key={p} name={p} className="mt-0.5 line-clamp-2" />
+              ))}
               <div className="mt-2 h-1 overflow-hidden rounded-full bg-line">
                 <div
                   className="meter-fill h-full rounded-full transition-[width]"

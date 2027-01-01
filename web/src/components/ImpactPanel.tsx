@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { fetchWhatIf, retract } from "../api";
 import type { Change, Impact } from "../types";
+import { About, sayFact } from "../things";
 import { sourceName } from "./Evidence";
 
 interface Props {
@@ -8,12 +9,14 @@ interface Props {
   /** Something was really changed. */
   onChanged: () => void;
   onClose: () => void;
+  /** What would fall, once it's been worked out. */
+  onFallen: (names: Set<string>) => void;
 }
 
 const pretty = (s: string) => s.replaceAll("_", " ");
 
 /** What would fall if a fact weren't true, or a source were undone. */
-export default function ImpactPanel({ change, onChanged, onClose }: Props) {
+export default function ImpactPanel({ change, onChanged, onClose, onFallen }: Props) {
   const [impact, setImpact] = useState<Impact | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -24,11 +27,17 @@ export default function ImpactPanel({ change, onChanged, onClose }: Props) {
     setImpact(null);
     setError(null);
     fetchWhatIf(change)
-      .then((i) => !gone && setImpact(i))
+      .then((i) => {
+        if (gone) return;
+        setImpact(i);
+        onFallen(new Set(i.lost.map((c) => c.subject)));
+      })
       .catch((e: unknown) => !gone && setError(e instanceof Error ? e.message : String(e)));
     return () => {
       gone = true;
+      onFallen(new Set());
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [change]);
 
   async function undo() {
@@ -50,7 +59,8 @@ export default function ImpactPanel({ change, onChanged, onClose }: Props) {
     <li key={`${mark}${c.subject}|${c.relation}|${c.object}`} className="flex gap-2 text-[12px] leading-snug">
       <span className={cls}>{mark}</span>
       <span className="text-fg">
-        {c.subject} <span className="text-select">{pretty(c.relation)}</span> {c.object}
+        {c.subject} <span className="text-select">{pretty(c.relation)}</span> {c.object !== "yes" && c.object}
+        <About name={c.subject} className="line-clamp-1" />
         {tail && <span className="ml-1.5 tabular-nums text-dim">{tail}</span>}
       </span>
     </li>
@@ -67,7 +77,14 @@ export default function ImpactPanel({ change, onChanged, onClose }: Props) {
       <div className="min-h-0 flex-1 overflow-y-auto p-4 font-sans">
         <div className="text-[13px] leading-snug text-fg">
           {removed ? (
-            <>suppose it weren’t true that <b>{removed.subject} {pretty(removed.relation)} {removed.object}</b></>
+            <>
+              {removed.object === "yes" ? (
+                <>suppose <b>{removed.subject}</b> weren’t {pretty(removed.relation)}</>
+              ) : (
+                <>suppose it weren’t true that <b>{sayFact(removed)}</b></>
+              )}
+              <About name={removed.subject} className="mt-1" />
+            </>
           ) : (
             <>suppose <b className="break-words">{sourceName(source!)}</b> couldn’t be trusted</>
           )}

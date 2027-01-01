@@ -1,4 +1,5 @@
-import type { DocFocus, GraphLink, GraphPayload } from "../types";
+import type { Atom, DocFocus, GraphLink, GraphPayload } from "../types";
+import { About, sayFact } from "../things";
 import Evidence from "./Evidence";
 
 interface Props {
@@ -7,6 +8,8 @@ interface Props {
   onOpenSource: (focus: DocFocus) => void;
   onNavigate: (entity: string) => void;
   onClose: () => void;
+  /** Ask what would change if a fact weren't true. */
+  onImagine: (fact: Atom) => void;
 }
 
 function pretty(term: string): string {
@@ -18,11 +21,13 @@ function FactRow({
   direction,
   onOpenSource,
   onNavigate,
+  onImagine,
 }: {
   link: GraphLink;
   direction: "out" | "in";
   onOpenSource: (focus: DocFocus) => void;
   onNavigate: (entity: string) => void;
+  onImagine: (fact: Atom) => void;
 }) {
   const other = direction === "out" ? link.target : link.source;
   return (
@@ -57,6 +62,13 @@ function FactRow({
         </span>
       </div>
       <Evidence path={link.sourceDoc} quote={link.evidenceQuote} start={link.spanStart} end={link.spanEnd} onOpenSource={onOpenSource} />
+      <button
+        onClick={() => onImagine({ subject: link.source, relation: link.relation, object: link.target })}
+        aria-label={`What if it weren't true that ${sayFact({ subject: link.source, relation: link.relation, object: link.target })}?`}
+        className="mt-1 text-[10.5px] text-dim underline-offset-2 transition-colors hover:text-fg hover:underline"
+      >
+        what if this weren’t true?
+      </button>
     </div>
   );
 }
@@ -66,7 +78,7 @@ function FactRow({
  * it, with its evidence one click away. Entity names inside rows navigate,
  * so the panel doubles as a browser for walking the graph fact by fact.
  */
-export default function EntityPanel({ entity, graph, onOpenSource, onNavigate, onClose }: Props) {
+export default function EntityPanel({ entity, graph, onOpenSource, onNavigate, onClose, onImagine }: Props) {
   const out = graph.links.filter((l) => l.source === entity);
   const inc = graph.links.filter((l) => l.target === entity);
   const isEvent = entity.startsWith("show:") || entity.startsWith("event:");
@@ -93,6 +105,7 @@ export default function EntityPanel({ entity, graph, onOpenSource, onNavigate, o
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto">
+        <About name={entity} className="border-b border-hair px-4 py-2.5 text-[12.5px]" />
         {out.length > 0 && (
           <div>
             <div className="border-b border-hair bg-raised/40 px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-dim">
@@ -105,6 +118,7 @@ export default function EntityPanel({ entity, graph, onOpenSource, onNavigate, o
                 direction="out"
                 onOpenSource={onOpenSource}
                 onNavigate={onNavigate}
+                onImagine={onImagine}
               />
             ))}
           </div>
@@ -121,6 +135,7 @@ export default function EntityPanel({ entity, graph, onOpenSource, onNavigate, o
                 direction="in"
                 onOpenSource={onOpenSource}
                 onNavigate={onNavigate}
+                onImagine={onImagine}
               />
             ))}
           </div>

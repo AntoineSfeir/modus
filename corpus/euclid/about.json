@@ -1,0 +1,23 @@
+{
+  "title": "Euclid's Elements, Book I",
+  "intro": "48 theorems from about 300 BC, ending with the Pythagorean theorem. Euclid cites what each step relies on, and modus follows those citations down to the axioms.",
+  "layout": "layers",
+  "sources": ["book-1.elements"],
+  "rules": ["logic.rules"],
+  "names": {
+    "pythagorean theorem": "proposition 47",
+    "parallel postulate": "postulate 5",
+    "angles of a triangle": "proposition 32",
+    "side angle side": "proposition 4",
+    "bridge of asses": "proposition 5",
+    "triangle inequality": "proposition 20"
+  },
+  "examples": [
+    { "question": "What if the parallel postulate were false?", "imagine": "postulate_5 accepted yes", "note": "watch which theorems fall" },
+    { "question": "Why does Pythagoras need the parallel postulate?", "goal": "pythagorean_theorem rests_on parallel_postulate", "note": "follow the chain" },
+    { "question": "Which theorems don’t need it?", "goal": "?theorem does_not_need parallel_postulate", "note": "these hold in hyperbolic space too" },
+    { "question": "What does Pythagoras use directly?", "goal": "pythagorean_theorem cites ?what" },
+    { "question": "How much rests on each postulate?", "goal": "?postulate theorems_resting_on_it ?count" },
+    { "question": "Where was Albert Einstein born?", "goal": "albert_einstein born_in ?where", "note": "not in Euclid, so it offers to look it up" }
+  ]
+}
