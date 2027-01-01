@@ -8,7 +8,7 @@
 
 import { distance, drawMade, isTrue, random, type Random, type Sketch, sketch } from "./figure.js";
 import { type Fact, Kernel, pointsOf, rename, type Theorem } from "./kernel.js";
-import { type Entry, saySteps, type Step } from "./language.js";
+import { type Entry, sayFact, saySteps, type Step } from "./language.js";
 import { check, EVERYWHERE, missing, Prover } from "./prove.js";
 
 type Use = Extract<Step, { do: "use" }>;
@@ -26,6 +26,8 @@ interface Option {
   sketches: Sketch[];
   score: number;
   key: string;
+  /** A new point seems to be one that was there already. */
+  lands: boolean;
 }
 
 export interface Found {
@@ -63,6 +65,8 @@ export class Discoverer {
   private applied = new WeakMap<Kernel, Use[]>();
   private deadline = 0;
   private tried = 0;
+  /** Only look at drawings where a new point lands on an old one. */
+  private landing = false;
   /** Points where two lines are supposed to meet, while showing that they can't. */
   private meetings = new Set<string>();
 
@@ -106,18 +110,31 @@ export class Discoverer {
     return null;
   }
 
+  /** Work out everything about a figure that takes no new points and no cases. */
+  consider(k: Kernel, sketches: Sketch[]): void {
+    this.prover = new Prover(this.library);
+    this.facts = this.worthTrying();
+    const done = () => k.holds({ kind: "absurd" }) !== null;
+    if (!this.prover.think(k, done)) this.useFacts(k, sketches, done);
+  }
+
+  private worthTrying(): Theorem[] {
+    return [...this.library.values()].filter((t) => t.kind === "theorem" && t.makes.length === 0 && !EVERYWHERE.includes(t.name));
+  }
+
   private look(entry: Entry, root: Kernel, budget: number, start: number): Found | null {
     this.deadline = performance.now() + budget;
     this.tried = 0;
     this.prover = new Prover(this.library);
-    this.facts = [...this.library.values()].filter((t) => t.kind === "theorem" && t.makes.length === 0 && !EVERYWHERE.includes(t.name));
+    this.facts = this.worthTrying();
     const sketches = [1, 2, 3].map(() => sketch(entry.points, entry.given, this.r)).filter((s) => s !== null);
     try {
       // Simple ideas first: fewer things to draw, then fewer cases.
       const passes: [depth: number, splits: number, more?: number][] = entry.makes.length > 0
         ? [[1, 0], [2, 0], [1, 3], [2, 3], [1, 3, 1], [2, 3, 1], [3, 0], [4, 0], [3, 3]]
-        : [[0, 1], [0, 3], [1, 1], [1, 3], [2, 1], [2, 3], [3, 1], [3, 3], [4, 3]];
+        : [[0, 1], [0, 3], [1, 1, 1], [1, 1], [1, 3], [2, 1], [2, 3], [3, 1], [3, 3], [4, 3]];
       for (const [depth, splits, more = 0] of passes) {
+        this.landing = entry.makes.length === 0 && more > 0;
         const steps = entry.makes.length > 0 ? this.make(entry, root, sketches, depth, splits, more) : this.solve(root, sketches, entry.show, depth, splits, []);
         if (steps) {
           const proof = this.shorten(entry, steps);
@@ -214,7 +231,7 @@ export class Discoverer {
     this.tick();
     const done = () => this.done(k, goals);
     if (this.prover.think(k, done)) return [...(this.applied.get(k) ?? [])];
-    const used = this.useFacts(k, done);
+    const used = this.useFacts(k, sketches, done, goals);
     if (done()) return used;
     const divide = (questions: Split[]): Step[] | null => {
       for (const split of splits > 0 ? questions : []) {
@@ -223,7 +240,7 @@ export class Discoverer {
       }
       return null;
     };
-    const where = this.undecided(k, fresh);
+    const where = this.undecided(k, fresh, sketches);
     const apart = missing(k, goals).find((g) => g.kind === "parallel");
     if (apart && !k.names.some((p) => this.meetings.has(p))) {
       const point = LETTERS.find((l) => !k.names.includes(l))!;
@@ -239,7 +256,7 @@ export class Discoverer {
         if (rest) return [...used, split, ...rest];
       }
     }
-    const size = where.length > 0 ? [] : this.unsettled(k, goals);
+    const size = where.length > 0 || (this.landing && depth > 0) ? [] : this.unsettled(k, goals);
     // With several goals, comparing sizes is a guess at which matters, so it comes last.
     const first = divide(goals.length === 1 ? [...where, ...size] : where);
     if (first) return first;
@@ -247,7 +264,7 @@ export class Discoverer {
     if (depth === 0) return last();
     const seen = new Set(skip);
     for (const o of this.options(k.names, sketches, k)) {
-      if (seen.has(o.key)) continue;
+      if (seen.has(o.key) || (this.landing && !o.lands)) continue;
       seen.add(o.key);
       const next = k.fork();
       if (!this.draw(next, [o.step])) continue;
@@ -278,12 +295,16 @@ export class Discoverer {
   }
 
   /** Where a new point might be. */
-  private undecided(k: Kernel, fresh: string[]): Split[] {
+  private undecided(k: Kernel, fresh: string[], sketches: Sketch[]): Split[] {
     const holds = (kind: "apart" | "same" | "between" | "ray", ...at: string[]) => k.holds({ kind, at }) !== null;
     const out: Split[] = [];
     for (const p of fresh) {
       const either = this.casesOf(k, ask({ by: "where", point: p }));
       if (either && !either.some((f) => k.holds(f))) return [ask({ by: "where", point: p })];
+    }
+    for (const p of sketches.length > 0 ? fresh : []) {
+      const q = k.names.find((n) => !fresh.includes(n) && sketches.every((s) => together(s, n, p)));
+      if (q && !holds("same", p, q) && !holds("apart", p, q)) return [ask({ by: "place", at: [p, q] })];
     }
     for (const { at } of k.placed("line")) {
       if (!at.some((p) => fresh.includes(p))) continue;
@@ -326,15 +347,27 @@ export class Discoverer {
   }
 
   /** Theorems that aren't tried everywhere, tried everywhere. */
-  private useFacts(k: Kernel, done: () => boolean): Use[] {
+  private useFacts(k: Kernel, sketches: Sketch[], done: () => boolean, goals: Fact[] = []): Use[] {
+    // Which of two things is bigger only matters if that's what's asked, or to rule something out.
+    const sizes = sketches.length === 0 || goals.length === 0 || goals.some((g) => g.kind === "more" || g.kind === "apart" || g.kind === "absurd");
+    const facts = sizes ? this.facts : this.facts.filter((t) => t.show.some((f) => f.kind !== "more"));
     // A figure is come back to with more to spend, so what was used on it before still counts.
     const steps = this.applied.get(k) ?? [];
     this.applied.set(k, steps);
     const used = this.prover.usedOn(k);
     for (let round = 0; round < 3; round++) {
       let added = false;
-      for (const t of this.facts) {
-        for (const to of this.matches(k, t)) {
+      // Many ways to use a theorem need the same things. Ask about each once, until something changes.
+      const answers = new Map<string, boolean>();
+      const holds = (f: Fact): boolean => {
+        const key = sayFact(f);
+        let yes = answers.get(key);
+        // What a sketch shows to be false can't follow, so there's no need to work it out.
+        if (yes === undefined) answers.set(key, (yes = sketches.every((s) => isTrue(f, s)) && k.holds(f) !== null));
+        return yes;
+      };
+      for (const t of facts) {
+        for (const to of this.matches(k, t, holds)) {
           const points = t.points.map((p) => to.get(p)!);
           const key = `${t.name} ${points.join("")}`;
           if (used.has(key)) continue;
@@ -342,6 +375,7 @@ export class Discoverer {
           if (result !== "no") used.add(key);
           if (result !== "new") continue;
           added = true;
+          answers.clear();
           steps.push(use(t.name, points, []));
         }
       }
@@ -351,8 +385,24 @@ export class Discoverer {
   }
 
   /** Ways to match a theorem's points to a figure's, going by its triangles and lines. */
-  private matches(k: Kernel, t: Theorem): Map<string, string>[] {
+  private matches(k: Kernel, t: Theorem, holds: (f: Fact) => boolean): Map<string, string>[] {
     let all: Map<string, string>[] = [new Map()];
+    const left = new Set(t.given);
+    /** Drop a match as soon as something it needs isn't so. */
+    const check = () => {
+      for (const g of [...left]) {
+        const points = pointsOf(g);
+        if (!points.every((p) => all[0]?.has(p))) continue;
+        left.delete(g);
+        const seen = new Map<string, boolean>();
+        all = all.filter((m) => {
+          const key = points.map((p) => m.get(p)!).join("");
+          let yes = seen.get(key);
+          if (yes === undefined) seen.set(key, (yes = holds(rename(g, (p) => m.get(p)!))));
+          return yes;
+        });
+      }
+    };
     for (const g of t.given) {
       if (g.kind !== "triangle" && g.kind !== "between" && g.kind !== "parallel") continue;
       const ways = k.placed(g.kind).flatMap(({ at: [a, b, c, d] }) => (g.kind === "parallel" ? [[a, b, c, d], [b, a, c, d], [a, b, d, c], [b, a, d, c], [c, d, a, b], [d, c, a, b], [c, d, b, a], [d, c, b, a]] : g.kind === "between" ? [[a, b, c], [c, b, a]] : [[a, b, c], [a, c, b], [b, a, c], [b, c, a], [c, a, b], [c, b, a]]) as string[][]);
@@ -364,6 +414,7 @@ export class Discoverer {
         }
         return [next];
       }));
+      check();
     }
     return all.filter((m) => t.points.every((p) => m.has(p)));
   }
@@ -378,15 +429,26 @@ export class Discoverer {
         const drawn = sketches.map((s) => this.extend(s, step));
         if (drawn.some((d) => d === null)) continue;
         const next = drawn as Sketch[];
-        // In the same place as something already there?
-        if (next.some((s) => step.makes.every((m) => points.some((p) => distance(s.get(p)!, s.get(m)!) < 1e-6)))) continue;
+        // In the same place as something already there? That's no use for making something
+        // new, but for proving, showing that they're one point can be the whole idea.
+        // It says more when it's the point that was wanted than when it's one that came along.
+        const landed = k ? step.makes.map((m) => points.some((p) => next.every((s) => together(s, p, m)))) : [];
+        let lands = landed[0] ? 2 : landed.includes(true) ? 1 : 0;
+        if (k && lands) {
+          // It isn't an idea if it's there by definition.
+          const there = k.fork();
+          if (!this.draw(there, [step])) continue;
+          while (there.consequences());
+          if (step.makes.some((m) => points.some((p) => there.holds({ kind: "same", at: [p, m] })))) lands = 0;
+        }
+        if (!lands && next.some((s) => step.makes.every((m) => points.some((p) => together(s, p, m))))) continue;
         // What has been proved says more than what it was proved from.
-        const score = useful * 0.5 + coincidences(next[0], points, step.makes.at(-1)!) + (t.kind === "theorem" ? 0.1 : 0);
+        const score = useful * 0.5 + coincidences(next[0], points, step.makes.at(-1)!) + (t.kind === "theorem" ? 0.1 : 0) + lands * 20;
         const key = `${t.name}(${pick.join("")})`;
         // Two ways to draw the same points are one idea.
-        const where = sketches.length > 1 ? next.map((s) => step.makes.map((p) => s.get(p)!.map((x) => x.toFixed(5)).join()).join(" ")).join(";") : key;
+        const where = sketches.length > 1 && !lands ? next.map((s) => step.makes.map((p) => s.get(p)!.map((x) => x.toFixed(5)).join()).join(" ")).join(";") : key;
         const old = out.get(where);
-        if (!old || old.score < score) out.set(where, { step, sketches: next, score, key });
+        if (!old || old.score < score) out.set(where, { step, sketches: next, score, key, lands: lands > 0 });
       }
     }
     // Take turns between kinds of move, so that one kind doesn't crowd out the rest.
@@ -406,6 +468,8 @@ export class Discoverer {
     return new Map([...s, ...step.makes.map((p, i) => [p, made[i]!] as const)]);
   }
 }
+
+const together = (s: Sketch, a: string, b: string) => distance(s.get(a)!, s.get(b)!) < 1e-6;
 
 /** How many lengths to a new point match ones already there. Coincidences are where theorems come from. */
 function coincidences(s: Sketch | undefined, points: string[], made: string): number {

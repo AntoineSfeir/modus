@@ -126,6 +126,11 @@ export class Kernel {
   private simple = new Map<string, string>();
   /** Equations that came to nothing new, and so never will. */
   private settled = new Set<string>();
+  /** What's known to be more than nothing, until something new is known. */
+  private sizes: { id: number; rest: Sum; used: Sum<number> }[] | null = null;
+  /** Values that fit everything known, each of which has shown that something doesn't follow. */
+  private examples: Map<string, number>[] = [];
+  private fine = false;
 
   /** The log is shared with offshoots, so that reasons can be followed. */
   private constructor(readonly log: Known[], points: Iterable<string>) {
@@ -163,6 +168,7 @@ export class Kernel {
       this.simple.clear();
     }
     this.facts.set(key, id);
+    if (fact.kind === "equal" || fact.kind === "more" || fact.kind === "apart" || fact.kind === "triangle") [this.sizes, this.examples, this.fine] = [null, [], false];
     this.log.push({ fact, rule, from, ...(on ? { on } : {}) });
     return true;
   }
@@ -188,6 +194,29 @@ export class Kernel {
     if (extra) equations.add(extra, -1);
     const goal = target ? equations.reduce(target) : null;
     if (goal && goal.rest.size === 0) return null; // it is nothing
+    if (!extra) {
+      if (!goal && this.fine) return null;
+      if (goal && this.examples.some((values) => [...goal.rest].reduce((t, [k, v]) => t + (Number(v.n) / Number(v.d)) * (values.get(k) ?? 0), 0) < -1e-7)) return null;
+    }
+    const list = extra ? this.positives(equations) : (this.sizes ??= this.positives(equations));
+    const weights = combine(list.map((p) => p.rest), goal?.rest ?? null, extra || !goal ? undefined : (values) => {
+      // Something left out of the values could be anything, so it can't be used for that.
+      if (list.every((p) => [...p.rest].reduce((t, [k, v]) => t + (Number(v.n) / Number(v.d)) * (values.get(k) ?? 0), 0) > -1e-9)) this.examples.push(values);
+    });
+    if (!weights) {
+      if (!extra && !goal) this.fine = true;
+      return null;
+    }
+    const ids = new Set<number>(goal?.used.keys());
+    for (const i of weights.keys()) {
+      ids.add(list[i]!.id);
+      for (const id of list[i]!.used.keys()) ids.add(id);
+    }
+    ids.delete(-1);
+    return [...ids];
+  }
+
+  private positives(equations: Equations): { id: number; rest: Sum; used: Sum<number> }[] {
     const all = new Map<string, { id: number; rest: Sum; used: Sum<number> }>();
     const more = (sum: Sum, id: number) => {
       const r = equations.reduce(sum);
@@ -204,16 +233,7 @@ export class Kernel {
         for (const q of [angle(a, b, c), angle(b, a, c), angle(a, c, b), area(a, b, c)]) one(q, id);
       }
     }
-    const list = [...all.values()];
-    const weights = combine(list.map((p) => p.rest), goal?.rest ?? null);
-    if (!weights) return null;
-    const ids = new Set<number>(goal?.used.keys());
-    for (const i of weights.keys()) {
-      ids.add(list[i]!.id);
-      for (const id of list[i]!.used.keys()) ids.add(id);
-    }
-    ids.delete(-1);
-    return [...ids];
+    return [...all.values()];
   }
 
   /** What a fact follows from, by arithmetic and definition alone; null if it doesn't. */
@@ -276,6 +296,7 @@ export class Kernel {
     k.facts = new Map(this.facts);
     k.equations = this.equations.copy();
     k.settled = new Set(this.settled);
+    [k.sizes, k.examples, k.fine] = [this.sizes, [...this.examples], this.fine];
     return k;
   }
 

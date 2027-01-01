@@ -13,8 +13,11 @@
  */
 
 import "./env.js";
-import { readFileSync, writeFileSync } from "node:fs";
-import { basename } from "node:path";
+import { execFile } from "node:child_process";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { basename, join } from "node:path";
+import { parseArgs, promisify } from "node:util";
 import { Store } from "./db.js";
 import { Chainer, renderProof } from "./reason/chainer.js";
 import { extractDocument, loadSchema, storeTriples, TripleFileSchema } from "./extract.js";
@@ -531,6 +534,55 @@ async function main(): Promise<void> {
         break;
       }
 
+      case "practise": {
+        const { values, positionals } = parseArgs({ args, allowPositionals: true, options: { rounds: { type: "string", default: "4" }, seconds: { type: "string", default: "60" }, copies: { type: "string", default: "8" }, keep: { type: "string", default: "8" }, job: { type: "string" } } });
+        const { readProofs, sayEntry, sayFact } = await import("./proof/language.js");
+        const { gather, practise, shape, useful } = await import("./proof/practise.js");
+        if (values.job) {
+          // One copy, started by the one below.
+          const job = JSON.parse(readFileSync(values.job, "utf8")) as { library: string; hunches: string; tried: string[]; seed: number; ms: number };
+          const s = practise(readProofs(job.library), job.seed, job.ms, readProofs(job.hunches), job.tried);
+          const say = (ideas: typeof s.proved) => ({ text: ideas.map((i, n) => sayEntry({ ...i.entry, name: `idea ${n + 1}`, says: "-" })).join("\n"), seen: ideas.map((i) => i.seen) });
+          writeFileSync(`${values.job}.out`, JSON.stringify({ figures: s.figures, proved: say(s.proved), hunches: say(s.hunches) }));
+          break;
+        }
+        const out = positionals[0];
+        if (!out) throw new Error("usage: modus practise <out.proofs> [file.proofs ...] [--rounds 4] [--seconds 60] [--copies 8] [--keep 8]");
+        const from = positionals.length > 1 ? positionals.slice(1) : ["corpus/euclid/found.proofs", "corpus/euclid/more.proofs"];
+        const library = from.flatMap((f) => readProofs(readFileSync(f, "utf8")));
+        const found: typeof library = [];
+        let hunches: ReturnType<typeof gather>["hunches"] = [];
+        const tried = new Set<string>();
+        const dir = mkdtempSync(join(tmpdir(), "modus-"));
+        const say = (e: (typeof library)[number]) => `${e.given.map(sayFact).join(", ")} → ${e.show.map(sayFact).join(", ")}`;
+        for (let round = 0; round < Number(values.rounds); round++) {
+          const copies = Number(values.copies);
+          const sessions = await Promise.all(Array.from({ length: copies }, async (_, i) => {
+            const job = join(dir, `${round}-${i}.json`);
+            // Each copy gets different hunches to come back to.
+            const mine = hunches.slice(0, copies * 2).filter((_, n) => n % copies === i);
+            writeFileSync(job, JSON.stringify({ library: [...library, ...found].map(sayEntry).join("\n"), hunches: mine.map((h, n) => sayEntry({ ...h.entry, name: `hunch ${n + 1}`, says: "-" })).join("\n"), tried: [...tried], seed: 1009 * (round * copies + i + 1), ms: Number(values.seconds) * 1000 }));
+            await promisify(execFile)(process.execPath, [...process.execArgv, process.argv[1]!, "practise", "--job", job], { maxBuffer: 1e8 });
+            const o = JSON.parse(readFileSync(`${job}.out`, "utf8")) as { figures: number; proved: { text: string; seen: number[] }; hunches: { text: string; seen: number[] } };
+            const read = (x: { text: string; seen: number[] }) => readProofs(x.text).map((entry, n) => ({ entry, seen: x.seen[n]! }));
+            return { figures: o.figures, proved: read(o.proved), hunches: read(o.hunches) };
+          }));
+          const old = { figures: 0, proved: [], hunches };
+          const g = gather([...library, ...found], [...sessions, old], Number(values.keep));
+          found.push(...g.kept);
+          hunches = g.hunches;
+          for (const s of sessions) for (const x of [...s.proved, ...s.hunches]) tried.add(shape(x.entry));
+          console.log(`round ${round + 1}: ${sessions.reduce((t, s) => t + s.figures, 0)} figures, ${sessions.reduce((t, s) => t + s.proved.length, 0)} things proved, ${g.kept.length} kept`);
+          for (const e of g.kept) console.log(`  ✓ ${e.name}: ${say(e)}`);
+          const head = `# Written by "modus practise". It made up these theorems itself, from figures\n# drawn at random, and proved them. Nobody chose them.\n#\n# What it has never seen fail, but can't prove:\n${hunches.slice(0, 15).map((h) => `#   - ${say(h.entry)} (seen ${h.seen} times)`).join("\n")}\n\n`;
+          writeFileSync(out, head + found.map(sayEntry).join("\n"));
+        }
+        const count = useful(found);
+        console.log(`used again: ${[...count].map(([n, c]) => `${n} ${c}×`).join(", ") || "none yet"}`);
+        console.log(`strongest hunches it can't prove:\n${hunches.slice(0, 8).map((h) => `  ? ${say(h.entry)} (seen ${h.seen} times)`).join("\n")}`);
+        break;
+      }
+
       case "prove": {
         const [name, file = "corpus/euclid/found.proofs"] = args;
         const { readProofs } = await import("./proof/language.js");
@@ -578,6 +630,7 @@ async function main(): Promise<void> {
             "  restore <doc> [...docs]",
             "  demo [folder]                   (load Euclid's Elements, Book I, or another folder with an about.json)",
             "  discover [file.proofs] [out.proofs]   (look for proofs without seeing the ones there)",
+            "  practise <out.proofs> [file.proofs ...]   (make up theorems, and keep the ones it can prove)",
             "  prove [theorem] [file.proofs]   (check proofs, and show every reason for one of them)",
             "  concept <examples.json> <relation> [object] [--ignore <relation,...>]   (learn what examples have in common)",
             "  learn <goal> [--web] [--page <url>] [--is name=Q123]   (look up just the missing facts: Wikidata, then with --web, pages read by an LLM)",

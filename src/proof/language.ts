@@ -24,14 +24,14 @@ const letters = (s: string, n: number): string[] => {
 
 function side(text: string): string[] {
   return text.split("+").flatMap((t) => {
-    const term = t.trim();
-    if (term === "0") return [];
-    const right = /^(\d*) ?right$/.exec(term);
-    if (right) return Array.from({ length: Number(right[1] || 1) }, () => RIGHT);
-    if (term.startsWith("angle ")) { const [a, v, b] = letters(term.slice(6), 3); return [angle(a!, v!, b!)]; }
-    if (term.startsWith("area ")) { const [a, b, c] = letters(term.slice(5), 3); return [area(a!, b!, c!)]; }
-    const [a, b] = letters(term, 2);
-    return [length(a!, b!)];
+    const [, many, term] = /^(\d*) ?(.+)$/.exec(t.trim()) ?? [];
+    if (!term) throw new Error(`expected a length, an angle or an area, not "${t.trim()}"`);
+    if (term === "0" || t.trim() === "0") return [];
+    const one = term === "right" ? RIGHT
+      : term.startsWith("angle ") ? ((p) => angle(p[0]!, p[1]!, p[2]!))(letters(term.slice(6), 3))
+      : term.startsWith("area ") ? ((p) => area(p[0]!, p[1]!, p[2]!))(letters(term.slice(5), 3))
+      : ((p) => length(p[0]!, p[1]!))(letters(term, 2));
+    return Array.from({ length: Number(many || 1) }, () => one);
   });
 }
 
