@@ -1,0 +1,87 @@
+TASK A. Find every contradiction between items.
+In this world a person works for at most one company at a time, a company has at most one owner and at most one head office at a time, a town is in exactly one province, and a person had exactly one mentor. Two items conflict when, under those rules, what they state cannot both be true. "Since <date>" means from then until now. Items that repeat the same fact do not conflict, and neither do facts about periods that don't overlap. List every conflicting pair of item numbers; if one item conflicts with two others, list both pairs.
+
+TASK B. Answer the questions after a retraction.
+The Gazette has withdrawn these items: 6, 23, 88, 93, 122, 123, 129, 141, 151, 153, 173, 174, 192, 195, 199, 204, 214, 241, 243, 265, 266, 283, 286, 290, 297, 315, 323, 325, 343, 345, 362, 379, 382, 385, 404, 408, 415, 430, 439, 450, 451, 473, 499, 500, 508.
+Treat everything they say as unsupported. A fact that another item also states still stands. Ignore withdrawn items only for Task B, not for Task A. Answers may need facts from several items. List every answer the remaining items support, as names only: if they disagree, list each answer. If they don't support one, give an empty list rather than guessing.
+
+1. On 28 November 2013, in which province was the head office of the company that owned Tobias Moss's employer?
+2. On 11 April 2014, in which province was the head office of the company that owned Pell Shipping?
+3. In which province was the head office of Odette Okereke's employer on 12 March 2019?
+4. In which province was the head office of Callum Karim's employer on 31 December 2019?
+5. In which province was the head office of Tamsin Instruments on 24 September 2016?
+6. On 29 December 2016, in which province was the head office of the company that owned Lowell Textiles?
+7. On 24 February 2024, in which province was the head office of the company Ines Moss's mentor worked for?
+8. In which province was the head office of Sorrel Mills on 26 August 2012?
+9. Which company did Tobias Lindqvist's mentor work for on 7 December 2012?
+10. Which company did Tobias Hallam's mentor work for on 6 February 2023?
+11. On 19 April 2013, in which province was the head office of the company Brigid Hallam's mentor worked for?
+12. In which province was the head office of Quillon Textiles on 18 September 2014?
+13. Which company did Rufus Farrow's mentor work for on 19 March 2021?
+14. On 10 June 2014, in which province was the head office of the company Dora Achterberg's mentor worked for?
+15. On 25 November 2022, in which province was the head office of the company Leopold Hallam's mentor worked for?
+16. In which province was the head office of Ines Hallam's employer on 2 February 2019?
+17. Which company owned the employer of Ines Dimas on 27 April 2015?
+18. Which company owned the employer of Tobias Karim on 11 August 2017?
+19. In which province was the head office of Pell Foundry on 31 May 2014?
+20. In which province was the head office of Cinder Glassworks on 29 March 2015?
+21. On 1 January 2019, in which province was the head office of the company that owned Lowell Shipping?
+22. Which company owned the employer of Brigid Okereke on 14 July 2021?
+23. On 3 August 2016, in which province was the head office of the company Odette Hallam's mentor worked for?
+24. Which company owned the employer of Maren Thorne on 15 September 2015?
+25. On 29 July 2012, in which province was the head office of the company that owned Maren Moss's employer?
+26. Which company owned the employer of Callum Thorne on 23 October 2023?
+27. In which province was the head office of Tamsin Textiles on 22 April 2015?
+28. In which province was the head office of Piet Lindqvist's employer on 11 May 2014?
+29. In which province was the head office of Sorrel Instruments on 25 December 2018?
+30. On 27 February 2015, in which province was the head office of the company Rufus Lindqvist's mentor worked for?
+31. In which province was the head office of Odette Moss's employer on 20 June 2013?
+32. Which company did Rufus Dimas's mentor work for on 26 June 2012?
+33. On 30 November 2017, in which province was the head office of the company that owned Tobias Hallam's employer?
+34. Which company owned the employer of Callum Vasko on 27 October 2012?
+35. In which province was the head office of Rufus Karim's employer on 10 December 2015?
+36. On 19 July 2019, in which province was the head office of the company Sanna Farrow's mentor worked for?
+37. Which company did Rufus Moss's mentor work for on 4 October 2013?
+38. In which province was the head office of Tamsin Glassworks on 27 May 2024?
+39. In which province was the head office of Maren Hallam's employer on 8 September 2020?
+40. In which province was the head office of Brigid Karim's employer on 1 June 2021?
+41. On 24 April 2016, in which province was the head office of the company Odette Lindqvist's mentor worked for?
+42. On 26 December 2016, in which province was the head office of the company Odette Farrow's mentor worked for?
+43. On 8 August 2020, in which province was the head office of the company that owned Sorrel Instruments?
+44. On 11 May 2021, in which province was the head office of the company that owned Lowell Foundry?
+45. Which company did Dora Thorne's mentor work for on 2 August 2014?
+46. Which company owned the employer of Maren Achterberg on 17 December 2013?
+47. On 15 December 2023, in which province was the head office of the company that owned Dora Dimas's employer?
+48. In which province was the head office of Sorrel Shipping on 4 May 2016?
+49. On 10 November 2016, in which province was the head office of the company that owned Odette Dimas's employer?
+50. On 1 December 2019, in which province was the head office of the company that owned Orrery Shipping?
+51. Which company did Piet Thorne's mentor work for on 27 November 2020?
+52. Which company owned the employer of Piet Karim on 24 June 2021?
+53. Which company did Maren Thorne's mentor work for on 8 October 2016?
+54. In which province was the head office of Quillon Mills on 14 March 2023?
+55. Which company owned the employer of Odette Hallam on 13 January 2015?
+56. On 24 February 2018, in which province was the head office of the company that owned Piet Dimas's employer?
+57. Which company did Brigid Achterberg's mentor work for on 17 March 2020?
+58. In which province was the head office of Lowell Mills on 9 July 2015?
+59. Which company did Odette Farrow's mentor work for on 10 November 2013?
+60. On 4 September 2014, in which province was the head office of the company that owned Rufus Farrow's employer?
+61. On 27 January 2021, in which province was the head office of the company that owned Brigid Moss's employer?
+62. On 20 October 2021, in which province was the head office of the company that owned Ines Vasko's employer?
+63. On 20 May 2018, in which province was the head office of the company that owned Callum Vasko's employer?
+64. In which province was the head office of Cinder Mills on 6 May 2019?
+65. Which company owned the employer of Ines Hallam on 26 December 2017?
+66. In which province was the head office of Sanna Dimas's employer on 30 December 2021?
+67. Which company did Dora Farrow's mentor work for on 7 November 2012?
+68. On 17 May 2014, in which province was the head office of the company that owned Tobias Lindqvist's employer?
+69. Which company did Rufus Hallam's mentor work for on 19 April 2017?
+70. On 25 February 2024, in which province was the head office of the company that owned Rufus Vasko's employer?
+71. On 19 October 2012, in which province was the head office of the company Maren Thorne's mentor worked for?
+72. Which company owned the employer of Rufus Thorne on 8 June 2022?
+73. On 15 March 2013, in which province was the head office of the company Ines Dimas's mentor worked for?
+74. On 28 February 2021, in which province was the head office of the company that owned Quillon Textiles?
+75. Which company did Dora Achterberg's mentor work for on 17 July 2022?
+76. In which province was the head office of Orrery Instruments on 14 September 2015?
+77. On 25 March 2023, in which province was the head office of the company that owned Maren Lindqvist's employer?
+78. On 7 May 2023, in which province was the head office of the company Tobias Vasko's mentor worked for?
+79. Which company did Ines Moss's mentor work for on 16 August 2023?
+80. On 6 August 2016, in which province was the head office of the company that owned Brigid Karim's employer?

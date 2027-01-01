@@ -223,4 +223,5 @@ def main():
         print(s, len(qs), "questions,", sum(not q["expected"] for q in qs), "with no answer")
 
 
-main()
+if __name__ == "__main__":
+    main()
