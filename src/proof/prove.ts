@@ -107,6 +107,12 @@ export class Prover {
       }
       this.think(k, () => false);
       if (finished()) return true;
+      if (step.split.by === "meet") {
+        const { at, point } = step.split;
+        const branch = k.supposeMeeting(at, point);
+        if (!this.run(branch, step.cases[0]?.steps ?? [], [{ kind: "absurd" }]) || !k.never(at, branch)) throw fail("nothing says they can't meet");
+        continue;
+      }
       const wanted = step.so.length > 0 ? step.so : goals;
       const s = step.split;
       const either = s.by === "where" ? k.known().map((x) => x.fact).filter((f) => f.kind === "either" && f.of.some((o) => "at" in o && o.at.includes(s.point))).at(-1) : undefined;

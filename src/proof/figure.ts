@@ -49,6 +49,7 @@ const DRAW: Record<string, (p: P[]) => P[]> = {
     const g = at(at(d!, v, along), [-v[1], v[0]], (cross(v, sub(f!, d!)) > 0 ? -1 : 1) * up);
     return [g, meet(d!, e!, f!, g)];
   },
+  "Post. 5": ([a, b, c, e]) => [meet(b!, a!, c!, e!)],
   Pasch: ([a, b, p, e, m]) => {
     const x = meet(m!, e!, a!, p!);
     const t = dot(sub(x, a!), sub(p!, a!)) / dot(sub(p!, a!), sub(p!, a!));
@@ -97,6 +98,12 @@ export function isTrue(f: Fact, s: Sketch): boolean {
   const [a, b, c] = f.at.map((x) => s.get(x)!) as [P, P, P];
   if (f.kind === "apart") return !near(distance(a, b));
   if (f.kind === "same") return near(distance(a, b));
+  if (f.kind === "parallel") {
+    const d = s.get(f.at[3]!)!;
+    // A line needs two different points.
+    if (near(distance(a, b)) || near(distance(c, d))) return false;
+    return near(cross(sub(b, a), sub(d, c)) / (distance(a, b) * distance(c, d))) && !near(cross(sub(b, a), sub(c, a)));
+  }
   const flat = near(cross(sub(b, a), sub(c, a)));
   if (f.kind === "triangle") return !flat;
   if (f.kind === "line") return flat;
@@ -107,6 +114,10 @@ export function isTrue(f: Fact, s: Sketch): boolean {
 function errors(given: Fact[], s: Sketch): number[] {
   return given.flatMap((f) => {
     if (f.kind === "equal") return [total(f, s)];
+    if (f.kind === "parallel") {
+      const [a, b, c, d] = f.at.map((x) => s.get(x)!) as [P, P, P, P];
+      return [cross(sub(b, a), sub(d, c)) / 10];
+    }
     if (f.kind !== "between" && f.kind !== "ray" && f.kind !== "line") return [];
     const [a, b, c] = f.at.map((x) => s.get(x)!) as [P, P, P];
     return [cross(sub(b, a), sub(c, a)) / 10];

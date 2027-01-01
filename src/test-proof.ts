@@ -54,6 +54,10 @@ split AB vs AC`],
   ["using a theorem where it doesn't apply", "theorem X: -\nfor A B C\ngiven triangle ABC\nshow AC > AB\nproof\nuse I.19 (A B C)"],
   ["a new point with an old name", "theorem X: -\nfor A B C\ngiven triangle ABC, AB = AC\nshow AB = BC\nproof\nC = I.1 (A B)"],
   ["a case that isn't one", "theorem X: -\nfor A B C\ngiven triangle ABC\nshow AB = AC\nproof\nsplit AB vs AC\nif AB = BC\nD = Post. 2 (A B)"],
+  ["two lines never meet", "theorem X: -\nfor A B C D\ngiven triangle ABC, C is not D\nshow AB is parallel to CD\nproof\nsplit whether AB meets CD at P"],
+  ["parallel lines are as long as each other", "theorem X: -\nfor A B C D\ngiven AB is parallel to CD\nshow AB = CD\nproof\nsplit AB vs CD"],
+  ["showing that one pair of lines can't meet by looking at another", "theorem X: -\nfor A B C D E\ngiven AB is parallel to CD, A is not E\nshow AE is parallel to CD\nproof\nsplit whether AB meets CD at P"],
+  ["a line meets a parallel one where it was drawn", "theorem X: -\nfor A B C D\ngiven AB is parallel to CD\nshow absurd\nproof\nE = Post. 2 (A B)\nF = Post. 2 (C D)"],
   ["something made in only one of two cases", "theorem X: -\nfor A B C\ngiven B is not C\nmake L\nshow AL = BC\nproof\nsplit A vs B\n  if A is B\n    L = line meets circle (B C C)"],
   ["something made wrongly in one case", "theorem X: -\nfor A B C\ngiven B is not C\nmake L\nshow AL = BC\nproof\nsplit A vs B\n  if A is B\n    L = line meets circle (B C C)\n  if A is not B\n    L = line meets circle (A B B)"],
   ["an order for points that may not be in a line", "theorem X: -\nfor A B C\ngiven A is not B, B is not C, A is not C\nshow A-B-C\nproof\nsplit order of ABC"],
@@ -115,7 +119,7 @@ console.log(`ok  ${measured} conclusions measured on ${figures} random figures, 
 // Points on a small grid, where lines, equal lengths and right angles turn up
 // by accident. Tell it some of what's true, and everything it adds must be too.
 let [grids, added] = [0, 0];
-for (; grids < 150; grids++) {
+for (; grids < 500; grids++) {
   const names = ["A", "B", "C", "D", "E"];
   const pos = new Map(names.map((n) => [n, [Math.floor(chance() * 4), Math.floor(chance() * 3)] as P] as const));
   const given: Fact[] = [];
@@ -128,6 +132,7 @@ for (; grids < 150; grids++) {
     for (const kind of ["between", "ray", "line", "triangle"] as const) maybe({ kind, at: [a, b, c] });
     if (a < c && isTrue({ kind: "triangle", at: [a, b, c] }, pos)) sizes.push(angle(a, b, c));
   }
+  for (const [a, b] of pairs) for (const [c, d] of pairs) if (a < c && new Set([a, b, c, d]).size === 4) maybe({ kind: "parallel", at: [a, b, c, d] });
   for (const x of sizes) for (const y of sizes) {
     if (x[0] !== y[0] || x === y) continue;
     maybe({ kind: "equal", sum: difference([x], [y]) });
@@ -141,6 +146,18 @@ for (; grids < 150; grids++) {
 console.log(`ok  ${added} conclusions about ${grids} accidental figures, all true`);
 
 assert.equal(isTrue(readFact("AB = AC"), new Map([["A", [0, 0]], ["B", [1, 0]], ["C", [0, 2]]])), false);
+
+// Parallel lines, by showing they can't meet.
+{
+  const k = Kernel.start(["A", "B", "C", "D"], [readFact("triangle ABC"), readFact("C is not D")]);
+  const here = k.supposeMeeting(["A", "B", "C", "D"], "P");
+  assert.equal(k.never(["A", "B", "C", "D"], here), false);
+  assert.equal(k.never(["A", "C", "B", "D"], here), false);
+  // Parallel stays parallel, whichever points on the lines it's named by, and the lines share nothing.
+  const e = (show: string) => attempt(`theorem X: -\nfor A B C D E\ngiven AB is parallel to CD, A-B-E\nshow ${show}\nproof`);
+  for (const show of ["DC is parallel to BE", "triangle CDE", "E is not C"]) assert.ok(e(show).ok, show);
+  console.log("ok  parallel means never meeting");
+}
 
 // ── Coming up with what to draw ─────────────────────────────────────────────
 

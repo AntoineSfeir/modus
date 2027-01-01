@@ -20,6 +20,7 @@ function linesOf(f: Fact, s: Sketch): [string, string][] {
   if ("at" in f) {
     const all = pairs(f.at);
     if (f.kind === "triangle") return all;
+    if (f.kind === "parallel") return [[f.at[0]!, f.at[1]!], [f.at[2]!, f.at[3]!]];
     return [all.reduce((m, x) => (distance(s.get(x[0])!, s.get(x[1])!) > distance(s.get(m[0])!, s.get(m[1])!) ? x : m))];
   }
   return [...f.sum.keys()].flatMap((k): [string, string][] => {

@@ -22,6 +22,8 @@ export type Fact =
   | { kind: "between"; at: string[] }
   /** From the first, the other two are in the same direction. */
   | { kind: "ray"; at: string[] }
+  /** The line through the first two and the line through the last two never meet. */
+  | { kind: "parallel"; at: string[] }
   /** The sum is zero, or more than zero. */
   | { kind: "equal" | "more"; sum: Sum }
   /** At least one of these. */
@@ -50,7 +52,9 @@ export interface Theorem {
 }
 
 /** Ways to divide into cases, one of which must be true. */
-export type Split = { by: "size"; sum: Sum } | { by: "place"; at: [string, string] } | { by: "order"; at: [string, string, string] } | { by: "either"; fact: Fact };
+export type Split = { by: "size"; sum: Sum } | { by: "place"; at: [string, string] } | { by: "order"; at: [string, string, string] }
+  /** From the first, whether the third is towards the second, the other way, or right there. */
+  | { by: "side"; at: [string, string, string] } | { by: "either"; fact: Fact };
 
 export const length = (a: string, b: string) => `s ${[a, b].sort().join(" ")}`;
 export const angle = (a: string, v: string, b: string) => `a ${v} ${[a, b].sort().join(" ")}`;
@@ -106,6 +110,7 @@ export function keyOf(f: Fact): string {
   const p = [...f.at];
   if (f.kind === "between") { if (p[0]! > p[2]!) p.reverse(); }
   else if (f.kind === "ray") p.splice(1, 2, ...p.slice(1).sort());
+  else if (f.kind === "parallel") p.splice(0, 4, ...[p.slice(0, 2).sort().join(" "), p.slice(2).sort().join(" ")].sort().join(" ").split(" "));
   else p.sort();
   return `${f.kind} ${p.join(" ")}`;
 }
@@ -254,8 +259,7 @@ export class Kernel {
     }
     const made = theorem.makes.map(at);
     if (new Set(made).size !== made.length) throw new Error("a new point is named twice");
-    for (const p of made) if (this.points.has(p)) throw new Error(`there is already a point ${p}`);
-    for (const p of made) this.points.add(p);
+    for (const p of made) this.addPoint(p);
     let added = false;
     for (const s of theorem.show) added = this.record(rename(s, at), theorem.name, [...from], theorem.points.map(at)) || added;
     return added ? "new" : "nothing new";
@@ -280,6 +284,33 @@ export class Kernel {
     return k;
   }
 
+  /** Suppose two lines meet, at a new point. It only counts once `never` accepts it. */
+  supposeMeeting(at: string[], point: string): Kernel {
+    if (at.length !== 4) throw new Error("two lines have four points");
+    const k = this.copy(this.log);
+    k.addPoint(point);
+    k.supposed = { key: `meeting ${keyOf({ kind: "parallel", at })}`, by: this };
+    const [a, b, c, d] = at as [string, string, string, string];
+    k.record({ kind: "line", at: [a, b, point] }, "supposed", []);
+    k.record({ kind: "line", at: [c, d, point] }, "supposed", []);
+    return k;
+  }
+
+  /** If supposing that two lines meet is absurd, they're parallel. */
+  never(at: string[], branch: Kernel): boolean {
+    const fact: Fact = { kind: "parallel", at };
+    if (branch.supposed?.by !== this || branch.supposed.key !== `meeting ${keyOf(fact)}`) return false;
+    const why = [branch.holds({ kind: "absurd" }), this.holds({ kind: "apart", at: at.slice(0, 2) }), this.holds({ kind: "apart", at: at.slice(2) })];
+    if (why.some((w) => !w)) return false;
+    this.record(fact, "they can't meet", why.flatMap((w) => w!));
+    return true;
+  }
+
+  private addPoint(p: string): void {
+    if (this.points.has(p)) throw new Error(`there is already a point ${p}`);
+    this.points.add(p);
+  }
+
   /** The cases of a split, and what it takes for one of them to have to be true. */
   options(split: Split): { facts: Fact[]; from: number[] } | null {
     if (split.by === "size") return { facts: [{ kind: "equal", sum: split.sum }, { kind: "more", sum: split.sum }, { kind: "more", sum: opposite(split.sum) }], from: [] };
@@ -287,6 +318,12 @@ export class Kernel {
     if (split.by === "either") {
       const from = this.holds(split.fact);
       return from && split.fact.kind === "either" ? { facts: split.fact.of, from } : null;
+    }
+    if (split.by === "side") {
+      const [v, a, p] = split.at;
+      const from = [this.holds({ kind: "line", at: split.at }), this.holds({ kind: "apart", at: [v, a] })];
+      if (from.some((f) => !f)) return null;
+      return { facts: [{ kind: "ray", at: [v, a, p] }, { kind: "between", at: [a, v, p] }, { kind: "same", at: [v, p] }], from: from.flatMap((f) => f!) };
     }
     const [a, b, c] = split.at;
     const needs: Fact[] = [{ kind: "line", at: [a, b, c] }, { kind: "apart", at: [a, b] }, { kind: "apart", at: [b, c] }, { kind: "apart", at: [a, c] }];
@@ -371,6 +408,24 @@ export class Kernel {
         if (apart === undefined) continue;
         const ends = [...l.at, ...m.at].filter((p) => !both.includes(p));
         for (const p of both) add({ kind: "line", at: [p, ...ends] }, [l.id, m.id, apart]);
+      }
+    }
+    for (const { at, id } of this.placed("parallel")) {
+      const [a, b, c, d] = at as [string, string, string, string];
+      for (const pair of [[a, b], [c, d]]) add({ kind: "apart", at: pair }, [id]);
+      // Nothing on one line is on the other.
+      for (const three of [[a, b, c], [a, b, d], [c, d, a], [c, d, b]]) add({ kind: "triangle", at: three }, [id]);
+      for (const [one, other] of [[[a, b], [c, d]], [[c, d], [a, b]]] as [string[], string[]][]) {
+        for (const l of lines) {
+          if (!one.every((p) => l.at.includes(p))) continue;
+          const z = l.at.find((p) => !one.includes(p))!;
+          const met = this.id("line", ...other, z);
+          if (met !== undefined) add({ kind: "absurd" }, [id, l.id, met]);
+          for (const keep of one) {
+            const apart = this.id("apart", keep, z);
+            if (apart !== undefined) add({ kind: "parallel", at: [keep, z, ...other] }, [id, l.id, apart]);
+          }
+        }
       }
     }
     for (const { at, id } of this.placed("triangle")) {

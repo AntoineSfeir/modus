@@ -45,6 +45,7 @@ function renameSteps(steps: Step[], to: (p: string) => string): Step[] {
     if (s.do === "use") return renameUse(s, to);
     const split = s.split.by === "where" ? { ...s.split, point: to(s.split.point) }
       : s.split.by === "size" ? { ...s.split, sum: (rename({ kind: "equal", sum: s.split.sum }, to) as Extract<Fact, { sum: unknown }>).sum }
+      : s.split.by === "meet" ? { ...s.split, at: s.split.at.map(to), point: to(s.split.point) }
       : "at" in s.split ? { ...s.split, at: s.split.at.map(to) as never } : s.split;
     return { ...s, split, so: s.so.map((f) => rename(f, to)), cases: s.cases.map((c) => ({ when: rename(c.when, to), steps: renameSteps(c.steps, to) })) };
   });
@@ -62,6 +63,8 @@ export class Discoverer {
   private applied = new WeakMap<Kernel, Use[]>();
   private deadline = 0;
   private tried = 0;
+  /** Points where two lines are supposed to meet, while showing that they can't. */
+  private meetings = new Set<string>();
 
   /** Something that can be used from now on. Only its own proofs (`found`) teach it what's useful. */
   learn(entry: Entry, found: boolean): void {
@@ -221,6 +224,21 @@ export class Discoverer {
       return null;
     };
     const where = this.undecided(k, fresh);
+    const apart = missing(k, goals).find((g) => g.kind === "parallel");
+    if (apart && !k.names.some((p) => this.meetings.has(p))) {
+      const point = LETTERS.find((l) => !k.names.includes(l))!;
+      const branch = k.supposeMeeting(apart.at, point).fork();
+      this.meetings.add(point);
+      const steps = (() => { try { return this.solve(branch, [], [{ kind: "absurd" }], depth, splits, [point]); } finally { this.meetings.delete(point); } })();
+      if (steps) {
+        const split: Split = { ...ask({ by: "meet", at: apart.at, point }), cases: [{ when: { kind: "line", at: [...apart.at.slice(0, 2), point] }, steps }] };
+        const others = goals.filter((g) => g !== apart);
+        const again = k.supposeMeeting(apart.at, point);
+        if (!this.prover.run(again, steps, [{ kind: "absurd" }]) || !k.never(apart.at, again)) return null;
+        const rest = this.solve(k, sketches, others, depth, splits, fresh);
+        if (rest) return [...used, split, ...rest];
+      }
+    }
     const size = where.length > 0 ? [] : this.unsettled(k, goals);
     // With several goals, comparing sizes is a guess at which matters, so it comes last.
     const first = divide(goals.length === 1 ? [...where, ...size] : where);
@@ -253,6 +271,7 @@ export class Discoverer {
   }
 
   private casesOf(k: Kernel, { split }: Split): Fact[] | null {
+    if (split.by === "meet") return null;
     if (split.by !== "where") return k.options(split)?.facts ?? null;
     const either = k.known().map((x) => x.fact).filter((f) => f.kind === "either" && f.of.some((o) => "at" in o && o.at.includes(split.point))).at(-1);
     return either?.kind === "either" ? either.of : null;
@@ -269,6 +288,14 @@ export class Discoverer {
     for (const { at } of k.placed("line")) {
       if (!at.some((p) => fresh.includes(p))) continue;
       const [a, b, c] = at as [string, string, string];
+      const met = at.find((p) => this.meetings.has(p));
+      if (met) {
+        // Look from the end that more is known about.
+        const busy = (p: string) => k.placed("triangle").filter((t) => t.at.includes(p)).length + k.placed("between").filter((t) => t.at.includes(p)).length;
+        const [v, toward] = at.filter((p) => p !== met).sort((x, y) => busy(y) - busy(x)) as [string, string];
+        if (holds("apart", v, toward) && !holds("ray", v, toward, met) && !holds("between", toward, v, met) && !holds("same", v, met)) out.push(ask({ by: "side", at: [v, toward, met] }));
+        continue;
+      }
       const pair = ([[a, b], [b, c], [a, c]] as const).find(([x, y]) => !holds("apart", x, y));
       if (pair) { if (!holds("same", ...pair)) out.push(ask({ by: "place", at: [...pair] })); }
       else if (!holds("between", a, b, c) && !holds("between", b, c, a) && !holds("between", c, a, b)) out.push(ask({ by: "order", at: [a, b, c] }));
@@ -326,8 +353,8 @@ export class Discoverer {
   private matches(k: Kernel, t: Theorem): Map<string, string>[] {
     let all: Map<string, string>[] = [new Map()];
     for (const g of t.given) {
-      if (g.kind !== "triangle" && g.kind !== "between") continue;
-      const ways = k.placed(g.kind).flatMap(({ at: [a, b, c] }) => (g.kind === "between" ? [[a, b, c], [c, b, a]] : [[a, b, c], [a, c, b], [b, a, c], [b, c, a], [c, a, b], [c, b, a]]) as string[][]);
+      if (g.kind !== "triangle" && g.kind !== "between" && g.kind !== "parallel") continue;
+      const ways = k.placed(g.kind).flatMap(({ at: [a, b, c, d] }) => (g.kind === "parallel" ? [[a, b, c, d], [b, a, c, d], [a, b, d, c], [b, a, d, c], [c, d, a, b], [d, c, a, b], [c, d, b, a], [d, c, b, a]] : g.kind === "between" ? [[a, b, c], [c, b, a]] : [[a, b, c], [a, c, b], [b, a, c], [b, c, a], [c, a, b], [c, b, a]]) as string[][]);
       all = all.flatMap((m) => ways.flatMap((w) => {
         const next = new Map(m);
         for (const [i, p] of g.at.entries()) {

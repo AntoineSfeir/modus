@@ -4,7 +4,7 @@ import { angle, area, difference, type Fact, length, opposite, RIGHT, type Split
 
 export type Step =
   | { do: "use"; theorem: string; with: string[]; makes: string[]; line: number }
-  | { do: "split"; split: Split | { by: "where"; point: string }; so: Fact[]; cases: { when: Fact; steps: Step[] }[]; line: number };
+  | { do: "split"; split: Split | { by: "where"; point: string } | { by: "meet"; at: string[]; point: string }; so: Fact[]; cases: { when: Fact; steps: Step[] }[]; line: number };
 
 export interface Entry extends Theorem {
   /** axiom: Euclid states it. unstated: he uses it without saying so. */
@@ -41,6 +41,8 @@ export function readFact(text: string): Fact {
   if (t === "absurd") return { kind: "absurd" };
   const word = /^(triangle|line|ray) (.+)$/.exec(t);
   if (word) return { kind: word[1] as "triangle", at: letters(word[2]!, 3) };
+  const parallel = /^([A-Z]{2}) is parallel to ([A-Z]{2})$/.exec(t);
+  if (parallel) return { kind: "parallel", at: [...parallel[1]!, ...parallel[2]!] };
   const points = /^([A-Z]) (is|is not) ([A-Z])$/.exec(t);
   if (points) return { kind: points[2] === "is" ? "same" : "apart", at: [points[1]!, points[3]!] };
   if (/^[A-Z]-[A-Z]-[A-Z]$/.test(t)) return { kind: "between", at: t.split("-") };
@@ -55,6 +57,10 @@ const facts = (s: string): Fact[] => s.split(",").filter((x) => x.trim()).map(re
 function readSplit(text: string): Extract<Step, { do: "split" }>["split"] {
   const where = /^where ([A-Z]) is$/.exec(text);
   if (where) return { by: "where", point: where[1]! };
+  const meet = /^whether ([A-Z]{2}) meets ([A-Z]{2}) at ([A-Z])$/.exec(text);
+  if (meet) return { by: "meet", at: [...meet[1]!, ...meet[2]!], point: meet[3]! };
+  const which = /^side of (.+)$/.exec(text);
+  if (which) return { by: "side", at: letters(which[1]!, 3) as [string, string, string] };
   const order = /^order of (.+)$/.exec(text);
   if (order) return { by: "order", at: letters(order[1]!, 3) as [string, string, string] };
   const [a, b] = text.split(" vs ");
@@ -127,6 +133,7 @@ export function sayFact(f: Fact): string {
   if (f.kind === "apart") return `${f.at[0]} is not ${f.at[1]}`;
   if (f.kind === "same") return `${f.at[0]} is ${f.at[1]}`;
   if (f.kind === "between") return f.at.join("-");
+  if (f.kind === "parallel") return `${f.at[0]}${f.at[1]} is parallel to ${f.at[2]}${f.at[3]}`;
   if ("at" in f) return `${f.kind} ${f.at.join("")}`;
   const say = (k: string) => {
     const [kind, ...p] = k.split(" ");
@@ -142,6 +149,8 @@ export function sayFact(f: Fact): string {
 
 function saySplit(s: Extract<Step, { do: "split" }>["split"]): string {
   if (s.by === "where") return `where ${s.point} is`;
+  if (s.by === "meet") return `whether ${s.at.slice(0, 2).join("")} meets ${s.at.slice(2).join("")} at ${s.point}`;
+  if (s.by === "side") return `side of ${s.at.join("")}`;
   if (s.by === "order") return `order of ${s.at.join("")}`;
   if (s.by === "place") return `${s.at[0]} vs ${s.at[1]}`;
   if (s.by === "either") throw new Error("can't be written down");
