@@ -42,6 +42,10 @@ modus reads some sources directly, with no language model. From an architect's b
 
 Tables work too: `sense file.csv` or `sense file.md`. For PDFs, convert them to markdown first, for example with [mdgest](https://mdgest.dev), which runs entirely in your browser. Prose still needs `ingest`, which uses a language model.
 
+## Learning from examples
+
+Shown rooms that are and aren't something, modus works out the rule, and can then prove it of rooms it hasn't seen. On 12 hidden rules about a real clinic it classified 98.5% of unseen rooms correctly, where always guessing the commoner answer gets 64.4%. [Details and limits](corpus/buildings/README.md#learning-a-concept-from-examples).
+
 ## Looking up what it doesn't know
 
 When a proof is missing a fact, `learn` works out which one, looks up just that in Wikidata, stores it with a link, and tries again. Starting from no facts at all:

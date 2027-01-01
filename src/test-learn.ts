@@ -3,6 +3,8 @@
 import assert from "node:assert/strict";
 import { Store } from "./db.js";
 import { parseGoal } from "./goal.js";
+import { learnConcept } from "./evolve/concept.js";
+import { Chainer } from "./reason/chainer.js";
 import { learn } from "./learn/learn.js";
 import { needs } from "./learn/needs.js";
 import { Wikidata } from "./learn/wikidata.js";
@@ -72,6 +74,35 @@ const fresh = () => {
   const r = await learn(s, parseGoal("wir from_country ?c"), properties, (n, p) => w.lookUp(n, p));
   assert.equal(r.steps[0]!.result.kind, "nothing", "a name that only starts the same is not a match");
   assert.deepEqual(r.answers, []);
+}
+
+// ── Concepts from examples ───────────────────────────────────────────────────
+{
+  const s = new Store(":memory:");
+  const say = (text: string) => s.insertFact({ ...parseGoal(text), sourceDoc: null, evidenceQuote: null, spanStart: null, spanEnd: null, confidence: 1, extractor: "test", validFrom: null, validTo: null });
+  s.setComplete("window");
+  // Dark = no window and bigger than 10. Even rooms have windows; size is the number.
+  const rooms = Array.from({ length: 40 }, (_, i) => ({ name: `r${i}`, size: (i * 7) % 20, window: i % 2 === 0 }));
+  for (const r of rooms) {
+    say(`${r.name} type room`);
+    say(`${r.name} size ${r.size}`);
+    if (r.window) say(`${r.name} window w${r.name}`);
+  }
+  const isDark = (r: (typeof rooms)[number]) => !r.window && r.size > 10;
+  const examples = rooms.slice(0, 24).map((r) => ({ name: r.name, positive: isDark(r) }));
+  const learned = learnConcept(s, { relation: "dark", object: "yes" }, examples);
+  assert.equal(learned.length, 1);
+  assert.ok(learned[0]!.confidence < 1, "a few examples never make it certain");
+  for (const r of learned) s.insertRule({ name: r.name, head: r.head, body: r.body, confidence: r.confidence, origin: "mined", status: "active" });
+  const c = new Chainer(s);
+  for (const r of rooms.slice(24)) {
+    assert.equal(c.query(parseGoal(`${r.name} dark yes`)).length > 0, isDark(r), `unseen ${r.name}`);
+  }
+  s.setComplete("window", false);
+  const without = learnConcept(s, { relation: "dark2", object: "yes" }, examples, ["dark"]);
+  assert.ok(without.every((r) => r.body.every((l) => !l.not)), "absence isn't evidence unless the records are complete");
+  const noise = examples.map((e, i) => ({ ...e, positive: i % 12 === 0 }));
+  assert.deepEqual(learnConcept(s, { relation: "x", object: "yes" }, noise, ["dark"]), [], "two examples are not a pattern");
 }
 
 console.log("All learning tests passed.");

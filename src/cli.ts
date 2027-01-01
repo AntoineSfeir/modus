@@ -235,6 +235,26 @@ async function main(): Promise<void> {
         break;
       }
 
+      case "concept": {
+        const ignore = (flag(args, "--ignore") ?? "").split(",").filter(Boolean);
+        const [path, relation, object = "yes"] = args.filter((a, i) => a !== "--ignore" && args[i - 1] !== "--ignore");
+        if (!path || !relation) throw new Error("usage: modus concept <examples.json> <relation> [object] [--ignore <relation,...>]");
+        const { positive, negative } = JSON.parse(readFileSync(path, "utf8")) as { positive: string[]; negative: string[] };
+        const { describe, learnConcept } = await import("./evolve/concept.js");
+        const examples = [
+          ...positive.map((name) => ({ name, positive: true })),
+          ...negative.map((name) => ({ name, positive: false })),
+        ];
+        const learned = learnConcept(store, { relation, object }, examples, ignore);
+        for (const r of learned) {
+          const id = store.insertRule({ name: r.name, head: r.head, body: r.body, confidence: r.confidence, origin: "mined", status: "active" });
+          store.recordLineage(id, "activated", { shape: "concept", examples: examples.length, right: r.right, wrong: r.wrong });
+          console.log(`  learned: ${describe(r)}  [${r.confidence}]  (${r.right} right, ${r.wrong} wrong)`);
+        }
+        if (learned.length === 0) console.log("Found no rule that tells these examples apart.");
+        break;
+      }
+
       case "learn": {
         const pins = new Map<string, string>();
         const rest: string[] = [];
@@ -504,6 +524,7 @@ async function main(): Promise<void> {
             "  load-constraints <constraints.json>",
             "  retract <doc> [...docs] [--reason <text>]   (stop trusting a source; lists what falls with it)",
             "  restore <doc> [...docs]",
+            "  concept <examples.json> <relation> [object] [--ignore <relation,...>]   (learn what examples have in common)",
             "  learn <goal> [--is name=Q123]   (look up just the missing facts in Wikidata; sends those names online)",
             "  what-if [--remove <goal>] [--add <goal>] [--show <relation,...>]   (imagine a change; nothing is saved)",
             "  complete <relation> [...relations]   (nothing is missing from these, so silence means no)",
