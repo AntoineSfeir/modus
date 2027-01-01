@@ -1,0 +1,48 @@
+# Propositions 21 to 26, written down before modus had tried any of them, to see
+# whether it can prove theorems its search wasn't built around. No proofs here.
+#
+# How it's judged, decided beforehand:
+#   - the search isn't changed, and gets 60 seconds for each
+#   - it starts from found.proofs, and may use the earlier ones here even if it
+#     didn't prove them, but those count separately
+#   - 22 is left out: with these axioms it would need a new one that says the same thing
+#
+# 21 needs a way to say "D is inside the triangle". Saying that the line from B
+# through D reaches AC at E also gives away the line Euclid draws.
+
+theorem I.21: Lines to a point inside a triangle are together shorter than the sides, but hold a bigger angle.
+  for A B C D E
+  given triangle ABC, A-E-C, B-D-E
+  show BD + CD < AB + AC, angle BDC > angle BAC
+  proof
+
+theorem I.23: An angle can be copied onto a given line.
+  for A B C D E
+  given triangle ABC, D is not E
+  make F
+  show triangle DEF, angle EDF = angle BAC
+  proof
+
+theorem I.24: If two sides are equal but the angle between them is bigger, the third side is longer.
+  for A B C D E F
+  given triangle ABC, triangle DEF, AB = DE, AC = DF, angle BAC > angle EDF
+  show BC > EF
+  proof
+
+theorem I.25: If two sides are equal but the third is longer, the angle between them is bigger.
+  for A B C D E F
+  given triangle ABC, triangle DEF, AB = DE, AC = DF, BC > EF
+  show angle BAC > angle EDF
+  proof
+
+theorem I.26: If two angles and the side between them are equal, so are the triangles.
+  for A B C D E F
+  given triangle ABC, triangle DEF, angle ABC = angle DEF, angle ACB = angle DFE, BC = EF
+  show AB = DE, AC = DF, angle BAC = angle EDF
+  proof
+
+theorem I.26 second part: The same is true if the equal side is opposite one of the angles.
+  for A B C D E F
+  given triangle ABC, triangle DEF, angle ABC = angle DEF, angle ACB = angle DFE, AB = DE
+  show BC = EF, AC = DF, angle BAC = angle EDF
+  proof
