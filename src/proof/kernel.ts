@@ -261,12 +261,20 @@ export class Kernel {
     return added ? "new" : "nothing new";
   }
 
-  /** A separate copy in which something more is supposed. It only counts once `cases` accepts it. */
-  suppose(fact: Fact): Kernel {
-    const k = new Kernel(this.log, this.points);
+  /** A separate copy for trying things out. Nothing done to it counts here. */
+  fork(): Kernel { return this.copy([...this.log]); }
+
+  private copy(log: Known[]): Kernel {
+    const k = new Kernel(log, this.points);
     k.facts = new Map(this.facts);
     k.equations = this.equations.copy();
     k.settled = new Set(this.settled);
+    return k;
+  }
+
+  /** A separate copy in which something more is supposed. It only counts once `cases` accepts it. */
+  suppose(fact: Fact): Kernel {
+    const k = this.copy(this.log);
     k.supposed = { key: keyOf(fact), by: this };
     k.record(fact, "supposed", []);
     return k;

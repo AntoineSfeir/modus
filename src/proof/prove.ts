@@ -31,15 +31,15 @@ export interface Checked {
 }
 
 /** Theorems tried everywhere, without being told to. */
-const EVERYWHERE = ["I.4", "I.5", "I.6", "I.8", "I.13"];
+export const EVERYWHERE = ["I.4", "I.5", "I.6", "I.8", "I.13"];
 
-class Prover {
+export class Prover {
   constructor(private library: Map<string, Theorem>) {}
 
   /** What has been used on each figure: once is enough. */
   private used = new WeakMap<Kernel, Set<string>>();
 
-  private usedOn(k: Kernel): Set<string> {
+  usedOn(k: Kernel): Set<string> {
     let used = this.used.get(k);
     if (!used) this.used.set(k, (used = new Set()));
     return used;
@@ -81,7 +81,7 @@ class Prover {
   }
 
   /** Keep going until the goals are reached or there's nothing more to find. */
-  private think(k: Kernel, done: () => boolean): boolean {
+  think(k: Kernel, done: () => boolean): boolean {
     for (let round = 0; round < 60; round++) {
       while (k.consequences());
       if (done()) return true;
@@ -139,7 +139,7 @@ export function consider(points: string[], given: Fact[], library: Map<string, T
   return k.holds({ kind: "absurd" }) ? [...all, { kind: "absurd" }] : all;
 }
 
-const missing = (k: Kernel, goals: Fact[]): Fact[] => goals.filter((g) => !k.holds(g));
+export const missing = (k: Kernel, goals: Fact[]): Fact[] => goals.filter((g) => !k.holds(g));
 
 export function check(entry: Entry, library: Map<string, Theorem>): Checked {
   const result = { name: entry.name, says: entry.says, kind: entry.kind };

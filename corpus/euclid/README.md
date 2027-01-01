@@ -31,8 +31,9 @@ exactly that, and a test checks it.
 ## Checking the proofs
 
 `book-1.proofs` has 16 of the first 20 propositions in a form modus can check: 1, 2, 3, 5,
-6, 8, 9, 10, 11, 13 and 15 to 20. Each says what to draw and which cases there are.
-modus works out why it's true.
+6, 8, 9, 10, 11, 13 and 15 to 20. In that file a person wrote what to draw and which
+cases there are, and modus works out why it's true. It can also
+[come up with the drawing](#coming-up-with-the-drawing).
 
 ```
 $ npx tsx src/cli.ts prove I.5
@@ -62,10 +63,36 @@ How far to trust it:
   all right angles are equal. Euclid leaves much of that to the picture.
 - `src/test-proof.ts` feeds it false theorems and broken proofs, which must all
   fail, and measures its conclusions on random figures, which must all be true.
-- **A person wrote the drawing steps and cases**, some different from Euclid's.
-  modus finds the reasons, not yet the constructions.
 - Propositions 7, 12 and 14, and everything after 20, aren't done. 8 is proved
   a different way from Euclid's, without 7.
+
+## Coming up with the drawing
+
+```
+$ npx tsx src/cli.ts discover corpus/euclid/book-1.proofs corpus/euclid/found.proofs
+```
+
+This gives modus the theorems without their proofs. It has to choose what to draw
+and which cases to look at, building on what it found before. The result is
+`found.proofs`, which is what the app shows.
+
+It finds 16 of the 18 entries, in about 6 seconds. 4 of those need nothing drawn.
+
+- **Proposition 2**: the same four steps as Euclid, after trying 135,000 things.
+- **Proposition 6**: cut the longer side down to the shorter, and that's impossible.
+- **Proposition 16**, second half: one added point, where the handwritten proof used two.
+- **Not found**: proposition 13, and the first half of 16. They keep the
+  handwritten proofs, and later theorems rest on them.
+
+How it works: it makes rough sketches with real coordinates, and only tries to
+prove a drawing when the result looks right in all of them. A sketch never counts
+as a reason: the same kernel checks what it finds. That matters. For proposition 2
+it suggested drawings that work in every sketch but fail if two points coincide,
+and they were refused.
+
+What it was still given: the theorems, their order, and the list of axioms, all
+chosen by a person who knew the proofs. Combining steps that had worked together
+into one was tried too. It found nothing more, so it was left out.
 
 ## The text
 

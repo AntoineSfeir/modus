@@ -7,6 +7,7 @@ import type { Store } from "./db.js";
 import { parseGoal } from "./goal.js";
 import { readProofs, sayFact } from "./proof/language.js";
 import { checkAll } from "./proof/prove.js";
+import { figureOf, inWords } from "./proof/show.js";
 import { parseRules } from "./reason/rulefile.js";
 import { senseFile } from "./senses/index.js";
 import type { CheckedProof } from "./types.js";
@@ -29,12 +30,13 @@ const Collection = z.object({
   names: z.record(z.string(), z.string()).default({}),
   examples: z.array(z.object({ question: z.string(), note: z.string().optional(), goal: Goal.optional(), imagine: Goal.optional(), look: z.string().optional() })).default([]),
   /** Proofs to check, and how their names start here and in the sources. */
-  proofs: z.object({ file: z.string(), names: z.tuple([z.string(), z.string()]), notes: z.record(z.string(), z.string()).default({}) }).optional(),
+  proofs: z.object({ file: z.string(), names: z.tuple([z.string(), z.string()]), notes: z.record(z.string(), z.string()).default({}), words: z.record(z.string(), z.string()).default({}) }).optional(),
 });
 
 /** Checks proofs, and sorts them by the thing each is about. Any that fail are gaps. */
-function checkProofs(text: string, [here, there]: [string, string], notes: Record<string, string>) {
+function checkProofs(text: string, [here, there]: [string, string], notes: Record<string, string>, words: Record<string, string>) {
   const entries = readProofs(text);
+  const library = new Map(entries.map((e) => [e.name, e]));
   const entityOf = (name: string) => {
     const number = name.startsWith(here) ? /^\d+/.exec(name.slice(here.length)) : null;
     return number ? there + number[0] : null;
@@ -52,6 +54,9 @@ function checkProofs(text: string, [here, there]: [string, string], notes: Recor
       ...(notes[c.name] ? { note: notes[c.name] } : {}),
       given: entries[i]!.given.map(sayFact),
       show: entries[i]!.show.map(sayFact),
+      drawnBy: entries[i]!.by ?? "a person",
+      drawing: inWords(entries[i]!.steps, library, words),
+      figure: figureOf(entries[i]!, library),
       uses: c.uses.map((name) => {
         const used = entries.find((e) => e.name === name);
         return { name, kind: used?.kind ?? "axiom", says: used?.says ?? "", entity: entityOf(name) };
@@ -70,7 +75,7 @@ export function loadCollection(store: Store, dir: string): { title: string; fact
   const { sources, rules, names, proofs, ...about } = Collection.parse(JSON.parse(readFileSync(join(dir, "about.json"), "utf8")));
   let facts = 0;
   const gaps: string[] = [];
-  const checked = proofs && checkProofs(readFileSync(join(dir, proofs.file), "utf8"), proofs.names, proofs.notes);
+  const checked = proofs && checkProofs(readFileSync(join(dir, proofs.file), "utf8"), proofs.names, proofs.notes, proofs.words);
   gaps.push(...(checked?.gaps ?? []));
   store.db.transaction(() => {
     for (const path of sources) {

@@ -14,6 +14,7 @@
 
 import "./env.js";
 import { readFileSync, writeFileSync } from "node:fs";
+import { basename } from "node:path";
 import { Store } from "./db.js";
 import { Chainer, renderProof } from "./reason/chainer.js";
 import { extractDocument, loadSchema, storeTriples, TripleFileSchema } from "./extract.js";
@@ -516,8 +517,22 @@ async function main(): Promise<void> {
         break;
       }
 
+      case "discover": {
+        const [file = "corpus/euclid/book-1.proofs", out] = args;
+        const { readProofs, sayEntry, saySteps } = await import("./proof/language.js");
+        const { discoverAll } = await import("./proof/discover.js");
+        let text = `# Written by "modus discover", from the theorems in ${basename(file)}.\n# "drawn by modus" means it came up with the drawing and the cases itself. The rest keep\n# the proof they came with.\n\n`;
+        for (const { entry, found } of discoverAll(readProofs(readFileSync(file, "utf8")), 20000)) {
+          text += `${sayEntry(entry)}\n`;
+          if (entry.kind !== "theorem") continue;
+          console.log(found ? `✓ ${entry.name}: tried ${found.tried}, ${(found.ms / 1000).toFixed(1)}s\n${saySteps(found.steps, "    ")}` : `✗ ${entry.name}: found nothing, so it keeps the proof it came with\n`);
+        }
+        if (out) writeFileSync(out, text);
+        break;
+      }
+
       case "prove": {
-        const [name, file = "corpus/euclid/book-1.proofs"] = args;
+        const [name, file = "corpus/euclid/found.proofs"] = args;
         const { readProofs } = await import("./proof/language.js");
         const { checkAll } = await import("./proof/prove.js");
         const results = checkAll(readProofs(readFileSync(file, "utf8"))).filter((r) => (name ? r.name === name : r.kind === "theorem"));
@@ -562,6 +577,7 @@ async function main(): Promise<void> {
             "  retract <doc> [...docs] [--reason <text>]   (stop trusting a source; lists what falls with it)",
             "  restore <doc> [...docs]",
             "  demo [folder]                   (load Euclid's Elements, Book I, or another folder with an about.json)",
+            "  discover [file.proofs] [out.proofs]   (look for proofs without seeing the ones there)",
             "  prove [theorem] [file.proofs]   (check proofs, and show every reason for one of them)",
             "  concept <examples.json> <relation> [object] [--ignore <relation,...>]   (learn what examples have in common)",
             "  learn <goal> [--web] [--page <url>] [--is name=Q123]   (look up just the missing facts: Wikidata, then with --web, pages read by an LLM)",

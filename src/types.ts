@@ -225,6 +225,15 @@ export interface CheckedProof {
   note?: string;
   given: string[];
   show: string[];
+  /** Who came up with what to draw: "modus", or "a person". */
+  drawnBy: string;
+  drawing: { text: string; depth: number; kind: "draw" | "use" | "case" }[];
+  figure: {
+    points: Record<string, [number, number]>;
+    lines: { ends: [string, string]; added: boolean }[];
+    added: string[];
+    impossible: boolean;
+  } | null;
   /** The entity is the thing in the graph that it's about, if there is one. */
   uses: { name: string; kind: "axiom" | "unstated" | "theorem"; says: string; entity: string | null }[];
   reasons: { says: string; because: string; from: number[] }[];

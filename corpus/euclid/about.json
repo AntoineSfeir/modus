@@ -5,12 +5,26 @@
   "sources": ["book-1.elements"],
   "rules": ["logic.rules"],
   "proofs": {
-    "file": "book-1.proofs",
+    "file": "found.proofs",
+    "words": {
+      "Post. 2": "extend {A}{B} to {C}",
+      "circles meet": "draw triangle {A}{B}{C} with all three sides equal",
+      "I.1": "draw triangle {A}{B}{C} with all three sides equal",
+      "line meets circle": "on the line from {O} through {A}, mark {X} so that {O}{X} is as long as {O}{P}",
+      "I.2": "from {A}, draw {A}{L} as long as {B}{C}",
+      "I.3": "on {A}{B}, mark {E} so that {A}{E} is as long as {C}{D}",
+      "moving a triangle": "copy triangle {A}{B}{C} to the far side of {D}{E}, with its corner at {G}; {F}{G} crosses that line at {M}",
+      "circles meet twice": "draw an equal-sided triangle {A}{B}{C} on the far side from {P}; {P}{C} crosses {A}{B} at {M}",
+      "I.10": "mark {M} halfway between {A} and {B}",
+      "I.9": "draw {A}{F} to cut angle {B}{A}{C} in half",
+      "I.11": "at {C}, draw {C}{F} at right angles to {A}{B}",
+      "Pasch": "extend {M}{E} until it leaves triangle {A}{B}{P}, at {X}"
+    },
     "names": ["I.", "proposition "],
     "notes": {
       "I.4": "Euclid proves this by picking one triangle up and laying it on the other. Nothing he states says that's allowed, so modus takes it as an axiom, as modern geometry does.",
       "I.5": "Euclid draws two extra lines for this. modus didn't need them: it compares the triangle with its own mirror image, a proof credited to Pappus, about 600 years later.",
-      "I.6": "Euclid cites nothing for this one, so his text doesn't say what it relies on. modus worked it out."
+      "I.6": "Euclid cites nothing for this one, so his text doesn't say what it relies on."
     }
   },
   "names": {
@@ -25,7 +39,7 @@
     { "question": "What if the parallel postulate were false?", "imagine": "postulate_5 accepted yes", "note": "watch which theorems fall" },
     { "question": "Why does Pythagoras need the parallel postulate?", "goal": "pythagorean_theorem rests_on parallel_postulate", "note": "follow the chain" },
     { "question": "Prove that proposition 5 is true", "look": "proposition 5", "note": "modus finds a shorter proof than Euclid’s" },
-    { "question": "What does proposition 6 rely on?", "look": "proposition 6", "note": "Euclid doesn’t say" },
+    { "question": "Can modus work out proposition 6 alone?", "look": "proposition 6", "note": "its own drawing, its own reasons" },
     { "question": "Which theorems don’t need it?", "goal": "?theorem does_not_need parallel_postulate", "note": "these hold in hyperbolic space too" },
     { "question": "What does Pythagoras use directly?", "goal": "pythagorean_theorem cites ?what" },
     { "question": "How much rests on each postulate?", "goal": "?postulate theorems_resting_on_it ?count" },
