@@ -24,6 +24,9 @@ function alpha(hex: string, a: number): string {
   return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
 }
 
+/** More things than this don't fit on screen legibly. */
+const BIG = 60;
+
 interface FGNode {
   id: string;
   degree: number;
@@ -68,24 +71,38 @@ export default function GraphView({
   const c = useMemo(() => themeColors(), [theme]);
 
   // react-force-graph mutates its data; hand it a copy keyed to the payload.
-  const data = useMemo(
-    () => ({
-      nodes: graph.nodes.map((n) => ({ ...n })) as FGNode[],
-      links: graph.links.map((l) => ({ ...l })) as FGLink[],
-    }),
-    [graph],
-  );
+  // Things already on screen keep their places when facts come and go.
+  const placed = useRef<FGNode[]>([]);
+  const data = useMemo(() => {
+    const at = new Map(placed.current.map((n) => [n.id, n]));
+    const nodes: FGNode[] = graph.nodes.map((n) => ({ ...n, x: at.get(n.id)?.x, y: at.get(n.id)?.y }));
+    placed.current = nodes;
+    return { nodes, links: graph.links.map((l) => ({ ...l })) as FGLink[] };
+  }, [graph]);
 
+  // Show everything; in a big graph, show the proof instead.
+  const lit = highlight?.entities;
+  const proofOnly = data.nodes.length > BIG && lit !== undefined && lit.size > 0;
+  const fit = (ms: number) =>
+    proofOnly ? fgRef.current?.zoomToFit(ms, 120, (n) => lit.has(String(n.id))) : fgRef.current?.zoomToFit(ms, 70);
+
+  // Once early, so there's something to see, and once when it has settled.
+  const settled = useRef(false);
   useEffect(() => {
-    const t = setTimeout(() => fgRef.current?.zoomToFit(400, 100), 500);
+    settled.current = false;
+    // Without a limit, groups with no link between them push each other off screen.
+    fgRef.current?.d3Force("charge")?.distanceMax?.(120);
+    const t = setTimeout(() => fit(400), 500);
     return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data]);
 
-  // Re-center when the canvas is resized (a side pane opened or closed).
+  // Again when a side pane opens or closes, or a different proof is picked.
   useEffect(() => {
-    const t = setTimeout(() => fgRef.current?.zoomToFit(300, 100), 250);
+    const t = setTimeout(() => fit(300), 250);
     return () => clearTimeout(t);
-  }, [width, height]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [width, height, proofOnly ? highlight : null]);
 
   const active = highlight !== null && highlight.factIds.size > 0;
   const litFact = (l: FGLink) => active && highlight.factIds.has(l.factId);
@@ -99,6 +116,13 @@ export default function GraphView({
       graphData={data}
       backgroundColor="rgba(0,0,0,0)"
       enableNodeDrag={true}
+      cooldownTime={3000}
+      onEngineStop={() => {
+        // Only the first time: later stops follow the user's own dragging.
+        if (settled.current) return;
+        settled.current = true;
+        fit(400);
+      }}
       onNodeClick={(n) => onNodeClick?.(n.id)}
       onLinkClick={(l) => {
         const full = graph.links.find((gl) => gl.factId === l.factId);

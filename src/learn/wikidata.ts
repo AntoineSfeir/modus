@@ -114,7 +114,8 @@ export class Wikidata {
     return (data.search ?? []).filter((s) => s.match?.text?.toLowerCase() === name.toLowerCase()).map((s) => s.id);
   }
 
-  async lookUp(name: string, property: string): Promise<Lookup> {
+  /** @param label what to call the property in the evidence */
+  async lookUp(name: string, property: string, label = property): Promise<Lookup> {
     const ids = await this.candidates(name);
     if (ids.length === 0) return { kind: "nothing", why: `nothing there is called "${name}"` };
     await this.load(ids);
@@ -141,7 +142,7 @@ export class Wikidata {
       if (target?.id && !this.pinned.has(object.toLowerCase())) this.pinned.set(object.toLowerCase(), target.id);
       const interval = { from: day(s.qualifiers?.P580?.[0], "from"), to: day(s.qualifiers?.P582?.[0], "to") };
       const entity = this.entries.get(id)?.labels?.en?.value ?? name;
-      return [{ object, interval, source: `https://www.wikidata.org/wiki/${id}#${property}`, quote: `${entity} (${id}): ${property} = ${object}`, confidence: WIKIDATA_CONFIDENCE, extractor: "wikidata" }];
+      return [{ object, interval, source: `https://www.wikidata.org/wiki/${id}#${property}`, quote: `${entity} (${id}): ${label === property ? property : `${label} (${property})`} = ${object}`, confidence: WIKIDATA_CONFIDENCE, extractor: "wikidata" }];
     });
     return facts.length > 0
       ? { kind: "found", entity: id, facts }

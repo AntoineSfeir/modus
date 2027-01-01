@@ -91,7 +91,7 @@ npm install
 npm test          # offline smoke test, no API needed
 ```
 
-### The UI (no API credentials needed)
+### The UI
 
 ```bash
 npx tsx src/cli.ts seed-demo    # demo facts with verified source spans
@@ -99,9 +99,18 @@ npx tsx src/cli.ts load-evals corpus/sample/evals.json
 npx tsx src/cli.ts evolve       # discover the inference rules from scratch
 npx tsx src/cli.ts load-rules corpus/sample/event-rules.json
 npx tsx src/cli.ts load-constraints corpus/sample/constraints.json
+npx tsx src/cli.ts load-rules corpus/world/world.rules   # so lookups can chain
 npm run server                  # API on :4321
 npm run ui                      # Vite dev server on :5173
 ```
+
+When a question has no proof, the app shows what it would ask and offers to look
+it up, in Wikidata for free, or by reading web pages with Claude (this needs
+`ANTHROPIC_API_KEY` in `.env`). Nothing is sent until you press a button, and
+when a name could mean several things you pick the right one. **What if this
+weren't true?** under any fact shows which conclusions rest on it, and
+**sources** lists everything facts came from, where you can stop using one and
+restore it later. The server answers only to this app on your own computer.
 
 Open http://localhost:5173 — a force-directed graph of the knowledge base, an
 ask panel, and a proof-tree inspector. Select an answer and the proof's entities

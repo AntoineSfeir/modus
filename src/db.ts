@@ -398,6 +398,20 @@ export class Store {
     ).map((r) => ({ sourceDoc: r.source_doc, reason: r.reason, createdAt: r.created_at }));
   }
 
+  /** Everywhere facts came from, including sources that have been undone. */
+  sources(): { source: string; facts: number; extractors: string[]; about: string | null; retracted: boolean }[] {
+    return (
+      this.db
+        .prepare(
+          "SELECT source_doc AS source, COUNT(*) AS facts, GROUP_CONCAT(DISTINCT extractor) AS extractors, " +
+            "CASE WHEN COUNT(DISTINCT subject) = 1 THEN MIN(subject) END AS about, " +
+            "source_doc IN (SELECT source_doc FROM retractions) AS retracted " +
+            "FROM facts WHERE source_doc IS NOT NULL GROUP BY source_doc ORDER BY source_doc",
+        )
+        .all() as { source: string; facts: number; extractors: string; about: string | null; retracted: number }[]
+    ).map((r) => ({ ...r, extractors: r.extractors.split(","), retracted: r.retracted === 1 }));
+  }
+
   hasSource(doc: string): boolean {
     return this.db.prepare("SELECT 1 FROM facts WHERE source_doc = ? LIMIT 1").get(doc) !== undefined;
   }

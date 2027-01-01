@@ -123,3 +123,60 @@ export interface DocFocus {
   start: number;
   end: number;
 }
+
+// ── Looking things up ───────────────────────────────────────────────────────
+
+export interface Need {
+  subject: string;
+  relation: string;
+}
+
+/** What would be asked first, with and without web pages. */
+export interface Needs {
+  wikidata: Need[];
+  web: Need[];
+  /** False when there's no key for the model that reads pages. */
+  canRead: boolean;
+}
+
+export interface LookupStep {
+  need: Need;
+  result:
+    | { kind: "found"; entity: string; facts: { object: string; source: string; quote: string; extractor: string }[] }
+    | { kind: "ambiguous"; choices: { id: string; description: string }[] }
+    | { kind: "nothing"; why: string };
+}
+
+/** What actually went out. */
+export interface Sent {
+  wikidata: string[];
+  wikipedia: string[];
+  rejected: string[];
+  usage: { input: number; output: number; pages: number };
+}
+
+export type LearnLine =
+  | { type: "looking"; need: Need }
+  | ({ type: "step" } & LookupStep)
+  | { type: "done"; proved: boolean; steps: number; unfinished: boolean; sent: Sent }
+  | { type: "error"; error: string; sent: Sent };
+
+// ── What if ─────────────────────────────────────────────────────────────────
+
+export type Change = { remove: Atom } | { source: string };
+
+export interface Impact {
+  lost: (Atom & { confidence: number })[];
+  gained: (Atom & { confidence: number })[];
+  weakened: (Atom & { before: number; after: number })[];
+  incomplete: boolean;
+}
+
+export interface SourceInfo {
+  source: string;
+  facts: number;
+  extractors: string[];
+  /** What its facts are about, if they're all about one thing. */
+  about: string | null;
+  retracted: boolean;
+}

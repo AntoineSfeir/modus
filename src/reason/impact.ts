@@ -111,3 +111,13 @@ export function whatIf(
     store.db.exec("ROLLBACK");
   }
 }
+
+/** Imagine a source undone, and report what would fall. The store is left as it was. */
+export function whatIfRetracted(store: Store, source: string): Impact {
+  store.db.exec("BEGIN");
+  try {
+    return impactOf(store, () => void store.retractSource(source));
+  } finally {
+    store.db.exec("ROLLBACK");
+  }
+}

@@ -1,4 +1,5 @@
 import type { DocFocus, GraphLink, GraphPayload } from "../types";
+import Evidence from "./Evidence";
 
 interface Props {
   entity: string;
@@ -24,7 +25,6 @@ function FactRow({
   onNavigate: (entity: string) => void;
 }) {
   const other = direction === "out" ? link.target : link.source;
-  const hasSource = link.sourceDoc !== null && link.spanStart !== null && link.spanEnd !== null;
   return (
     <div className="border-b border-hair px-4 py-2.5 last:border-b-0">
       <div className="flex items-baseline gap-1.5 text-[12.5px] leading-snug">
@@ -56,22 +56,7 @@ function FactRow({
           </span>
         </span>
       </div>
-      {hasSource ? (
-        <button
-          onClick={() =>
-            onOpenSource({ path: link.sourceDoc!, start: link.spanStart!, end: link.spanEnd! })
-          }
-          className="mt-1 block w-full rounded-md border-l-2 border-line bg-raised/70 px-2.5 py-1 text-left text-[11.5px] leading-snug text-muted transition-colors hover:border-select/70 hover:text-fg"
-          title={`Open ${link.sourceDoc} at the cited passage`}
-        >
-          <span className="font-serif italic">“{link.evidenceQuote}”</span>
-          <span className="mt-0.5 block text-[10px] text-dim">
-            {link.sourceDoc?.split("/").pop()}
-          </span>
-        </button>
-      ) : (
-        <div className="mt-0.5 text-[10.5px] text-dim">asserted without a document</div>
-      )}
+      <Evidence path={link.sourceDoc} quote={link.evidenceQuote} start={link.spanStart} end={link.spanEnd} onOpenSource={onOpenSource} />
     </div>
   );
 }

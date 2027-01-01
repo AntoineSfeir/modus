@@ -1,15 +1,18 @@
 import { useEffect, useRef, useState } from "react";
 import { ask, fetchVocab, type Vocab } from "../api";
 import type { Answer, MissingPremises } from "../types";
+import LookupPanel from "./LookupPanel";
 
 interface Props {
   onAnswers: (answers: Answer[]) => void;
   onSelect: (answer: Answer | null) => void;
   answers: Answer[];
   selected: Answer | null;
+  /** Goes up whenever what's stored changes. */
+  revision: number;
+  /** Something new was stored. */
+  onChanged: () => void;
 }
-
-const ANY = "__any__";
 
 interface Example {
   question: string;
@@ -48,25 +51,36 @@ const EXAMPLES: Example[] = [
     goal: "?who manages velvet_antenna",
     note: "nothing supports an answer, so it says so",
   },
+  {
+    question: "Where was Radiohead formed?",
+    goal: "radiohead formed_in ?where",
+    note: "not in the sources — it can offer to look it up",
+  },
+  {
+    question: "What year was Genesis formed?",
+    goal: "genesis formed_in_year ?year",
+    note: "it will ask which Genesis you mean",
+  },
 ];
 
 function toTerm(value: string, variable: string): string {
-  return value === ANY ? variable : value.replaceAll(" ", "_");
+  const name = value.trim().replace(/\s+/g, "_");
+  return name === "" ? variable : name;
 }
 
 function pretty(term: string): string {
   return term.replaceAll("_", " ");
 }
 
-export default function AskPanel({ onAnswers, onSelect, answers, selected }: Props) {
+export default function AskPanel({ onAnswers, onSelect, answers, selected, revision, onChanged }: Props) {
   const [vocab, setVocab] = useState<Vocab | null>(null);
   const [mode, setMode] = useState<"guided" | "expert">("guided");
   const [examplesOpen, setExamplesOpen] = useState(true);
 
   // Guided state
-  const [subj, setSubj] = useState<string>(ANY);
+  const [subj, setSubj] = useState<string>("");
   const [rel, setRel] = useState<string>("");
-  const [obj, setObj] = useState<string>(ANY);
+  const [obj, setObj] = useState<string>("");
 
   // Expert state
   const [goal, setGoal] = useState(EXAMPLES[0]?.goal ?? "");
@@ -82,12 +96,12 @@ export default function AskPanel({ onAnswers, onSelect, answers, selected }: Pro
   const [showAt, setShowAt] = useState(false);
 
   const expertInputRef = useRef<HTMLInputElement>(null);
-  const subjSelectRef = useRef<HTMLSelectElement>(null);
+  const subjInputRef = useRef<HTMLInputElement>(null);
 
   // "/" anywhere focuses the question box.
   useEffect(() => {
     function focusAsk() {
-      (expertInputRef.current ?? subjSelectRef.current)?.focus();
+      (expertInputRef.current ?? subjInputRef.current)?.focus();
     }
     window.addEventListener("modus:focus-ask", focusAsk);
     return () => window.removeEventListener("modus:focus-ask", focusAsk);
@@ -95,15 +109,27 @@ export default function AskPanel({ onAnswers, onSelect, answers, selected }: Pro
 
   useEffect(() => {
     fetchVocab()
-      .then((v) => {
-        setVocab(v);
-        if (v.entities[0]) setSubj(v.entities.includes("velvet antenna") ? "velvet antenna" : v.entities[0]);
-        if (v.relations[0]) setRel(v.relations.includes("based_in") ? "based_in" : v.relations[0]);
-      })
-      .catch(() => setVocab({ entities: [], relations: [], docs: [] }));
-  }, []);
+      .then(setVocab)
+      .catch(() => setVocab({ entities: [], relations: [], lookups: [], docs: [] }));
+  }, [revision]);
+
+  // What's stored has changed, so the answers on screen may be wrong: ask again.
+  const askedGoal = useRef<{ goal: string; label?: string } | null>(null);
+  const seenRevision = useRef(revision);
+  const keepShowing = useRef(false);
+  useEffect(() => {
+    if (revision === seenRevision.current) return;
+    seenRevision.current = revision;
+    if (keepShowing.current) {
+      keepShowing.current = false;
+      return;
+    }
+    if (askedGoal.current) void run(askedGoal.current.goal, askedGoal.current.label);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [revision]);
 
   async function run(g: string, label?: string) {
+    askedGoal.current = { goal: g.trim(), label };
     setBusy(true);
     setError(null);
     onSelect(null);
@@ -128,12 +154,15 @@ export default function AskPanel({ onAnswers, onSelect, answers, selected }: Pro
   }
 
   function runGuided() {
-    if (!rel) return;
-    if (subj === ANY && obj === ANY) {
-      setError("pick at least one specific entity");
+    if (!rel.trim()) {
+      setError("say what you want to know about it");
       return;
     }
-    const g = `${toTerm(subj, "?who")} ${rel} ${toTerm(obj, "?what")}`;
+    if (!subj.trim() && !obj.trim()) {
+      setError("name at least one thing");
+      return;
+    }
+    const g = `${toTerm(subj, "?who")} ${toTerm(rel.toLowerCase(), "")} ${toTerm(obj, "?what")}`;
     setGoal(g);
     void run(g);
   }
@@ -186,54 +215,60 @@ export default function AskPanel({ onAnswers, onSelect, answers, selected }: Pro
         )}
 
         {mode === "guided" ? (
-          <div className="space-y-1.5">
+          <form
+            className="space-y-1.5"
+            onSubmit={(e) => {
+              e.preventDefault();
+              runGuided();
+            }}
+          >
             <div className="flex gap-1.5">
-              <select
-                ref={subjSelectRef}
+              <input
+                ref={subjInputRef}
+                list="modus-entities"
                 value={subj}
                 onChange={(e) => setSubj(e.target.value)}
+                placeholder="anyone / anything"
+                aria-label="Subject"
                 className={selectCls}
-              >
-                <option value={ANY}>anyone / anything</option>
-                {vocab?.entities.map((en) => (
-                  <option key={en} value={en}>
-                    {en}
-                  </option>
-                ))}
-              </select>
-              <select
+              />
+              <input
+                list="modus-relations"
                 value={rel}
                 onChange={(e) => setRel(e.target.value)}
+                placeholder="relation, like based in"
+                aria-label="Relation"
                 className={`${selectCls} text-select`}
-              >
-                {vocab?.relations.map((r) => (
-                  <option key={r} value={r}>
-                    {pretty(r)}
-                  </option>
-                ))}
-              </select>
+              />
+              <datalist id="modus-entities">
+                {vocab?.entities.map((en) => <option key={en} value={en} />)}
+              </datalist>
+              <datalist id="modus-relations">
+                {vocab?.relations.map((r) => <option key={r} value={pretty(r)} />)}
+                {vocab?.lookups.map((r) => <option key={r} value={pretty(r)} label="can be looked up" />)}
+              </datalist>
             </div>
             <div className="flex gap-1.5">
-              <select value={obj} onChange={(e) => setObj(e.target.value)} className={selectCls}>
-                <option value={ANY}>anyone / anything</option>
-                {vocab?.entities.map((en) => (
-                  <option key={en} value={en}>
-                    {en}
-                  </option>
-                ))}
-              </select>
+              <input
+                list="modus-entities"
+                value={obj}
+                onChange={(e) => setObj(e.target.value)}
+                placeholder="anyone / anything"
+                aria-label="Object"
+                className={selectCls}
+              />
               <button
-                onClick={runGuided}
-                disabled={busy || !rel}
+                type="submit"
+                disabled={busy}
                 className="shrink-0 rounded-lg border border-proof/50 bg-proof/10 px-4 text-[12px] font-medium text-proof transition-colors hover:bg-proof/20 disabled:opacity-50"
               >
                 {busy ? "proving…" : "prove it"}
               </button>
             </div>
             <div className="font-sans text-[10.5px] text-dim">
-              “anyone / anything” asks the graph to fill in the blank
+              leave a box empty and modus fills in the blank
             </div>
-          </div>
+          </form>
         ) : (
           <form
             onSubmit={(e) => {
@@ -355,6 +390,17 @@ export default function AskPanel({ onAnswers, onSelect, answers, selected }: Pro
                   </div>
                 ))}
               </div>
+            )}
+            {!error && !at && askedGoal.current && (
+              <LookupPanel
+                key={askedGoal.current.goal}
+                goal={askedGoal.current.goal}
+                onLearned={(proved) => {
+                  // No answer yet: leave what it found, and any choice to make, on screen.
+                  keepShowing.current = !proved;
+                  onChanged();
+                }}
+              />
             )}
           </div>
         )}

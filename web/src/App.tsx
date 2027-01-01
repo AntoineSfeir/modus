@@ -2,13 +2,16 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { fetchCheck, fetchGraph, fetchVocab } from "./api";
 import { collectHighlight, type ProofHighlight } from "./proof";
 import { applyTheme, storedTheme, THEMES } from "./theme";
-import type { Answer, DocFocus, GraphPayload } from "./types";
+import type { Answer, Change, DocFocus, GraphPayload } from "./types";
 import AskPanel from "./components/AskPanel";
 import CheckPanel from "./components/CheckPanel";
 import EntityPanel from "./components/EntityPanel";
 import GraphView from "./components/GraphView";
+import ImpactPanel from "./components/ImpactPanel";
 import ProofTree from "./components/ProofTree";
 import RulesPanel from "./components/RulesPanel";
+import { isWeb } from "./components/Evidence";
+import SourcesPanel from "./components/SourcesPanel";
 import SourceViewer from "./components/SourceViewer";
 
 type RightPane =
@@ -16,6 +19,8 @@ type RightPane =
   | { kind: "rules" }
   | { kind: "entity"; id: string }
   | { kind: "check" }
+  | { kind: "sources" }
+  | { kind: "impact"; change: Change }
   | null;
 
 const WELCOMED_KEY = "modus-welcomed";
@@ -144,6 +149,9 @@ export default function App() {
   const [themeOpen, setThemeOpen] = useState(false);
   const [issues, setIssues] = useState<number | null>(null);
   const [checkIncomplete, setCheckIncomplete] = useState(false);
+  // Goes up whenever facts are learned, undone, or restored.
+  const [revision, setRevision] = useState(0);
+  const changed = () => setRevision((r) => r + 1);
 
   useEffect(() => {
     fetchCheck()
@@ -152,7 +160,7 @@ export default function App() {
         setCheckIncomplete(d.incomplete.length > 0);
       })
       .catch(() => setIssues(null));
-  }, []);
+  }, [revision]);
 
   function pickTheme(id: string) {
     applyTheme(id);
@@ -194,9 +202,9 @@ export default function App() {
         setGraphError(e instanceof Error ? e.message : String(e)),
       );
     fetchVocab()
-      .then((v) => setDocs(v.docs))
+      .then((v) => setDocs(v.docs.filter((d) => !isWeb(d))))
       .catch(() => setDocs([]));
-  }, []);
+  }, [revision]);
 
   function dismissWelcome() {
     localStorage.setItem(WELCOMED_KEY, "1");
@@ -281,6 +289,14 @@ export default function App() {
             help
           </button>
           <button
+            onClick={() => setRightPane(rightPane?.kind === "sources" ? null : { kind: "sources" })}
+            className={`flex h-full items-center border-l border-line px-3 transition-colors ${
+              rightPane?.kind === "sources" ? "bg-surface text-fg" : "text-muted hover:bg-surface hover:text-fg"
+            }`}
+          >
+            sources
+          </button>
+          <button
             onClick={() =>
               setRightPane(rightPane?.kind === "rules" ? null : { kind: "rules" })
             }
@@ -316,6 +332,8 @@ export default function App() {
               answers={answers}
               selected={selected}
               onAnswers={setAnswers}
+              revision={revision}
+              onChanged={changed}
               onSelect={(a) => {
                 setSelected(a);
                 setRightPane((p) => (p?.kind === "source" ? null : p));
@@ -337,6 +355,7 @@ export default function App() {
                 node={selected.proof}
                 onOpenSource={(focus) => setRightPane({ kind: "source", focus })}
                 activeSource={docFocus}
+                onImagine={(remove) => setRightPane({ kind: "impact", change: { remove } })}
               />
             </div>
           )}
@@ -428,6 +447,28 @@ export default function App() {
               graph={graph}
               onOpenSource={(focus) => setRightPane({ kind: "source", focus })}
               onNavigate={(id) => setRightPane({ kind: "entity", id })}
+              onClose={() => setRightPane(null)}
+            />
+          </aside>
+        )}
+        {rightPane?.kind === "sources" && (
+          <aside className="slide-in w-[28rem] shrink-0 overflow-hidden rounded-xl border border-hair shadow-float">
+            <SourcesPanel
+              revision={revision}
+              onImagine={(change) => setRightPane({ kind: "impact", change })}
+              onChanged={changed}
+              onClose={() => setRightPane(null)}
+            />
+          </aside>
+        )}
+        {rightPane?.kind === "impact" && (
+          <aside className="slide-in w-[28rem] shrink-0 overflow-hidden rounded-xl border border-hair shadow-float">
+            <ImpactPanel
+              change={rightPane.change}
+              onChanged={() => {
+                changed();
+                setRightPane({ kind: "sources" });
+              }}
               onClose={() => setRightPane(null)}
             />
           </aside>
