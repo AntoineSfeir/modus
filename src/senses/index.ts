@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { extname } from "node:path";
 import type { Store } from "../db.js";
 import { senseIfc, type Sensed } from "./ifc.js";
+import { senseCsv, senseMarkdown } from "./table.js";
 
 interface Sense {
   name: string;
@@ -13,6 +14,8 @@ interface Sense {
 
 const SENSES: Record<string, Sense> = {
   ".ifc": { name: "ifc", encoding: "latin1", read: senseIfc },
+  ".csv": { name: "table", encoding: "utf8", read: senseCsv },
+  ".md": { name: "table", encoding: "utf8", read: senseMarkdown },
 };
 
 /** Read a file and store what it says. All of it, or nothing if something fails. */

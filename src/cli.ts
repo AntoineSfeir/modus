@@ -84,7 +84,7 @@ async function main(): Promise<void> {
 
       case "sense": {
         const [path] = args;
-        if (!path) throw new Error("usage: modus sense <model.ifc>");
+        if (!path) throw new Error("usage: modus sense <file.ifc | .csv | .md>");
         const { senseFile } = await import("./senses/index.js");
         const { stored, gaps } = senseFile(store, path);
         console.log(`${stored} facts from ${path}`);
@@ -458,7 +458,7 @@ async function main(): Promise<void> {
             "",
             "  ingest <domain.json> <doc> [...docs]",
             "  import-triples <domain.json> <triples.json>  (verify and store triples extracted elsewhere)",
-            "  sense <model.ifc>   (read a building model; no LLM)",
+            "  sense <file.ifc | .csv | .md>   (read a building model or tables; no LLM)",
             "  load-schema <domain.json>   (what kinds of entity each relation connects)",
             "  load-rules <file.rules | rules.json>",
             '  ask "<s> <r> <o>" [--at YYYY-MM-DD]   (?terms are variables; --at = as of a date)',

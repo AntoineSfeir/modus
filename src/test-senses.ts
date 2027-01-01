@@ -7,6 +7,7 @@ import { parseGoal } from "./goal.js";
 import { Chainer } from "./reason/chainer.js";
 import { parseRules } from "./reason/rulefile.js";
 import { senseIfc } from "./senses/ifc.js";
+import { senseCsv, senseMarkdown } from "./senses/table.js";
 
 // Ground floor: hall (0-4m) and kitchen (4-8m), no wall between them. A door
 // leads from the hall to the street and another from the kitchen to a cupboard.
@@ -79,5 +80,43 @@ assert.deepEqual(ask("?r trapped yes"), [], "nothing is ruled out until the reco
 for (const r of ["type", "joins", "leads", "open_to", "open_edge", "open_ended", "starts_in", "ends_in", "on_storey", "elevation_m", "leads_to", "reaches", "loose_end", "exit", "escapes_by"]) store.setComplete(r);
 assert.deepEqual(ask("?r trapped yes"), ["room 5"]);
 assert.deepEqual(ask("?d narrow yes"), ["door k1"]);
+
+// ── Tables ───────────────────────────────────────────────────────────────────
+{
+  const md = `# Doors
+
+Intro | not a table
+
+| Door | Width (m) | Fire **rating** | Cost |
+|:-----|----------:|---|---|
+| D1 | 0.9 | 30 \\| 60 | 1,250 |
+| [D2](x) | 1.1 | - | 90 |
+| D3 | 1.0 | 30 | 5 |
+| D3 | 2.0 | 60 | 6 |
+
+\`\`\`
+| Not | Real |
+|---|---|
+| x | y |
+\`\`\`
+`;
+  const r = senseMarkdown(md);
+  const said = r.facts.map((f) => `${f.subject} ${f.relation} ${f.object}`);
+  assert.deepEqual(said, [
+    "d1 type door", "d1 width_m 0.9", "d1 fire_rating 30 | 60", "d1 cost 1250", "d2 type door", "d2 width_m 1.1", "d2 cost 90",
+  ]);
+  for (const f of r.facts) assert.equal(md.slice(f.at, f.at + f.quote.length), f.quote);
+  assert.equal(r.gaps.length, 2, "an empty cell, and two rows with one name");
+  assert.equal(senseMarkdown("just prose").gaps.length, 1);
+}
+{
+  const csv = '\uFEFFPart;"Mass (kg)";Note\r\n"Bolt ""M8""";0.02;"two\nlines"\r\nNut;;x\r\n';
+  const r = senseCsv(csv);
+  assert.deepEqual(r.facts.map((f) => `${f.subject}/${f.relation}/${f.object}`), [
+    'bolt "m8"/type/part', 'bolt "m8"/mass_kg/0.02', 'bolt "m8"/note/two lines', "nut/type/part", "nut/note/x",
+  ]);
+  for (const f of r.facts) assert.equal(csv.slice(f.at, f.at + f.quote.length), f.quote);
+  assert.deepEqual(r.gaps, ['a table: "nut" has no mass_kg']);
+}
 
 console.log("All sense tests passed.");
