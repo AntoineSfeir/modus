@@ -104,6 +104,11 @@ their own, and 4 rely on proposition 27, which it couldn't prove. Most needed
 little or nothing drawn. See `parallels.proofs`, which also says what had to be
 worded differently from Euclid.
 
+Afterwards, 27 turned out to be missing a reason: that a line has two sides. With
+that it finds 27 too. It finds 30 if it's given a stepping stone, that there's only
+one parallel through a point. 32 has a proof that checks out, but modus doesn't
+find it. See `more.proofs`.
+
 What it was still given: the theorems, their order, and the list of axioms, all
 chosen by a person who knew the proofs. Combining steps that had worked together
 into one was tried too. It found nothing more, so it was left out.

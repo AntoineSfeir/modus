@@ -6,8 +6,9 @@
  *
  * What is taken on trust here: the rules in `consequences` (what "between"
  * means, that the parts of a line, angle or triangle add up, and that all
- * right angles are equal), and that three separate points either lie in a
- * line, one between the others, or make a triangle.
+ * right angles are equal), that a line has two sides (`sides`), and that three
+ * separate points either lie in a line, one between the others, or make a
+ * triangle.
  */
 
 import { addTo, combine, Equations, ONE, type Sum } from "./linear.js";
@@ -54,7 +55,9 @@ export interface Theorem {
 /** Ways to divide into cases, one of which must be true. */
 export type Split = { by: "size"; sum: Sum } | { by: "place"; at: [string, string] } | { by: "order"; at: [string, string, string] }
   /** From the first, whether the third is towards the second, the other way, or right there. */
-  | { by: "side"; at: [string, string, string] } | { by: "either"; fact: Fact };
+  | { by: "side"; at: [string, string, string] }
+  /** Whether three points are in a line or make a triangle. */
+  | { by: "line"; at: [string, string, string] } | { by: "either"; fact: Fact };
 
 export const length = (a: string, b: string) => `s ${[a, b].sort().join(" ")}`;
 export const angle = (a: string, v: string, b: string) => `a ${v} ${[a, b].sort().join(" ")}`;
@@ -319,6 +322,7 @@ export class Kernel {
       const from = this.holds(split.fact);
       return from && split.fact.kind === "either" ? { facts: split.fact.of, from } : null;
     }
+    if (split.by === "line") return { facts: [{ kind: "line", at: split.at }, { kind: "triangle", at: split.at }], from: [] };
     if (split.by === "side") {
       const [v, a, p] = split.at;
       const from = [this.holds({ kind: "line", at: split.at }), this.holds({ kind: "apart", at: [v, a] })];
@@ -456,6 +460,89 @@ export class Kernel {
         add(equal([area(a, m, p), area(m, b, p)], [area(a, b, p)]), from);
         const level = this.holds(equal([angle(a, m, p)], [angle(b, m, p)]));
         if (level) add(equal([angle(a, m, p)], [RIGHT]), [...from, ...level], "Def. 10 and Post. 4");
+      }
+    }
+    // Slower, so only once there's nothing simpler left to find.
+    return added || this.sides();
+  }
+
+  /**
+   * A line has two sides. Going from a point to another in the same direction
+   * from somewhere on the line stays on one side; passing through the line
+   * crosses over. So no two points are both across from each other and together,
+   * and a line that runs inside an angle cuts it in two parts that add up.
+   */
+  private sides(): boolean {
+    let added = false;
+    const add = (fact: Fact, from: number[]) => (added = this.record(fact, "two sides of a line", from) || added);
+    type Step = { to: string; crosses: boolean; from: number[] };
+    type Side = { crosses: boolean; from: number[]; start: string };
+    const betweens = this.placed("between") as { at: [string, string, string]; id: number }[];
+    const rays = this.placed("ray") as { at: [string, string, string]; id: number }[];
+    const parallels = this.placed("parallel");
+    const points = [...this.points].sort();
+    const all = new Map<string, Map<string, Side>>();
+    for (const [i, a] of points.entries()) {
+      for (const b of points.slice(i + 1)) {
+        const apart = this.id("apart", a, b);
+        if (apart === undefined) continue;
+        /** Why a point is on this line, or null if it isn't known to be. */
+        const on = (p: string): number[] | null => {
+          if (p === a || p === b) return [];
+          const id = this.id("line", a, b, p);
+          return id === undefined ? null : [id];
+        };
+        const off = (p: string) => (p === a || p === b ? undefined : this.id("triangle", a, b, p));
+        const steps = new Map<string, Step[]>();
+        const link = (x: string, y: string, crosses: boolean, from: number[]) => {
+          const [t, u] = [off(x), off(y)];
+          if (t === undefined || u === undefined) return;
+          for (const [p, to] of [[x, y], [y, x]] as const) (steps.get(p) ?? steps.set(p, []).get(p)!).push({ to, crosses, from: [...from, t, u] });
+        };
+        for (const { at: [x, m, y], id } of betweens) { const why = on(m); if (why) link(x, y, true, [id, ...why]); }
+        for (const { at: [v, x, y], id } of rays) { const why = on(v); if (why) link(x, y, false, [id, ...why]); }
+        for (const { at, id } of parallels) {
+          for (const [one, other] of [[at.slice(0, 2), at.slice(2)], [at.slice(2), at.slice(0, 2)]] as [string[], string[]][]) {
+            if (one.includes(a) && one.includes(b)) link(other[0]!, other[1]!, false, [id]);
+          }
+        }
+        const side = new Map<string, Side>();
+        for (const start of steps.keys()) {
+          if (side.has(start)) continue;
+          side.set(start, { crosses: false, from: [], start });
+          const queue = [start];
+          for (const p of queue) {
+            const here = side.get(p)!;
+            for (const s of steps.get(p)!) {
+              const crosses = here.crosses !== s.crosses;
+              const there = side.get(s.to);
+              if (!there) {
+                side.set(s.to, { crosses, from: [...here.from, ...s.from], start });
+                queue.push(s.to);
+              } else if (there.crosses !== crosses) {
+                add({ kind: "absurd" }, [...new Set([...here.from, ...s.from, ...there.from])]);
+                return added;
+              }
+            }
+          }
+        }
+        all.set(`${a} ${b}`, side);
+      }
+    }
+    const together = (v: string, w: string, x: string, y: string): number[] | null => {
+      const side = all.get([v, w].sort().join(" "));
+      const [p, q] = [side?.get(x), side?.get(y)];
+      return p && q && p.start === q.start && p.crosses === q.crosses ? [...p.from, ...q.from] : null;
+    };
+    for (const { at, id } of this.placed("triangle")) {
+      for (const v of at) {
+        const [x, y] = at.filter((p) => p !== v) as [string, string];
+        for (const p of points) {
+          if (at.includes(p)) continue;
+          const one = together(v, x, y, p);
+          const other = one && together(v, y, x, p);
+          if (other) add(equal([angle(x, v, p), angle(p, v, y)], [angle(x, v, y)]), [...new Set([id, ...one, ...other])]);
+        }
       }
     }
     return added;

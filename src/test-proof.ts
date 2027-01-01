@@ -58,6 +58,7 @@ split AB vs AC`],
   ["parallel lines are as long as each other", "theorem X: -\nfor A B C D\ngiven AB is parallel to CD\nshow AB = CD\nproof\nsplit AB vs CD"],
   ["showing that one pair of lines can't meet by looking at another", "theorem X: -\nfor A B C D E\ngiven AB is parallel to CD, A is not E\nshow AE is parallel to CD\nproof\nsplit whether AB meets CD at P"],
   ["a line meets a parallel one where it was drawn", "theorem X: -\nfor A B C D\ngiven AB is parallel to CD\nshow absurd\nproof\nE = Post. 2 (A B)\nF = Post. 2 (C D)"],
+  ["any three points are in a line", "theorem X: -\nfor A B C\ngiven A is not B\nshow line ABC\nproof\nsplit whether ABC is a line"],
   ["something made in only one of two cases", "theorem X: -\nfor A B C\ngiven B is not C\nmake L\nshow AL = BC\nproof\nsplit A vs B\n  if A is B\n    L = line meets circle (B C C)"],
   ["something made wrongly in one case", "theorem X: -\nfor A B C\ngiven B is not C\nmake L\nshow AL = BC\nproof\nsplit A vs B\n  if A is B\n    L = line meets circle (B C C)\n  if A is not B\n    L = line meets circle (A B B)"],
   ["an order for points that may not be in a line", "theorem X: -\nfor A B C\ngiven A is not B, B is not C, A is not C\nshow A-B-C\nproof\nsplit order of ABC"],
@@ -167,6 +168,17 @@ assert.deepEqual(saved.map((e) => [e.name, e.given.map(sayFact), e.show.map(sayF
 for (const r of checkAll(saved)) assert.ok(r.ok, `found.proofs, ${r.name}: ${r.problem}`);
 const byModus = saved.filter((e) => e.by === "modus").map((e) => e.name);
 console.log(`ok  ${byModus.length} proofs it came up with check out`);
+{
+  const more = readProofs(readFileSync("corpus/euclid/more.proofs", "utf8"));
+  for (const r of checkAll([...saved, ...more])) assert.ok(r.ok, `more.proofs, ${r.name}: ${r.problem}`);
+  // What was put down before the first try is what was proved.
+  const asked = new Map([...readProofs(readFileSync("corpus/euclid/next.proofs", "utf8")), ...readProofs(readFileSync("corpus/euclid/parallels.proofs", "utf8"))].map((e) => [e.name, e]));
+  const what = (e: (typeof more)[number]) => [e.given.map(sayFact), e.makes, e.show.map(sayFact)];
+  const same = more.filter((e) => asked.has(e.name));
+  for (const e of same) assert.deepEqual(what(e), what(asked.get(e.name)!), e.name);
+  assert.equal(same.length, 14);
+  console.log(`ok  ${more.filter((e) => e.by === "modus").length} more about later propositions, and ${more.filter((e) => e.kind === "theorem" && e.by !== "modus").length} written by hand`);
+}
 
 // It can find these again, here and now. Proposition 2 is left out for being slow.
 const again = ["I.1", "I.3", "I.5", "I.6", "I.8", "I.9", "I.11", "I.16", "I.17", "I.18", "I.19", "I.20"];

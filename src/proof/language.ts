@@ -59,6 +59,8 @@ function readSplit(text: string): Extract<Step, { do: "split" }>["split"] {
   if (where) return { by: "where", point: where[1]! };
   const meet = /^whether ([A-Z]{2}) meets ([A-Z]{2}) at ([A-Z])$/.exec(text);
   if (meet) return { by: "meet", at: [...meet[1]!, ...meet[2]!], point: meet[3]! };
+  const inLine = /^whether ([A-Z]{3}) is a line$/.exec(text);
+  if (inLine) return { by: "line", at: letters(inLine[1]!, 3) as [string, string, string] };
   const which = /^side of (.+)$/.exec(text);
   if (which) return { by: "side", at: letters(which[1]!, 3) as [string, string, string] };
   const order = /^order of (.+)$/.exec(text);
@@ -150,6 +152,7 @@ export function sayFact(f: Fact): string {
 function saySplit(s: Extract<Step, { do: "split" }>["split"]): string {
   if (s.by === "where") return `where ${s.point} is`;
   if (s.by === "meet") return `whether ${s.at.slice(0, 2).join("")} meets ${s.at.slice(2).join("")} at ${s.point}`;
+  if (s.by === "line") return `whether ${s.at.join("")} is a line`;
   if (s.by === "side") return `side of ${s.at.join("")}`;
   if (s.by === "order") return `order of ${s.at.join("")}`;
   if (s.by === "place") return `${s.at[0]} vs ${s.at[1]}`;

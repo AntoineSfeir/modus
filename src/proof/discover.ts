@@ -303,9 +303,10 @@ export class Discoverer {
     return out.slice(0, 2);
   }
 
-  /** Which of two things is bigger, when a goal turns on it. */
+  /** Which of two things is bigger, or whether points are in a line, when a goal turns on it. */
   private unsettled(k: Kernel, goals: Fact[]): Split[] {
     const goal = missing(k, goals)[0];
+    if (goal?.kind === "line") return k.holds({ kind: "triangle", at: goal.at }) ? [] : [ask({ by: "line", at: goal.at as [string, string, string] })];
     if (!goal || !("sum" in goal)) return [];
     const facts = k.options({ by: "size", sum: goal.sum })!.facts;
     // Once one of the cases is known, asking again won't help.

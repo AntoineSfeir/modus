@@ -1,0 +1,227 @@
+# Propositions 21 to 34, as far as they've been proved. It continues found.proofs.
+#
+# "drawn by modus" means it found the proof itself. The others were written by
+# hand, to see whether what it knows is enough:
+#   - 32, which needs three things drawn
+#   - three of the four stepping stones to 30. They say that there's only one
+#     parallel through a point. Euclid doesn't mention that he needs it.
+#
+# For 27 it had to be told that a line has two sides, and for 30 that three
+# points are in a line or make a triangle. Both came after its first try, so
+# they don't count in the score in parallels.proofs. 22 to 24 aren't here.
+
+theorem I.21: Lines to a point inside a triangle are together shorter than the sides, but hold a bigger angle.
+  for A B C D E
+  given triangle ABC, A-E-C, B-D-E
+  show AB + AC > BD + CD, angle BDC > angle BAC
+  drawn by modus
+  proof
+  use I.16 first part (D C E A)
+  use I.16 (B A E C)
+  use I.20 (A B E)
+  use I.20 (E C D)
+
+theorem I.26: If two angles and the side between them are equal, so are the triangles.
+  for A B C D E F
+  given triangle ABC, triangle DEF, angle ABC = angle DEF, angle ACB = angle DFE, BC = EF
+  show AB = DE, AC = DF, angle BAC = angle EDF
+  drawn by modus
+  proof
+  split AB vs DE
+    if AB > DE
+      G = I.3 (B A D E)
+    if DE > AB
+      G = I.3 (E D A B)
+
+theorem I.26 second part: The same is true if the equal side is opposite one of the angles.
+  for A B C D E F
+  given triangle ABC, triangle DEF, angle ABC = angle DEF, angle ACB = angle DFE, AB = DE
+  show BC = EF, AC = DF, angle BAC = angle EDF
+  drawn by modus
+  proof
+  split BC vs EF
+    if BC > EF
+      G = I.3 (B C E F)
+      use I.16 (A C G B)
+    if EF > BC
+      G = I.3 (E F B C)
+      use I.16 (D F G E)
+
+axiom Post. 5: If two lines lean towards each other across a third, they meet on that side.
+  for A B C E M
+  given triangle ABC, triangle BCE, A-M-E, line BCM, angle ABC < angle BCE
+  make P
+  show ray BAP, E-C-P
+
+theorem I.27: If a line crossing two others makes equal alternate angles, those two are parallel.
+  for A B C E M
+  given triangle ABC, triangle BCE, A-M-E, line BCM, angle ABC = angle BCE
+  show AB is parallel to CE
+  drawn by modus
+  proof
+  split whether AB meets CE at D
+    if line ABD
+      split side of CED
+        if ray CED
+          use I.17 (D B C)
+          split side of BAD
+        if E-C-D
+          use I.16 first part (B D C E)
+          split side of BAD
+
+theorem I.28: The same is true if an outside angle equals the far inside one on the same side.
+  for A B C D E M H
+  given triangle ABC, triangle BCE, A-M-E, line BCM, E-C-D, C-B-H, angle ABH = angle BCD
+  show AB is parallel to CD
+  drawn by modus
+  proof
+  use I.27 (A B C E M)
+
+theorem I.28 second part: Or if the inside angles on one side add up to two right angles.
+  for A B C D E M
+  given triangle ABC, triangle BCE, A-M-E, line BCM, E-C-D, angle ABC + angle BCD = 2 right
+  show AB is parallel to CD
+  drawn by modus
+  proof
+  use I.27 (A B C E M)
+
+theorem I.29: A line crossing two parallel lines makes equal alternate angles.
+  for A B C E M
+  given AB is parallel to CE, A-M-E, line BCM
+  show angle ABC = angle BCE
+  drawn by modus
+  proof
+  split angle ABC vs angle BCE
+    if angle ABC > angle BCE
+      D = Post. 5 (E C B A M)
+    if angle BCE > angle ABC
+      D = Post. 5 (A B C E M)
+
+theorem I.29 the other angles: And the outside angle equals the far inside one, and the inside ones make two right angles.
+  for A B C D E M H
+  given AB is parallel to CE, A-M-E, line BCM, E-C-D, C-B-H
+  show angle ABH = angle BCD, angle ABC + angle BCD = 2 right
+  drawn by modus
+  proof
+  use I.29 (A B C E M)
+
+theorem same angle same line: Equal angles on the same side of a line make the same line.
+  for P C A N D X M
+  given triangle PCA, triangle PCN, triangle PCD, A-X-D, N-M-D, line PCX, line PCM, angle APC = angle NPC, A is not N
+  show line PAN
+  proof
+  split A vs N
+    if A is not N
+      split whether PAN is a line
+        if triangle PAN
+          R = Post. 2 (C P)
+          Y = Pasch (C R N A P)
+          split where Y is
+            if C-Y-N
+              split side of PAY
+              split order of P A Y
+
+theorem same parallel: A parallel on the far side is the one with equal alternate angles.
+  for P A C D N M X
+  given PA is parallel to CD, A-X-D, line PCX, N-M-D, line PCM, angle NPC = angle PCD, triangle PCN, A is not N
+  show line PAN
+  drawn by modus
+  proof
+  use I.29 (A P C D X)
+  use same angle same line (P C N A D M X)
+
+theorem either way: And it doesn't matter which end of the parallel is named.
+  for P A C D N M
+  given PA is parallel to CD, N-M-D, line PCM, angle NPC = angle PCD, triangle PCN, A is not N
+  show line PAN
+  proof
+  split A vs N
+    if A is not N
+      split whether PAN is a line
+        if triangle PAN
+          B = Post. 2 (A P)
+          Y = Pasch (A B D C P)
+          split where Y is
+            if A-Y-D
+              use same parallel (P A C D N M Y)
+            if B-Y-D
+              split B vs N
+                if B is not N
+                  use same parallel (P B C D N M Y)
+
+theorem one parallel: Through a point there is only one parallel to a line.
+  for P A E C D
+  given PA is parallel to CD, PE is parallel to CD, A is not E
+  show line PAE
+  proof
+  N M = moving a triangle (C P D P C D)
+  split A vs N
+    if A is N
+      use either way (P E C D N M)
+    if A is not N
+      use either way (P A C D N M)
+      split E vs N
+        if E is not N
+          use either way (P E C D N M)
+
+theorem I.30: Lines parallel to the same line are parallel to each other.
+  for A B C D E F
+  given AB is parallel to CD, EF is parallel to CD, triangle ABE
+  show AB is parallel to EF
+  drawn by modus
+  proof
+  split whether AB meets EF at G
+    if line ABG
+      split side of ABG
+        if ray ABG
+          use one parallel (G A E C D)
+        if B-A-G
+          use one parallel (G A E C D)
+        if A is G
+          use one parallel (A B E C D)
+
+theorem I.31: Through a given point, a line can be drawn parallel to a given line.
+  for A B C
+  given triangle ABC
+  make E
+  show AE is parallel to BC
+  drawn by modus
+  proof
+  E D = moving a triangle (A B C B A C)
+  use I.27 (C B A E D)
+
+theorem I.32: An outside angle of a triangle equals the two far inside ones together, and all three inside make two right angles.
+  for A B C D
+  given triangle ABC, B-C-D
+  show angle ACD = angle ABC + angle BAC, angle ABC + angle BAC + angle ACB = 2 right
+  proof
+  G M = moving a triangle (A C B C A B)
+  use I.27 (B A C G M)
+  split side of ACM
+    if ray ACM
+      split side of CAM
+        if ray CAM
+          E = Post. 2 (G C)
+          X = Pasch (G E A B C)
+          split where X is
+            if E-X-A
+              use I.29 (A B C E X)
+
+theorem I.33: Lines joining the ends of equal parallel lines are equal and parallel.
+  for A B C D M
+  given AB is parallel to CD, AB = CD, A-M-D, B-M-C
+  show AC = BD, AC is parallel to BD
+  drawn by modus
+  proof
+  use I.29 (A B C D M)
+  use I.27 (A C B D M)
+
+theorem I.34: In a parallelogram, opposite sides and angles are equal, and a diagonal cuts it in half.
+  for A B C D M
+  given AB is parallel to CD, AC is parallel to BD, A-M-D, B-M-C
+  show AB = CD, AC = BD, angle BAC = angle BDC, angle ABD = angle ACD, area ABC = area BCD
+  drawn by modus
+  proof
+  use I.29 (A B C D M)
+  use I.29 (A C B D M)
+  use I.26 (A B C D C B)
