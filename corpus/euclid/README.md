@@ -109,6 +109,17 @@ that it finds 27 too. It finds 30 if it's given a stepping stone, that there's o
 one parallel through a point. 32 has a proof that checks out, but modus doesn't
 find it. See `more.proofs`.
 
+**Then practice.** `modus practise` draws random figures, looks for what's always
+true of them, and tries to prove what it can't already see. It keeps what isn't
+obvious from the rest. In 5 rounds of a minute, with 24 copies at once, it kept 11
+theorems (`practice.proofs`). It also lists what it has never seen fail but can't
+prove. The strongest is proposition 37.
+
+To see if that helps, two copies took the same exam, written down beforehand
+(`exam.proofs`). It was a tie: 10 of 17 each. Practice made one proof about ten
+times quicker, using a theorem it had come up with itself, but it didn't let it
+prove anything more.
+
 What it was still given: the theorems, their order, and the list of axioms, all
 chosen by a person who knew the proofs. Combining steps that had worked together
 into one was tried too. It found nothing more, so it was left out.

@@ -10,6 +10,20 @@
 #   - if practice came up with one of these itself, that counts, but it's said
 #   - practice has helped only if that copy proves more of them
 #
+# Result: a tie. Both copies prove 10 of 17.
+#   - taken all at once, it was 9 without practice and 10 with it. But 34 searches
+#     were sharing the computer. With 8 at a time, the copy without practice gets
+#     the last one too, "same distance", just inside its minute
+#   - practice made that one much quicker: 127 tries and 5 seconds, against 1456
+#     and 56. It used something it had worked out itself (found 5)
+#   - found 5 is also "half circle the other way", so it had met that one before.
+#     The copy without practice proved it too
+#   - neither proved 35, 37, 38, 39, 41, or the two about midpoints
+#   - 7 of the 10 took a single try, so much of this was too easy to tell them apart
+#   - practice was stopped by a mistake in the program after 5 rounds of 6. That
+#     was put right, for both copies, before the exam
+# So this doesn't show that practice lets it prove more.
+#
 # Propositions 35, 37, 38, 39 and 41 are Euclid's. The others are well known.
 # M is where diagonals cross, as in 34.
 
