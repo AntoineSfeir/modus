@@ -4,3 +4,4 @@ person_country:  ?p from_country ?c :- ?p born_in ?t, ?t country ?c
 home_capital:    ?x home_capital ?k :- ?x from_country ?c, ?c capital ?k
 architect_home:  ?b designer_from ?c :- ?b architect ?a, ?a from_country ?c
 founder_home:    ?o founder_from ?c :- ?o founded_by ?f, ?f from_country ?c
+maker_home:      ?x made_in_city ?t :- ?x made_by ?c, ?c headquarters_in ?t

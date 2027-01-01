@@ -7,6 +7,7 @@ import { learnConcept } from "./evolve/concept.js";
 import { Chainer } from "./reason/chainer.js";
 import { learn } from "./learn/learn.js";
 import { needs } from "./learn/needs.js";
+import { pageText, Web, type Reading } from "./learn/web.js";
 import { Wikidata } from "./learn/wikidata.js";
 import { parseRules } from "./reason/rulefile.js";
 
@@ -36,6 +37,7 @@ const fake = async (raw: string) => {
   return { entities: Object.fromEntries(q.get("ids")!.split("|").map((id) => [id, entries[id]])) };
 };
 const properties = new Map([["formed_in", "P740"], ["country", "P17"]]);
+const has = (r: string) => properties.has(r);
 const fresh = () => {
   const s = new Store(":memory:");
   for (const r of parseRules("from: ?b from_country ?c :- ?b formed_in ?t, ?t country ?c").rules) s.insertRule({ ...r, origin: "hand", status: "active" });
@@ -45,35 +47,60 @@ const fresh = () => {
 {
   const s = fresh();
   const goal = parseGoal("wire from_country ?c");
-  assert.deepEqual(needs(s, goal, (r) => properties.has(r)).map((n) => `${n.subject} ${n.relation}`), ["wire formed_in"]);
+  assert.deepEqual(needs(s, goal, has).map((n) => `${n.subject} ${n.relation}`), ["wire formed_in"]);
   const w = new Wikidata(fake, new Map(), 0);
-  const r = await learn(s, goal, properties, (n, p) => w.lookUp(n, p));
+  const r = await learn(s, goal, has, (n, r) => w.lookUp(n, properties.get(r)!));
   assert.deepEqual(r.steps.map((x) => `${x.need.subject} ${x.need.relation}`), ["wire formed_in", "oldtown country"], "one fact leads to the next");
   assert.deepEqual(r.answers.map((a) => a.bindings["?c"]).sort(), ["newland", "oldland"]);
   const dates = Object.fromEntries(r.answers.map((a) => [a.bindings["?c"], a.interval]));
   assert.deepEqual(dates, { oldland: { from: null, to: "1990-12-31" }, newland: { from: "1991-02-01", to: null } });
   assert.deepEqual(w.asked, ["wire"], "places a statement points at needn't be searched for by name");
   const before = calls.length;
-  await learn(s, goal, properties, (n, p) => w.lookUp(n, p));
+  await learn(s, goal, has, (n, r) => w.lookUp(n, properties.get(r)!));
   assert.equal(calls.length, before, "what has been learned isn't looked up again");
 }
 {
   const s = fresh();
   const w = new Wikidata(fake, new Map(), 0);
-  const r = await learn(s, parseGoal("swans from_country ?c"), properties, (n, p) => w.lookUp(n, p));
+  const r = await learn(s, parseGoal("swans from_country ?c"), has, (n, r) => w.lookUp(n, properties.get(r)!));
   assert.equal(r.answers.length, 0);
   assert.equal(s.factCount(), 0, "an ambiguous name stores nothing");
   const result = r.steps[0]!.result;
   assert.deepEqual(result.kind === "ambiguous" && result.choices.map((c) => c.id), ["Q1", "Q2"], "birds aren't formed anywhere");
   const pinned = new Wikidata(fake, new Map([["swans", "Q1"]]), 0);
-  assert.equal((await learn(s, parseGoal("swans from_country ?c"), properties, (n, p) => pinned.lookUp(n, p))).answers.length, 2);
+  assert.equal((await learn(s, parseGoal("swans from_country ?c"), has, (n, r) => pinned.lookUp(n, properties.get(r)!))).answers.length, 2);
 }
 {
   const s = fresh();
   const w = new Wikidata(fake, new Map(), 0);
-  const r = await learn(s, parseGoal("wir from_country ?c"), properties, (n, p) => w.lookUp(n, p));
+  const r = await learn(s, parseGoal("wir from_country ?c"), has, (n, r) => w.lookUp(n, properties.get(r)!));
   assert.equal(r.steps[0]!.result.kind, "nothing", "a name that only starts the same is not a match");
   assert.deepEqual(r.answers, []);
+}
+
+// ── Web pages ────────────────────────────────────────────────────────────────
+assert.equal(
+  pageText('<nav>Menu</nav><script>x<y</script><p>Made&nbsp;by <b>Smith &amp; Co</b><sup class="reference">[1]</sup>.</p><p>Since&#32;1970</p>'),
+  "Made by Smith & Co.\nSince 1970",
+);
+{
+  const answer = (object: string, quote: string) => ({ object, quote, valid_from: null, valid_to: "sometime" });
+  const read = async (answers: Reading["answers"]) => {
+    const web = new Web({
+      find: async () => ["https://a.test/1"],
+      fetch: async (url) => ({ url, text: "The Zed is a synth. It was built by Zed Works, Ltd. in Leeds." }),
+      read: async () => ({ page_subject: "a synth", answers }),
+    });
+    const r = await web.lookUp("zed", "made_by");
+    return { got: r.kind === "found" ? r.facts.map((f) => f.object) : r.kind, rejected: web.rejected.length, facts: r.kind === "found" ? r.facts : [] };
+  };
+  const good = await read([answer("Zed Works", "It was built by Zed Works, Ltd.")]);
+  assert.deepEqual(good.got, ["Zed Works"]);
+  assert.deepEqual(good.facts[0]!.interval, { from: null, to: null }, "a date that isn't one is dropped");
+  assert.deepEqual(await read([answer("Zed Works", "Zed Works built the Zed.")]), { got: "nothing", rejected: 1, facts: [] }, "a made-up quote");
+  assert.deepEqual(await read([answer("Yamaha", "It was built by Zed Works")]), { got: "nothing", rejected: 1, facts: [] }, "a real quote that doesn't say so");
+  assert.equal((await read([answer("Zed Work", "built by Zed Works")])).got, "nothing", "half a word isn't a match");
+  assert.equal((await read([])).got, "nothing");
 }
 
 // ── Concepts from examples ───────────────────────────────────────────────────

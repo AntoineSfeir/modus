@@ -61,6 +61,21 @@ Answer: ?x = london  (confidence 0.51)
 
 No language model is involved, and a name that could mean several things is never guessed. It only goes online when you run `learn`, and it sends the names it looks up to Wikidata.
 
+With `--web`, a fact Wikidata doesn't have is looked up on Wikipedia, or on a page you choose with `--page <url>`:
+
+```
+$ npx tsx src/cli.ts learn "minimoog made_in_city ?t" --web
+  looked up: minimoog made_by?  →  Moog Music   (en.wikipedia.org)
+  looked up: moog music headquarters_in?  →  Asheville   (www.wikidata.org)
+```
+
+This step does use a language model, but only to read. It gets one page and one question, and its answer is kept only if the sentence it quotes is really on the page and contains the answer. The rules still do the reasoning. It needs `ANTHROPIC_API_KEY` in `.env` (or the environment), and sends the page and the question to Claude. In the first four trials, reading a page took about 1,000 to 30,000 tokens.
+
+Two things the quote check can't catch, both seen in those trials:
+
+- **A quote that doesn't quite say it.** Asked who SQLite was `written_by`, it accepted a page calling Richard Hipp the "lead developer".
+- **The wrong namesake.** Asked about "genesis", it picked the band without asking. It prints what the page is about so you can tell, and `retract <url>` undoes everything learned from a page.
+
 ## Quick start
 
 ```bash

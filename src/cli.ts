@@ -12,6 +12,7 @@
  * Database path: MODUS_DB env var, default ./modus.db
  */
 
+import "./env.js";
 import { readFileSync, writeFileSync } from "node:fs";
 import { Store } from "./db.js";
 import { Chainer, renderProof } from "./reason/chainer.js";
@@ -258,24 +259,41 @@ async function main(): Promise<void> {
       case "learn": {
         const pins = new Map<string, string>();
         const rest: string[] = [];
+        const pages: string[] = [];
+        let web = false;
         for (let i = 0; i < args.length; i++) {
           if (args[i] === "--is") {
             const m = /^(.+)=(Q\d+)$/.exec(args[++i] ?? "");
             if (!m) throw new Error('--is takes "name=Q123"');
             pins.set(m[1]!.toLowerCase(), m[2]!);
           } else if (args[i] === "--map") i++;
+          else if (args[i] === "--page") pages.push(args[++i] ?? "");
+          else if (args[i] === "--web") web = true;
           else rest.push(args[i]!);
         }
-        if (rest.length === 0) throw new Error('usage: modus learn "<s> <r> <o>" [--is "name=Q123"] [--map <relations.json>]');
+        if (rest.length === 0) throw new Error('usage: modus learn "<s> <r> <o>" [--web] [--page <url>] [--is "name=Q123"] [--map <relations.json>]');
         const goal = parseGoal(rest.join(" "));
         const map = JSON.parse(readFileSync(flag(args, "--map") ?? "corpus/world/relations.json", "utf8")) as Record<string, string>;
         const { Wikidata } = await import("./learn/wikidata.js");
         const { learn } = await import("./learn/learn.js");
         const wikidata = new Wikidata(undefined, pins);
-        const { answers, steps, unfinished } = await learn(store, goal, new Map(Object.entries(map)), (n, p) => wikidata.lookUp(n, p));
+        const { LiveWorld, Web } = await import("./learn/web.js");
+        const world = new LiveWorld();
+        const reader = web || pages.length > 0 ? new Web(world, pages) : null;
+        const concluded = new Set(store.activeRules().map((r) => r.head.relation));
+        // The database first; a page only for what it doesn't have.
+        const { answers, steps, unfinished } = await learn(
+          store,
+          goal,
+          (r) => map[r] !== undefined || (reader !== null && !concluded.has(r)),
+          async (name, relation) => {
+            const known = map[relation] && pages.length === 0 ? await wikidata.lookUp(name, map[relation]) : null;
+            return known && (known.kind !== "nothing" || !reader) ? known : reader!.lookUp(name, relation);
+          },
+        );
         for (const { need, result } of steps) {
           const asked = `${need.subject} ${need.relation}?`;
-          if (result.kind === "found") console.log(`  looked up: ${asked}  →  ${result.facts.map((f) => f.object).join(", ")}`);
+          if (result.kind === "found") console.log(`  looked up: ${asked}  →  ${result.facts.map((f) => f.object).join(", ")}   (${new URL(result.facts[0]!.source).host}${result.facts[0]!.extractor === "wikidata" ? "" : `, which describes it as: ${result.entity}`})`);
           else if (result.kind === "nothing") console.log(`  looked up: ${asked}  →  ${result.why}`);
           else {
             console.log(`  "${need.subject}" could mean several things, so nothing was stored. Say which with --is:`);
@@ -283,6 +301,11 @@ async function main(): Promise<void> {
           }
         }
         if (wikidata.asked.length > 0) console.log(`  (names sent to Wikidata: ${wikidata.asked.join(", ")})`);
+        for (const r of reader?.rejected ?? []) console.log(`  ✗ thrown out: ${r}`);
+        if (reader && reader.asked.length > 0) console.log(`  (searched Wikipedia for: ${reader.asked.join("; ")})`);
+        if (world.usage.pages > 0) {
+          console.log(`  (sent ${world.usage.pages} page(s) and the questions to Claude to read: ${world.usage.input} tokens in, ${world.usage.output} out)`);
+        }
         if (answers.length === 0) console.log(steps.length === 0 ? "Nothing to look up would help answer that." : "Still no proof.");
         if (unfinished) console.log("Stopped at the lookup limit; run it again to go further.");
         for (const a of answers) {
@@ -525,7 +548,7 @@ async function main(): Promise<void> {
             "  retract <doc> [...docs] [--reason <text>]   (stop trusting a source; lists what falls with it)",
             "  restore <doc> [...docs]",
             "  concept <examples.json> <relation> [object] [--ignore <relation,...>]   (learn what examples have in common)",
-            "  learn <goal> [--is name=Q123]   (look up just the missing facts in Wikidata; sends those names online)",
+            "  learn <goal> [--web] [--page <url>] [--is name=Q123]   (look up just the missing facts: Wikidata, then with --web, pages read by an LLM)",
             "  what-if [--remove <goal>] [--add <goal>] [--show <relation,...>]   (imagine a change; nothing is saved)",
             "  complete <relation> [...relations]   (nothing is missing from these, so silence means no)",
             "  retractions",

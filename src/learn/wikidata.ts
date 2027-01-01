@@ -9,7 +9,7 @@ import type { Interval } from "../types.js";
 
 const API = "https://www.wikidata.org/w/api.php";
 /** Entries are volunteer-written and not checked here. */
-export const WIKIDATA_CONFIDENCE = 0.8;
+const WIKIDATA_CONFIDENCE = 0.8;
 
 export type Fetch = (url: string) => Promise<unknown>;
 
@@ -19,6 +19,8 @@ export interface Found {
   /** A link to the exact statement. */
   source: string;
   quote: string;
+  confidence: number;
+  extractor: string;
 }
 
 export type Lookup =
@@ -139,7 +141,7 @@ export class Wikidata {
       if (target?.id && !this.pinned.has(object.toLowerCase())) this.pinned.set(object.toLowerCase(), target.id);
       const interval = { from: day(s.qualifiers?.P580?.[0], "from"), to: day(s.qualifiers?.P582?.[0], "to") };
       const entity = this.entries.get(id)?.labels?.en?.value ?? name;
-      return [{ object, interval, source: `https://www.wikidata.org/wiki/${id}#${property}`, quote: `${entity} (${id}): ${property} = ${object}` }];
+      return [{ object, interval, source: `https://www.wikidata.org/wiki/${id}#${property}`, quote: `${entity} (${id}): ${property} = ${object}`, confidence: WIKIDATA_CONFIDENCE, extractor: "wikidata" }];
     });
     return facts.length > 0
       ? { kind: "found", entity: id, facts }

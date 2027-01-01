@@ -4,7 +4,7 @@ import type { Store } from "../db.js";
 import { Chainer } from "../reason/chainer.js";
 import type { Answer, Atom } from "../types.js";
 import { needs } from "./needs.js";
-import { WIKIDATA_CONFIDENCE, type Lookup } from "./wikidata.js";
+import type { Lookup } from "./wikidata.js";
 
 const MAX_LOOKUPS = 12;
 
@@ -16,14 +16,14 @@ export interface Learned {
 }
 
 /**
- * @param properties relation → Wikidata property
- * @param lookUp     how to look one up; separate so it can be tested offline
+ * @param canLookUp whether a relation can be looked up at all
+ * @param lookUp    how to look one up; separate so it can be tested offline
  */
 export async function learn(
   store: Store,
   goal: Atom,
-  properties: Map<string, string>,
-  lookUp: (name: string, property: string) => Promise<Lookup>,
+  canLookUp: (relation: string) => boolean,
+  lookUp: (name: string, relation: string) => Promise<Lookup>,
 ): Promise<Learned> {
   const steps: Learned["steps"] = [];
   const tried = new Set<string>();
@@ -32,11 +32,11 @@ export async function learn(
     const answers = new Chainer(store).query(goal);
     if (answers.length > 0) return { answers, steps, unfinished: false };
     // Each fact learned can change what's needed next, so go one at a time.
-    const need = needs(store, goal, (r) => properties.has(r)).find((n) => !tried.has(key(n)));
+    const need = needs(store, goal, canLookUp).find((n) => !tried.has(key(n)));
     if (!need) return { answers, steps, unfinished: false };
     if (steps.length >= MAX_LOOKUPS) return { answers, steps, unfinished: true };
     tried.add(key(need));
-    const result = await lookUp(need.subject, properties.get(need.relation)!);
+    const result = await lookUp(need.subject, need.relation);
     steps.push({ need, result });
     if (result.kind !== "found") continue;
     for (const f of result.facts) {
@@ -48,8 +48,8 @@ export async function learn(
         evidenceQuote: f.quote,
         spanStart: null,
         spanEnd: null,
-        confidence: WIKIDATA_CONFIDENCE,
-        extractor: "wikidata",
+        confidence: f.confidence,
+        extractor: f.extractor,
         validFrom: f.interval.from,
         validTo: f.interval.to,
       });
