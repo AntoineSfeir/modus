@@ -11,6 +11,12 @@
 # drawn beyond what's given away below, and 25, which relies on 24. It didn't
 # find 23, 24 or either part of 26.
 #
+# Afterwards: letting it suppose which side is longer when there are several goals
+# still gave 2 of 6, so that was undone. Part of the trouble is how I.2 and I.3
+# are written here: they need the two lines to start at different points, and
+# these theorems don't say that. When a person handles that case and supplies the
+# drawing, modus finds the reasons for both parts of 26.
+#
 # 21 needs a way to say "D is inside the triangle". Saying that the line from B
 # through D reaches AC at E also gives away the line Euclid draws.
 
