@@ -34,6 +34,8 @@ function drawn(steps: Step[], points: string[]): { steps: Step[]; when: Fact[] }
   for (const s of steps) {
     if (s.do === "use") { if (s.makes.length > 0) out.push(s); continue; }
     for (const c of s.cases) {
+      // Two points being one is the case with the least to see.
+      if (c.when.kind === "same") continue;
       const inner = drawn(c.steps, points);
       if (inner.steps.length > 0 && pointsOf(c.when).every((p) => points.includes(p))) return { steps: [...out, ...inner.steps], when: [c.when, ...inner.when] };
     }

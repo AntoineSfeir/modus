@@ -3,7 +3,7 @@
  * which is good for ideas and for catching mistakes, and never proves anything.
  */
 
-import type { Fact } from "./kernel.js";
+import { type Fact, pointsOf } from "./kernel.js";
 import type { Entry, Step } from "./language.js";
 
 export type P = [number, number];
@@ -65,10 +65,15 @@ export function drawMade(t: Entry, args: P[], library: Map<string, Entry>): P[] 
   return t.makes.map((p) => inner.get(p)!);
 }
 
-/** Draws whatever the steps outside of any case draw. */
+/** Draws whatever the steps draw, going only into cases that are true of this sketch. */
 export function drawSteps(steps: Step[], sketch: Sketch, library: Map<string, Entry>): void {
   for (const s of steps) {
-    if (s.do !== "use" || s.makes.length === 0) continue;
+    if (s.do === "split") {
+      const mine = s.cases.find((c) => pointsOf(c.when).every((p) => sketch.has(p)) && isTrue(c.when, sketch));
+      if (mine) drawSteps(mine.steps, sketch, library);
+      continue;
+    }
+    if (s.makes.length === 0) continue;
     const made = drawMade(library.get(s.theorem)!, s.with.map((p) => sketch.get(p)!), library);
     s.makes.forEach((p, i) => sketch.set(p, made[i]!));
   }

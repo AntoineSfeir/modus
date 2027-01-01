@@ -38,6 +38,7 @@ const LETTERS = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
 class OutOfTime extends Error {}
 
 const use = (theorem: string, points: string[], makes: string[]): Use => ({ do: "use", theorem, with: points, makes, line: 0 });
+const ask = (split: Split["split"]): Split => ({ do: "split", split, so: [], cases: [], line: 0 });
 const renameUse = (s: Use, to: (p: string) => string): Use => ({ ...s, with: s.with.map(to), makes: s.makes.map(to) });
 function renameSteps(steps: Step[], to: (p: string) => string): Step[] {
   return steps.map((s) => {
@@ -75,12 +76,39 @@ export class Discoverer {
 
   find(entry: Entry, budget = 20000): Found | null {
     const start = performance.now();
-    this.deadline = start + budget;
+    const root = Kernel.start(entry.points, entry.given);
+    // Where two points might be one, what to draw may depend on it.
+    const maybe = entry.makes.length === 0 ? [] : choose(entry.points, 2).filter(([a, b]) => a! < b! && !root.holds({ kind: "apart", at: [a!, b!] }) && !root.holds({ kind: "same", at: [a!, b!] }));
+    const time = () => budget - (performance.now() - start);
+    // A short look at every way to go about it, then longer ones.
+    for (const share of maybe.length > 0 ? [300, budget / (1 + 2 * maybe.length)] : [budget]) {
+      const whole = this.look(entry, root, Math.min(share, time()), start);
+      if (whole) return whole;
+      for (const at of maybe) {
+        const cases: Split["cases"] = [];
+        let tried = 0;
+        for (const kind of ["same", "apart"] as const) {
+          const when: Fact = { kind, at };
+          const given = [...entry.given, when];
+          const found = this.look({ ...entry, given }, Kernel.start(entry.points, given), Math.min(share, time()), performance.now());
+          if (!found) break;
+          tried += found.tried;
+          cases.push({ when, steps: found.steps });
+        }
+        if (cases.length < 2) continue;
+        const steps: Step[] = [{ ...ask({ by: "place", at: at as [string, string] }), cases }];
+        if (check({ ...entry, steps }, this.library).ok) return { steps, tried, ms: performance.now() - start };
+      }
+    }
+    return null;
+  }
+
+  private look(entry: Entry, root: Kernel, budget: number, start: number): Found | null {
+    this.deadline = performance.now() + budget;
     this.tried = 0;
     this.prover = new Prover(this.library);
     this.facts = [...this.library.values()].filter((t) => t.kind === "theorem" && t.makes.length === 0 && !EVERYWHERE.includes(t.name));
     const sketches = [1, 2, 3].map(() => sketch(entry.points, entry.given, this.r)).filter((s) => s !== null);
-    const root = Kernel.start(entry.points, entry.given);
     try {
       // Simple ideas first: fewer things to draw, then fewer cases.
       const passes: [depth: number, splits: number, more?: number][] = entry.makes.length > 0
@@ -185,13 +213,20 @@ export class Discoverer {
     if (this.prover.think(k, done)) return [...(this.applied.get(k) ?? [])];
     const used = this.useFacts(k, done);
     if (done()) return used;
-    if (splits > 0) {
-      for (const split of this.undecided(k, goals, fresh)) {
+    const divide = (questions: Split[]): Step[] | null => {
+      for (const split of splits > 0 ? questions : []) {
         const cases = this.solveCases(k, split, sketches, goals, depth, splits - 1, fresh);
         if (cases) return [...used, { ...split, cases }];
       }
-    }
-    if (depth === 0) return null;
+      return null;
+    };
+    const where = this.undecided(k, fresh);
+    const size = where.length > 0 ? [] : this.unsettled(k, goals);
+    // With several goals, comparing sizes is a guess at which matters, so it comes last.
+    const first = divide(goals.length === 1 ? [...where, ...size] : where);
+    if (first) return first;
+    const last = () => (goals.length === 1 ? null : divide(size));
+    if (depth === 0) return last();
     const seen = new Set(skip);
     for (const o of this.options(k.names, sketches, k)) {
       if (seen.has(o.key)) continue;
@@ -201,7 +236,7 @@ export class Discoverer {
       const rest = this.solve(next, o.sketches, goals, depth - 1, splits, o.step.makes, seen);
       if (rest) return [...used, o.step, ...rest];
     }
-    return null;
+    return last();
   }
 
   private solveCases(k: Kernel, split: Split, sketches: Sketch[], goals: Fact[], depth: number, splits: number, fresh: string[]): Split["cases"] | null {
@@ -223,9 +258,8 @@ export class Discoverer {
     return either?.kind === "either" ? either.of : null;
   }
 
-  /** Questions whose answer would help: where a new point is, or which of two things is bigger. */
-  private undecided(k: Kernel, goals: Fact[], fresh: string[]): Split[] {
-    const ask = (split: Split["split"]): Split => ({ do: "split", split, so: [], cases: [], line: 0 });
+  /** Where a new point might be. */
+  private undecided(k: Kernel, fresh: string[]): Split[] {
     const holds = (kind: "apart" | "same" | "between" | "ray", ...at: string[]) => k.holds({ kind, at }) !== null;
     const out: Split[] = [];
     for (const p of fresh) {
@@ -239,13 +273,16 @@ export class Discoverer {
       if (pair) { if (!holds("same", ...pair)) out.push(ask({ by: "place", at: [...pair] })); }
       else if (!holds("between", a, b, c) && !holds("between", b, c, a) && !holds("between", c, a, b)) out.push(ask({ by: "order", at: [a, b, c] }));
     }
-    const goal = goals[0]!;
-    if (out.length === 0 && goals.length === 1 && "sum" in goal) {
-      const facts = k.options({ by: "size", sum: goal.sum })!.facts;
-      // Once one of the cases is known, asking again won't help.
-      if (!facts.some((f) => k.holds(f))) out.push(ask({ by: "size", sum: goal.sum }));
-    }
     return out.slice(0, 2);
+  }
+
+  /** Which of two things is bigger, when a goal turns on it. */
+  private unsettled(k: Kernel, goals: Fact[]): Split[] {
+    const goal = missing(k, goals)[0];
+    if (!goal || !("sum" in goal)) return [];
+    const facts = k.options({ by: "size", sum: goal.sum })!.facts;
+    // Once one of the cases is known, asking again won't help.
+    return facts.some((f) => k.holds(f)) ? [] : [ask({ by: "size", sum: goal.sum })];
   }
 
   private draw(k: Kernel, steps: Use[]): boolean {
@@ -319,7 +356,7 @@ export class Discoverer {
         const score = useful * 0.5 + coincidences(next[0], points, step.makes.at(-1)!) + (t.kind === "theorem" ? 0.1 : 0);
         const key = `${t.name}(${pick.join("")})`;
         // Two ways to draw the same points are one idea.
-        const where = next.length > 1 ? next.map((s) => step.makes.map((p) => s.get(p)!.map((x) => x.toFixed(5)).join()).join(" ")).join(";") : key;
+        const where = sketches.length > 1 ? next.map((s) => step.makes.map((p) => s.get(p)!.map((x) => x.toFixed(5)).join()).join(" ")).join(";") : key;
         const old = out.get(where);
         if (!old || old.score < score) out.set(where, { step, sketches: next, score, key });
       }

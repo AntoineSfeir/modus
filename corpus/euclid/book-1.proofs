@@ -36,18 +36,22 @@ unstated line meets circle: A line from the centre of a circle meets the circle.
 
 theorem I.2: From a given point, a line can be drawn equal to a given line.
   for A B C
-  given A is not B, B is not C
+  given B is not C
   make L
   show AL = BC
   proof
-  D = I.1 (A B)
-  E = Post. 2 (D B)
-  G = line meets circle (B E C)
-  L = line meets circle (D A G)
+  split A vs B
+    if A is B
+      L = line meets circle (B C C)
+    if A is not B
+      D = I.1 (A B)
+      E = Post. 2 (D B)
+      G = line meets circle (B E C)
+      L = line meets circle (D A G)
 
 theorem I.3: From the longer of two lines, a part equal to the shorter can be cut off.
   for A B C D
-  given C is not D, A is not C, AB > CD
+  given C is not D, AB > CD
   make E
   show A-E-B, AE = CD
   proof

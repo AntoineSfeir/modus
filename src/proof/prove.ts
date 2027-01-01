@@ -141,9 +141,39 @@ export function consider(points: string[], given: Fact[], library: Map<string, T
 
 export const missing = (k: Kernel, goals: Fact[]): Fact[] => goals.filter((g) => !k.holds(g));
 
+/**
+ * Something can be made in a different way in each case, if one of the cases has
+ * to be true whatever the figure. Then each is a theorem of its own, with the
+ * case as one more thing given. Null if the proof isn't of that kind.
+ */
+function makeInCases(entry: Entry, library: Map<string, Theorem>): Checked | null {
+  const [first, ...rest] = entry.steps;
+  if (entry.makes.length === 0 || first?.do !== "split" || first.so.length > 0) return null;
+  const { split } = first;
+  if (split.by !== "place" && split.by !== "size") return null;
+  const options = Kernel.start(entry.points, entry.given).options(split)!.facts;
+  const parts = options.map((o) => {
+    const steps = first.cases.find((c) => sayFact(c.when) === sayFact(o))?.steps ?? [];
+    return check({ ...entry, given: [...entry.given, o], steps: [...steps, ...rest] }, library);
+  });
+  const result = { name: entry.name, says: entry.says, kind: entry.kind };
+  const failed = parts.findIndex((p) => !p.ok);
+  if (failed >= 0) return { ...result, ok: false, problem: `if ${sayFact(options[failed]!)}: ${parts[failed]!.problem}`, uses: [], reasons: [], known: [] };
+  const reasons: Reason[] = [];
+  for (const p of parts) {
+    const before = reasons.length;
+    reasons.push(...p.reasons.map((r) => ({ ...r, from: r.from.map((f) => f + before) })));
+  }
+  // Only what's true whichever case it is.
+  const known = parts[0]!.known.filter((f) => parts.every((p) => p.known.some((g) => sayFact(g) === sayFact(f))));
+  return { ...result, ok: true, uses: [...new Set(parts.flatMap((p) => p.uses))], reasons, known };
+}
+
 export function check(entry: Entry, library: Map<string, Theorem>): Checked {
   const result = { name: entry.name, says: entry.says, kind: entry.kind };
   if (entry.kind !== "theorem") return { ...result, ok: true, uses: [], reasons: [], known: [] };
+  const apart = makeInCases(entry, library);
+  if (apart) return apart;
   const k = Kernel.start(entry.points, entry.given);
   const bad = (problem: string): Checked => ({ ...result, ok: false, problem, uses: [], reasons: [], known: [] });
   try {
